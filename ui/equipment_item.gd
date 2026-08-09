@@ -150,7 +150,7 @@ func equip(from_position):
 	equipment_reference["equipped"] = true
 	grid.connect_item(equipment_reference)
 	z_index = 0
-	#grid.move_child(self, 0)
+	grid.move_child(self, 0)
 	grid.update_equipment_layout()
 	return true
 
@@ -207,7 +207,7 @@ func _process(delta: float) -> void:
 			flash_direction = 1
 		modulate = lerp(Color.WHITE, Color.DIM_GRAY, flash_progress)
 	else:
-		if equipment_reference.get("used"):
+		if equipment_reference.get("used") or equipment_reference.get("disabled"):
 			modulate = Color.DIM_GRAY
 			return
 		flash_progress = 0.0

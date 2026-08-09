@@ -192,7 +192,8 @@ func register() -> void:
 					damage["item_source"] = this
 					if grid.attack(enemy, damage):
 						enemy.add_stat("charge", -2)
-					grid.destroy_item(this)},
+					grid.disable_item(this)
+					this["item_scene"].pop()},
 		tags = ["heirloom"]
 	})
 	
@@ -268,9 +269,5 @@ func register() -> void:
 			type = "fisticuffs",
 			position = Vector2(3, 4),
 			rotation = 0,
-		}, {
-			type = "ray_gun",
-			position = Vector2(2, 2),
-			rotation = 0,
-		}]
+		},]
 	})

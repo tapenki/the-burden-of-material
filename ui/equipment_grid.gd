@@ -57,6 +57,7 @@ signal rested(arguments)
 
 signal damage_dealt(arguments)
 signal damage_taken(arguments)
+signal damage_taken_modifiers(arguments)
 signal check_evasion(arguments)
 
 signal health_gained(arguments)
@@ -77,6 +78,7 @@ var signals = [
 	rested,
 	damage_dealt,
 	damage_taken,
+	damage_taken_modifiers,
 	check_evasion,
 	health_gained,
 	game_tick,
@@ -112,7 +114,7 @@ func set_stat(stat, value):
 
 func get_item_stat(item, stat):
 	var item_data = Registry.item_data[item["type"]]
-	var modifiers = {"base" = 0, "add_mult" = 1, "mult_mult" = 1}
+	var modifiers = {"base" = 0, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}
 	if item.has("stat_changes") and item["stat_changes"].has(stat):
 		modifiers = item["stat_changes"][stat].duplicate()
 	if item_data.has("stats"):
@@ -195,6 +197,10 @@ func destroy_item(item):
 	item["destroyed"] = true
 	item["item_scene"].kill()
 	update_equipment_layout()
+
+func disable_item(item):
+	disconnect_item(item)
+	item["disabled"] = true
 
 func load_item(item):
 	if item.get("equipped", true):
@@ -399,6 +405,13 @@ func get_enemy():
 	return battle["teams"][target_team][target_enemy]
 
 func take_damage(damage):
+	
+	damage_taken_modifiers.emit([damage, self])
+	calculate_modifiers(damage)
+	
+	if damage["final"] < 0:
+		damage["final"] = 0
+	
 	var shield = get_stat("shield")
 	if shield["final"] >= damage["final"]:
 		add_stat("shield", -damage["final"], "flat")
@@ -449,7 +462,7 @@ func use_item():
 		can_use_item.emit([item_usability_modifiers, item, self])
 		if not item_usability_modifiers["usable"]:
 			continue
-		if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed") and item.get("equipped", true):
+		if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed")and not item.get("disabled") and item.get("equipped", true):
 			useable_items.append(item)
 	if useable_items.size() > 0:
 		for i in get_stat("multitasking")["final"]:

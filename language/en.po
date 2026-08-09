@@ -154,7 +154,7 @@ msgstr "•Fatigue start: Sleep on pillow, recovering *{health_gain}* health and
 msgid "item_beehive_title"
 msgstr "Beehive"
 msgid "item_beehive_description"
-msgstr "•Damaged by attack: Bees retaliate, applying *{status_applied}* poison."
+msgstr "•Damaged by attack: Bees retaliate, applying *{status_applied}* poison with *{odds_0}%* chance."
 
 msgid "item_honeycomb_title"
 msgstr "Honeycomb"
@@ -214,7 +214,7 @@ msgstr "•Battle start: Ride the broom, gaining *{status_applied}* dodge.[br]�
 msgid "item_cactus_title"
 msgstr "Cactus"
 msgid "item_cactus_description"
-msgstr "•Damaged by attack: Cactus retaliates, dealing *{damage}* damage."
+msgstr "•Damaged by attack: Cactus retaliates, dealing *{damage}* damage with *{odds_0}%* chance."
 
 msgid "item_plasma_core_title"
 msgstr "Plasma Core"
@@ -304,7 +304,7 @@ msgstr "•Has *{uses}* use(s).[br]•Use: Sound the trumpet, gaining *{status_a
 msgid "item_regenerative_tissue_title"
 msgstr "Regenerative Tissue"
 msgid "item_regenerative_tissue_description"
-msgstr "•Damaged by attack: Adapt, gaining *{status_applied}* regeneration."
+msgstr "•Damaged by attack: Adapt, gaining *{status_applied}* regeneration with *{odds_0}%* chance."
 
 msgid "item_shovel_title"
 msgstr "Shovel"
@@ -319,7 +319,7 @@ msgstr "•Use: Spin the slots! *{odds_0}%* chance for each of the following:[br
 msgid "item_sheet_metal_title"
 msgstr "Sheet Metal"
 msgid "item_sheet_metal_description"
-msgstr "•Battle start: Reinforce, gaining *{shield_gain}* shield. *{odds_0}%* chance to gain shield twice."
+msgstr "•Attack incoming: Block, reducing damage taken by 3 with *{odds_0}%* chance."
 
 msgid "item_poker_chip_title"
 msgstr "Poker Chip"
@@ -329,12 +329,12 @@ msgstr "•Your items have +25% probability."
 msgid "item_alien_beacon_title"
 msgstr "Alien Beacon"
 msgid "item_alien_beacon_description"
-msgstr "•Battle start: Call in alien reinforcements, gaining *{status_applied}* of a random buff for each connected item."
+msgstr "•Fatigue start: Alien reinforcements arrive, granting you *{status_applied}* of a random buff for each connected item.[br]•Your items have +1 status applied."
 
 msgid "item_ray_gun_title"
 msgstr "Ray Gun"
 msgid "item_ray_gun_description"
-msgstr "•Use (after 16 seconds): Shoot the enemy, dealing *{damage}* attack damage and reducing enemy max health by the same amount."
+msgstr "•Use (after 16 seconds): Shoot the enemy, dealing *{damage}* attack damage 3 times, applying *{status_applied}* of a random debuff with each hit."
 
 
 # statuses
@@ -353,12 +353,26 @@ msgstr "Regeneration"
 msgid "status_regeneration_description"
 msgstr "•Every 2 seconds: Recover 1 life for each stack of regeneration.[br]•Counteracts poison."
 
+msgid "status_exposure_counter"
+msgstr "[color=#FF00FF]Exposure[/color]"
+msgid "status_exposure_title"
+msgstr "Exposure"
+msgid "status_exposure_description"
+msgstr "•Attack incoming: Lose 1 stack of exposure and double the damage.[br]•Counteracts dodge."
+
 msgid "status_dodge_counter"
 msgstr "[color=#00FFFF]Dodge[/color]"
 msgid "status_dodge_title"
 msgstr "Dodge"
 msgid "status_dodge_description"
 msgstr "•Attack incoming: Lose 1 stack of dodge and avoid the attack.[br]•Counteracts exposure."
+
+msgid "status_weakness_counter"
+msgstr "[color=#FF0000]Weakness[/color]"
+msgid "status_weakness_title"
+msgstr "Weakness"
+msgid "status_weakness_description"
+msgstr "•Your items have -1 damage for each stack of weakness.[br]•Counteracts strength."
 
 msgid "status_strength_counter"
 msgstr "[color=#FFAA00]Strength[/color]"

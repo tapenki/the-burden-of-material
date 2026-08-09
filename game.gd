@@ -205,6 +205,7 @@ func proceed_to_rewards():
 					item["stat_changes"] = {}
 				item["used"] = false
 				item["destroyed"] = false
+				item["disabled"] = false
 			for status in battler.statuses.keys():
 				battler.remove_status(status)
 			battler.load_grid()

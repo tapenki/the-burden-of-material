@@ -48,7 +48,7 @@ func _ready() -> void:
 				this["charge"] += tick
 				if this["charge"] >= 2.0:
 					this["charge"] -= 2.0
-					var damage = {"final" = this["stacks"]}
+					var damage = {"base" = this["stacks"], "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = this["stacks"]}
 					grid.deal_damage(grid, damage)},
 		tags = ["debuff"]
 	})
@@ -62,12 +62,23 @@ func _ready() -> void:
 				this["charge"] += tick
 				if this["charge"] >= 2.0:
 					this["charge"] -= 2.0
-					var health_gain = {"final" = this["stacks"]}
+					var health_gain = {"base" = this["stacks"], "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = this["stacks"]}
 					grid.recover_health(health_gain)},
 		tags = ["buff"]
 	})
 	
+	register_status("exposure", {
+		counteracts = "dodge",
+		passive_ability = {
+			damage_taken_modifiers = func(damage, grid, _this):
+				if damage.get("attack"):
+					damage["mult_mult"] *= 2
+					grid.add_status("exposure", -1)},
+		tags = ["debuff"]
+	})
+	
 	register_status("dodge", {
+		counteracts = "exposure",
 		passive_ability = {
 			check_evasion = func(attack_landed, grid, _this):
 				attack_landed["landed"] = false
@@ -75,13 +86,24 @@ func _ready() -> void:
 		tags = ["buff"]
 	})
 	
+	register_status("weakness", {
+		counteracts = "strength",
+		passive_ability = {
+			item_stat_modifiers = func(stat, modifiers, _grid, _item, this):
+				if stat == "damage":
+					modifiers["base"] -= this["stacks"]},
+		tags = ["debuff"]
+	})
+	
 	register_status("strength", {
+		counteracts = "weakness",
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, this):
 				if stat == "damage":
 					modifiers["base"] += this["stacks"]},
 		tags = ["buff"]
 	})
+	
 	## pockets
 	register_item("magic_pockets_o", {
 		scene = preload("res://equipment/m/magic_pockets/pockets_o.tscn"),

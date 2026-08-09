@@ -465,43 +465,39 @@ func register() -> void:
 		]
 	}, [7])
 	
-	Registry.register_encounter("slot_machine", {
+	Registry.register_encounter("alien", {
 		enemies = [
 			{
-				character = preload("res://encounters/slot_machine/slot_machine.png"),
+				character = preload("res://encounters/alien/alien.png"),
 				layout = [
+					[false, false, false, false, false, false, false, false],
 					[false, false, true , true , true , true , false, false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
 					[false, false, true , true , true , true , false, false],
-					[false, false, true , true , true , true , false, false],
-					[false, false, true , true , true , true , false, false],
-					[false, false, true , true , true , true , false, false],
-					[false, false, true , true , true , true , false, false],
-					[false, false, true , true , true , true , false, false],
-					[false, false, true , true , true , true , false, false]
+					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "slots",
-						position = Vector2(2, 1),
+						type = "alien_beacon",
+						position = Vector2(3, 1),
 						rotation = 0,
 					},{
-						type = "slots",
-						position = Vector2(3, 2),
+						type = "milk",
+						position = Vector2(2, 3),
+						rotation = 3,
+					},{
+						type = "cheese",
+						position = Vector2(4, 3),
 						rotation = 0,
 					},{
-						type = "poker_chip",
-						position = Vector2(5, 1),
+						type = "ray_gun",
+						position = Vector2(1, 4),
 						rotation = 0,
 					},{
-						type = "poker_chip",
-						position = Vector2(2, 2),
-						rotation = 0,
-					},{
-						type = "sheet_metal",
-						position = Vector2(2, 4),
-						rotation = 0,
-					},{
-						type = "sheet_metal",
-						position = Vector2(3, 6),
+						type = "regenerative_tissue",
+						position = Vector2(3, 4),
 						rotation = 0,
 					},]
 			}
@@ -549,6 +545,49 @@ func register() -> void:
 					},{
 						type = "globe",
 						position = Vector2(1, 5),
+						rotation = 0,
+					},]
+			}
+		]
+	}, [8])
+	
+	Registry.register_encounter("slot_machine", {
+		enemies = [
+			{
+				character = preload("res://encounters/slot_machine/slot_machine.png"),
+				layout = [
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false]
+				],
+				equipment = [{
+						type = "slots",
+						position = Vector2(2, 1),
+						rotation = 0,
+					},{
+						type = "slots",
+						position = Vector2(3, 2),
+						rotation = 0,
+					},{
+						type = "poker_chip",
+						position = Vector2(5, 1),
+						rotation = 0,
+					},{
+						type = "poker_chip",
+						position = Vector2(2, 2),
+						rotation = 0,
+					},{
+						type = "sheet_metal",
+						position = Vector2(2, 4),
+						rotation = 0,
+					},{
+						type = "sheet_metal",
+						position = Vector2(3, 6),
 						rotation = 0,
 					},]
 			}
