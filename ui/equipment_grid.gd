@@ -37,8 +37,9 @@ var stats = {
 	health = 50,
 	cooldown = 1.0,
 	loot_quantity = 1,
-	multitasking = 1
+	multitasking = 1,
 }
+var cash = 0
 
 var stat_changes: Dictionary
 
@@ -538,7 +539,10 @@ func _on_game_tick(tick) -> void:
 	progress_fatigue(tick)
 	
 	game_tick.emit([tick, self])
-	
 
 func _on_battle_initiated():
 	battle_start.emit([self])
+
+func add_cash(quantity):
+	cash += quantity
+	character_sprite.get_node("Cash").text = tr("ui_cash").format({"cash" = cash})

@@ -34,7 +34,7 @@ func register() -> void:
 				if hp > 0 and hp < max_hp * 0.2:
 					enemy.set_stat("health", 0)
 					enemy.text_effect("message_execution", Color.RED),
-		tags = ["heirloom"]
+		tags = ["heirloom", "active", "weapon", "offense"]
 	})
 	
 	Registry.register_item("whetstone", {
@@ -56,7 +56,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				if stat == "damage" and grid.get_connected_items(this, 0).has(item):
 					modifiers["add_mult"] += 0.15},
-		tags = ["treasure_loot"]
+		tags = ["treasure_loot", "passive", "offense"]
 	})
 	
 	Registry.register_character("knight", {
@@ -106,7 +106,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				if stat == "health_gain" and grid.get_connected_items(this, 0).has(item):
 					modifiers["add_mult"] += 1},
-		tags = ["heirloom"]
+		tags = ["heirloom", "passive", "active", "weapon", "offense"]
 	})
 	
 	Registry.register_item("egg", {
@@ -123,7 +123,7 @@ func register() -> void:
 			grid.recover_health(health_gain)
 			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 			grid.add_status("strength", status_applied),
-		tags = ["treasure_loot"]
+		tags = ["treasure_loot", "active", "food"]
 	})
 	
 	Registry.register_character("chef", {
@@ -172,6 +172,7 @@ func register() -> void:
 			var damage = grid.get_item_stat(this, "damage")
 			damage["item_source"] = this
 			grid.attack(enemy, damage),
+		tags = ["treasure_loot", "active", "passive", "weapon", "offense"]
 	})
 	
 	Registry.register_item("bomb", {
@@ -194,7 +195,7 @@ func register() -> void:
 						enemy.add_stat("charge", -2)
 					grid.disable_item(this)
 					this["item_scene"].pop()},
-		tags = ["heirloom"]
+		tags = ["heirloom", "passive", "weapon", "offense"]
 	})
 	
 	Registry.register_character("bomber", {
@@ -234,11 +235,11 @@ func register() -> void:
 			damage = grid.get_item_stat(this, "damage")
 			damage["item_source"] = this
 			grid.attack(enemy, damage),
-		tags = ["treasure_loot"]
+		tags = ["treasure_loot", "active", "weapon", "offense"]
 	})
 	
-	Registry.register_item("beer", {
-		scene = preload("res://characters/brawler/beer/beer.tscn"),
+	Registry.register_item("bleach", {
+		scene = preload("res://characters/brawler/bleach/bleach.tscn"),
 		shape = [
 			[true ],
 			[true ]
@@ -254,7 +255,7 @@ func register() -> void:
 			grid.add_status("poison", status_applied)
 			grid.add_status("strength", status_applied)
 			grid.add_item_stat(this, "uses", -1, "base"),
-		tags = ["heirloom"]
+		tags = ["heirloom", "passive", "food"]
 	})
 	
 	Registry.register_character("brawler", {
@@ -262,7 +263,7 @@ func register() -> void:
 		button_scene = preload("res://characters/brawler/brawler_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
-			type = "beer",
+			type = "bleach",
 			position = Vector2(2, 3),
 			rotation = 0,
 		}, {

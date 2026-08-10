@@ -23,7 +23,8 @@ func register() -> void:
 						type = "bandana",
 						position = Vector2(3, 3),
 						rotation = 0,
-					}]
+					}],
+				#cash = 10
 			}
 		]
 	}, [1])

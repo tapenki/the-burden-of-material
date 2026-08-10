@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be4xmdi5486k0"
-path="res://.godot/imported/beer.png-2719dadbacd229575496caee93f8a0b7.ctex"
+path="res://.godot/imported/bleach.png-39e1f5c7e1742eaef204fd9cdcad3b2e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://characters/brawler/beer/beer.png"
-dest_files=["res://.godot/imported/beer.png-2719dadbacd229575496caee93f8a0b7.ctex"]
+source_file="res://characters/brawler/bleach/bleach.png"
+dest_files=["res://.godot/imported/bleach.png-39e1f5c7e1742eaef204fd9cdcad3b2e.ctex"]
 
 [params]
 

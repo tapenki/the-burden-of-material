@@ -16,14 +16,6 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_feb5d"]
-font_size = 24
-
-[sub_resource type="LabelSettings" id="LabelSettings_ryrav"]
-font_size = 32
-outline_size = 4
-outline_color = Color(0, 0, 0, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc0e3"]
 bg_color = Color(1, 1, 1, 1)
 
@@ -31,6 +23,14 @@ bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryrav"]
 bg_color = Color(0.79624295, 0.796243, 0.7962429, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_feb5d"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_ryrav"]
+font_size = 32
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
 
@@ -115,10 +115,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -185,10 +185,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -207,6 +207,175 @@ offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="TraderUI" type="ColorRect" parent="." unique_id=1643092425]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 540.0
+offset_top = 402.0
+offset_right = 840.0
+offset_bottom = 472.0
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+
+[node name="Background1" type="ColorRect" parent="TraderUI" unique_id=813622302]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+color = Color(0.627451, 0.627451, 0.627451, 1)
+
+[node name="Title" type="Label" parent="TraderUI" unique_id=743703748]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.5
+offset_right = 47.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "ui_trader"
+label_settings = SubResource("LabelSettings_7jktm")
+horizontal_alignment = 1
+
+[node name="Background1" type="ColorRect" parent="TraderUI/Title" unique_id=1446462916]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.627451, 0.627451, 0.627451, 1)
+
+[node name="Background2" type="ColorRect" parent="TraderUI/Title" unique_id=978630991]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Product" type="Label" parent="TraderUI" unique_id=1377711989]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_top = 32.0
+offset_right = 84.0
+offset_bottom = 55.0
+grow_horizontal = 2
+text = "random weapon - $10"
+label_settings = SubResource("LabelSettings_7jktm")
+horizontal_alignment = 1
+
+[node name="Background1" type="ColorRect" parent="TraderUI/Product" unique_id=254336794]
+visible = false
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.627451, 0.627451, 0.627451, 1)
+
+[node name="Background2" type="ColorRect" parent="TraderUI/Product" unique_id=1870937814]
+visible = false
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Buy" type="Button" parent="TraderUI" unique_id=1991146717]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.0
+offset_top = 70.0
+offset_right = 37.0
+offset_bottom = 98.0
+grow_horizontal = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_fc0e3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7jktm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ryrav")
+text = "ui_buy"
+script = ExtResource("4_j5wjh")
+
+[node name="Background1" type="ColorRect" parent="TraderUI/Buy" unique_id=743445051]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+color = Color(0.627451, 0.627451, 0.627451, 1)
+
+[node name="Background2" type="ColorRect" parent="TraderUI/Buy" unique_id=417980735]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
 
 [node name="BattleTimer" type="Label" parent="." unique_id=1344888304]
 visible = false
@@ -234,10 +403,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -280,10 +449,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -328,10 +497,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -377,10 +546,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -425,10 +594,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -481,10 +650,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -625,6 +794,25 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = -2
 
+[node name="Cash" type="Label" parent="EnemyCharacter" unique_id=943076861]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = 88.0
+offset_right = 43.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Cash: $100"
+label_settings = SubResource("LabelSettings_j5wjh")
+horizontal_alignment = 1
+
 [node name="PlayerCharacter" type="TextureRect" parent="." unique_id=1062287325]
 layout_mode = 0
 offset_left = 138.0
@@ -633,6 +821,25 @@ offset_right = 282.0
 offset_bottom = 544.0
 mouse_filter = 2
 texture = ExtResource("2_e2o6t")
+
+[node name="Cash" type="Label" parent="PlayerCharacter" unique_id=1035607538]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = 88.0
+offset_right = 43.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Cash: $100"
+label_settings = SubResource("LabelSettings_j5wjh")
+horizontal_alignment = 1
 
 [node name="LifeBar" type="ProgressBar" parent="PlayerCharacter" unique_id=1490460950]
 layout_mode = 1
@@ -813,6 +1020,7 @@ bus = &"SFX"
 
 [connection signal="battle_ended" from="." to="ProceedToBattle" method="_on_game_battle_ended"]
 [connection signal="battle_initiated" from="." to="ProceedToBattle" method="_on_game_battle_initiated"]
+[connection signal="pressed" from="TraderUI/Buy" to="." method="buy_from_trader"]
 [connection signal="pressed" from="BattleEndLabel/ProceedToRewards" to="." method="proceed_to_rewards"]
 [connection signal="pressed" from="ProceedToBattle" to="." method="proceed_to_battle"]
 [connection signal="pressed" from="SpeedButton" to="SpeedButton" method="_on_pressed"]
