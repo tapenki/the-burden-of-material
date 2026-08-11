@@ -49,6 +49,8 @@ msgid "ui_product_offense"
 msgstr "Offense Items - $10"
 msgid "ui_product_defense"
 msgstr "Defense Items - $10"
+msgid "ui_product_scaling"
+msgstr "Scaling Items - $10"
 msgid "ui_product_economy"
 msgstr "Economy Items - $10"
 

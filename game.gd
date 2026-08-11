@@ -3,20 +3,22 @@ extends Control
 @onready var player_equipment = get_node("PlayerEquipment")
 @onready var enemy_equipment = get_node("EnemyEquipment")
 
-var day = 0
-var run_started = false
+var day = 1
+var running = false
 
 var lives = 3
 var trader_selling: String
 var trader_sells = [
 	"defense",
 	"offense",
+	"scaling",
 	"active",
 	"passive",
-	"economy"
+	"economy",
 ]
 
 var battle: Dictionary
+var won_battle = false
 var seen_encounters = []
 
 signal battle_initiated()
@@ -25,11 +27,14 @@ signal battle_ended()
 signal tick(time)
 
 func start_run():
-	run_started = true
+	running = true
 	var proceed_button = get_node("ProceedToBattle")
 	proceed_button.position += Vector2(0, 140)
 	player_equipment.character_sprite.get_node("Cash").visible = true
-	player_equipment.add_cash(10)
+	get_node("CharacterPicker").visible = false
+	get_node("DayCounter").visible = true
+	update_lives()
+	get_node("DayCounter").text = tr("ui_day_counter").format({day = day})
 
 func init_battle(encounter):
 	var encounter_data = Registry.encounter_data[encounter]
@@ -66,12 +71,10 @@ func init_battle(encounter):
 	enemy_equipment.visible = true
 	enemy_equipment.character_sprite.visible = true
 	
-	get_node("DayCounter").visible = true
 	#get_node("BattleTimer").visible = true
 	get_node("SpeedButton").visible = true
 	get_node("RewardBackground").visible = false
 	get_node("TraderUI").visible = false
-	get_node("CharacterPicker").visible = false
 	get_node("ProceedToBattle").visible = false
 	
 	get_node("DayCounter").text = tr("ui_day_counter").format({day = day})
@@ -111,7 +114,7 @@ func win_battle():
 	enemy_equipment.character_sprite.get_node("DeathOverlay").visible = true
 	get_node("BattleEndLabel").visible = true
 	get_node("BattleEndLabel").text = "ui_you_win"
-	battle["won"] = true
+	won_battle = true
 	battle["active"] = false
 	battle_ended.emit()
 
@@ -128,7 +131,7 @@ func lose_battle():
 	player_equipment.character_sprite.get_node("DeathOverlay").visible = true
 	get_node("BattleEndLabel").visible = true
 	get_node("BattleEndLabel").text = "ui_you_lose"
-	battle["won"] = false
+	won_battle = false
 	battle["active"] = false
 	lives -= 1
 	update_lives()
@@ -137,10 +140,13 @@ func lose_battle():
 func proceed_to_battle():
 	play_sound("Click", 1)
 	
-	if not run_started:
+	if not running:
 		start_run()
+		player_equipment.add_cash(10)
+	else:
+		write_run()
 	
-	if battle.get("won", true):
+	if won_battle:
 		if Registry.encounter_schedule.has(day + 1):
 			day += 1
 		var encounter = Registry.encounter_schedule[day].pick_random()
@@ -195,8 +201,9 @@ func proceed_to_rewards():
 	var rewards = []
 	var pocket_reward = []
 	
-	if battle["won"]:
+	if won_battle:
 		if not Registry.encounter_schedule.has(day + 1):
+			erase_run()
 			get_tree().reload_current_scene()
 			return
 		
@@ -212,14 +219,15 @@ func proceed_to_rewards():
 			rewards.append(chosen_item["type"])
 			valid_loot.erase(chosen_item)
 		
-			get_node("RewardBackground/Title").text = "ui_stolen_goods"
+			#get_node("RewardBackground/Title").text = "ui_stolen_goods"
 		player_equipment.add_cash(3)
 	else:
 		if lives <= 0:
+			erase_run()
 			get_tree().reload_current_scene()
 			return
-		else:
-			get_node("RewardBackground/Title").text = "ui_gift_from_grandma"
+		#else:
+			#get_node("RewardBackground/Title").text = "ui_gift_from_grandma"
 		player_equipment.add_cash(5)
 	
 	items_from_pool(rewards, "treasure_loot", 3)
@@ -261,6 +269,7 @@ func proceed_to_rewards():
 	get_node("BattleEndLabel").visible = false
 	battle["active"] = false
 	player_equipment.can_edit = true
+	write_run()
 
 func buy_from_trader():
 	play_sound("Click", 1)
@@ -272,8 +281,8 @@ func buy_from_trader():
 		for item in given:
 			player_equipment.load_item(item)
 
-#func _ready() -> void:
-	#proceed_to_battle()
+func _ready() -> void:
+	read_run()
 
 func _physics_process(_delta: float) -> void:
 	if not battle.get("active"):
@@ -299,3 +308,58 @@ func play_sound(sound, pitch = 1.0):
 	if sound_node:
 		sound_node.pitch_scale = pitch
 		sound_node.play()
+
+func erase_run(savepath = "user://run_save"):
+	DirAccess.remove_absolute(savepath)
+
+func write_run(savepath = "user://run_save"):
+	var save_items = []
+	for item in player_equipment.equipment:
+		var save_item = {
+			"type" = item["type"],
+			"position" = item["position"],
+			"rotation" = item["rotation"],
+			"equipped" = item.get("equipped", true)
+		}
+		save_items.append(save_item)
+	var save_data = {
+		"version" = ProjectSettings.get_setting("application/config/version"),
+		"day" = day,
+		"won_battle" = won_battle,
+		"lives" = lives,
+		"trader_selling" = trader_selling,
+		"seen_encounters" = seen_encounters,
+		"character" = player_equipment.character,
+		"cash" = player_equipment.cash,
+		"layout" = player_equipment.layout,
+		"equipment" = save_items,
+	}
+	var save_file = FileAccess.open(savepath, FileAccess.WRITE)
+	save_file.store_var(save_data)
+
+func read_run(savepath = "user://run_save"):
+	if not FileAccess.file_exists(savepath):
+		return false
+	var save_file = FileAccess.open(savepath, FileAccess.READ)
+	var save_data = save_file.get_var()
+	if save_data["version"] != ProjectSettings.get_setting("application/config/version"):
+		return false
+	day = save_data["day"]
+	won_battle = save_data["won_battle"]
+	lives = save_data["lives"]
+	trader_selling = save_data["trader_selling"]
+	seen_encounters = save_data["seen_encounters"]
+	player_equipment.character = save_data["character"]
+	player_equipment.cash = save_data["cash"]
+	player_equipment.equipment = save_data["equipment"]
+	player_equipment.layout = save_data["layout"]
+	start_run() ## bit of a jank right here
+	var character_data = Registry.character_data[save_data["character"]]
+	player_equipment.character_sprite.texture = character_data["character"]
+	get_node("RewardBackground").visible = true
+	get_node("ProceedToBattle").visible = true
+	get_node("TraderUI").visible = true
+	get_node("TraderUI/Product").text = "ui_product_" + trader_selling
+	player_equipment.load_grid()
+	player_equipment.add_cash(0)
+	return true

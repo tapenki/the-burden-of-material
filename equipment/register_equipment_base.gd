@@ -10,7 +10,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, _this):
 				if stat == "health_gain" or stat == "shield_gain":
 					modifiers["base"] += 1},
-		tags = ["treasure_loot", "passive", "food"]
+		tags = ["treasure_loot", "passive", "food", "defense"]
 	}) 
 	
 	Registry.register_item("milk", {
@@ -29,7 +29,7 @@ func register() -> void:
 		active_ability = func(grid, this):
 			var health_gain = grid.get_item_stat(this, "health_gain")
 			grid.recover_health(health_gain),
-		tags = ["treasure_loot", "active", "food"]
+		tags = ["treasure_loot", "active", "food", "defense"]
 	})
 	
 	Registry.register_item("spinach", {
@@ -49,7 +49,7 @@ func register() -> void:
 				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 				grid.add_status("strength", status_applied)
 				this["item_scene"].pop()},
-		tags = ["treasure_loot", "passive", "food"]
+		tags = ["treasure_loot", "passive", "food", "offense", "defense"]
 	}) 
 	
 	Registry.register_item("cheese", {
@@ -66,7 +66,7 @@ func register() -> void:
 			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 			grid.add_status("poison", -3)
 			grid.add_status("regeneration", status_applied),
-		tags = ["treasure_loot", "active", "food"]
+		tags = ["treasure_loot", "active", "food", "defense"]
 	}) 
 	
 	Registry.register_item("shiv", {
@@ -142,7 +142,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				if stat == "health_gain" and grid.get_connected_items(this, 0).has(item):
 					modifiers["base"] += 3},
-		tags = ["treasure_loot", "passive"]
+		tags = ["treasure_loot", "passive", "defense"]
 	}) 
 	
 	Registry.register_item("roots", {
@@ -290,7 +290,7 @@ func register() -> void:
 		active_ability = func(grid, _this):
 			var enemy = grid.get_enemy()
 			enemy.progress_fatigue(0.75),
-		tags = ["treasure_loot", "active", "technique"]
+		tags = ["treasure_loot", "active", "technique", "scaling"]
 	}) 
 	
 	Registry.register_item("pillow", {
@@ -329,7 +329,7 @@ func register() -> void:
 					var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 					enemy.add_status("poison", status_applied)
 					this["item_scene"].pop()},
-		tags = ["treasure_loot", "passive", "defense"],
+		tags = ["treasure_loot", "passive", "defense", "scaling"],
 	}) 
 	
 	Registry.register_item("stinger", {
@@ -349,7 +349,7 @@ func register() -> void:
 			if grid.attack(enemy, damage):
 				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 				enemy.add_status("poison", status_applied),
-		tags = ["treasure_loot", "active", "weapon", "offense"],
+		tags = ["treasure_loot", "active", "weapon", "offense", "scaling"],
 	}) 
 	
 	Registry.register_item("honeycomb", {
@@ -441,7 +441,7 @@ func register() -> void:
 			var enemy = grid.get_enemy()
 			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 			enemy.add_status("poison", status_applied),
-		tags = ["treasure_loot", "active", "food"]
+		tags = ["treasure_loot", "active", "food", "scaling"]
 	}) 
 	
 	Registry.register_item("snail_shell", {
@@ -478,7 +478,7 @@ func register() -> void:
 					var enemy = grid.get_enemy()
 					if enemy and enemy.statuses.has("poison"):
 						modifiers["base"] += int(enemy.statuses["poison"]["stacks"] / 2)},
-		tags = ["treasure_loot", "active"]
+		tags = ["treasure_loot", "active", "scaling"]
 	}) 
 	
 	Registry.register_item("slime", {
@@ -906,7 +906,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, grid, _item, this):
 				if stat == "damage" and grid.get_item_stat(this, "uses")["final"] == 0:
 					modifiers["add_mult"] += 0.77},
-		tags = ["treasure_loot", "active"]
+		tags = ["treasure_loot", "active", "scaling"]
 	})
 	
 	Registry.register_item("regenerative_tissue", {
@@ -926,7 +926,7 @@ func register() -> void:
 					var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 					grid.add_status("regeneration", status_applied)
 					this["item_scene"].pop()},
-		tags = ["treasure_loot", "passive", "defense"],
+		tags = ["treasure_loot", "passive", "defense", "scaling"],
 	})
 	
 	Registry.register_item("shovel", {
@@ -948,7 +948,7 @@ func register() -> void:
 		passive_ability = {
 			generate_loot = func(loot, grid, _this):
 				grid.get_node("/root/Game").items_from_pool(loot, "treasure_loot", 1)},
-		tags = ["treasure_loot", "active", "economy"]
+		tags = ["treasure_loot", "active", "offense", "economy"]
 	}) 
 	
 	Registry.register_item("slots", {
@@ -981,7 +981,7 @@ func register() -> void:
 					var status = Registry.status_tag_lists["buff"].pick_random()
 					var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 					grid.add_status(status, status_applied),
-		tags = ["treasure_loot", "active", "weapon", "offense"]
+		tags = ["treasure_loot", "active", "offense", "defense", "scaling"]
 	}) 
 	
 	Registry.register_item("sheet_metal", {
@@ -1072,5 +1072,5 @@ func register() -> void:
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")},
-		tags = ["treasure_loot", "active", "weapon", "offense"]
+		tags = ["treasure_loot", "active", "weapon", "offense", "scaling"]
 	}) 

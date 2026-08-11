@@ -123,7 +123,7 @@ func register() -> void:
 			grid.recover_health(health_gain)
 			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 			grid.add_status("strength", status_applied),
-		tags = ["treasure_loot", "active", "food"]
+		tags = ["treasure_loot", "active", "food", "defence", "scaling"]
 	})
 	
 	Registry.register_character("chef", {
@@ -255,7 +255,7 @@ func register() -> void:
 			grid.add_status("poison", status_applied)
 			grid.add_status("strength", status_applied)
 			grid.add_item_stat(this, "uses", -1, "base"),
-		tags = ["heirloom", "passive", "food"]
+		tags = ["heirloom", "active", "food"]
 	})
 	
 	Registry.register_character("brawler", {
