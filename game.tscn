@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://e5m8r16gl243" path="res://ui/x.png" id="3_ryrav"]
 [ext_resource type="Script" uid="uid://hu7rqj3w343v" path="res://ui/battle_timer.gd" id="4_fc0e3"]
 [ext_resource type="Script" uid="uid://bfi01ndy8eovu" path="res://speed_button.gd" id="4_j5wjh"]
+[ext_resource type="Script" uid="uid://ce1vx4giq8ny" path="res://ui/restart.gd" id="5_215e1"]
 [ext_resource type="Script" uid="uid://dl2rdwhi7884n" path="res://character_picker.gd" id="6_eow3j"]
 [ext_resource type="Texture2D" uid="uid://cmoijxno6h350" path="res://ui/life.png" id="6_j5wjh"]
 [ext_resource type="AudioStream" uid="uid://obpgq38y8jc4" path="res://sounds/pop.ogg" id="9_vef74"]
@@ -619,6 +620,55 @@ grow_vertical = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 
+[node name="Restart" type="Button" parent="." unique_id=1535036541]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 9.0
+offset_top = 568.0
+offset_right = 62.0
+offset_bottom = 591.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fc0e3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7jktm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ryrav")
+text = "ui_restart"
+script = ExtResource("5_215e1")
+
+[node name="Background1" type="ColorRect" parent="Restart" unique_id=1582089194]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+color = Color(0.627451, 0.627451, 0.627451, 1)
+
+[node name="Background2" type="ColorRect" parent="Restart" unique_id=359915813]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+
 [node name="SpeedButton" type="Button" parent="." unique_id=408384824]
 visible = false
 z_index = 1
@@ -1023,4 +1073,6 @@ bus = &"SFX"
 [connection signal="pressed" from="TraderUI/Buy" to="." method="buy_from_trader"]
 [connection signal="pressed" from="BattleEndLabel/ProceedToRewards" to="." method="proceed_to_rewards"]
 [connection signal="pressed" from="ProceedToBattle" to="." method="proceed_to_battle"]
+[connection signal="button_down" from="Restart" to="Restart" method="down"]
+[connection signal="button_up" from="Restart" to="Restart" method="up"]
 [connection signal="pressed" from="SpeedButton" to="SpeedButton" method="_on_pressed"]

@@ -4,7 +4,7 @@ func register() -> void:
 	Registry.register_encounter("bandit", {
 		enemies = [
 			{
-				character = preload("res://encounters/bandit/bandit.png"),
+				character = preload("res://encounters/1/bandit/bandit.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -32,7 +32,7 @@ func register() -> void:
 	Registry.register_encounter("flower", {
 		enemies = [
 			{
-				character = preload("res://encounters/flower/flower.png"),
+				character = preload("res://encounters/1/flower/flower.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -59,7 +59,7 @@ func register() -> void:
 	Registry.register_encounter("scarecrow", {
 		enemies = [
 			{
-				character = preload("res://encounters/scarecrow/scarecrow.png"),
+				character = preload("res://encounters/2/scarecrow/scarecrow.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -87,7 +87,7 @@ func register() -> void:
 	Registry.register_encounter("cow", {
 		enemies = [
 			{
-				character = preload("res://encounters/cow/cow.png"),
+				character = preload("res://encounters/2/cow/cow.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -114,7 +114,7 @@ func register() -> void:
 	Registry.register_encounter("bees", {
 		enemies = [
 			{
-				character = preload("res://encounters/bees/bees.png"),
+				character = preload("res://encounters/3/bees/bees.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, true , true , false, false, false],
@@ -149,7 +149,7 @@ func register() -> void:
 	Registry.register_encounter("bear", {
 		enemies = [
 			{
-				character = preload("res://encounters/bear/bear.png"),
+				character = preload("res://encounters/3/bear/bear.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -184,7 +184,7 @@ func register() -> void:
 	Registry.register_encounter("wise_mystical_tree", {
 		enemies = [
 			{
-				character = preload("res://encounters/wise_mystical_tree/wise_mystical_tree.png"),
+				character = preload("res://encounters/4/wise_mystical_tree/wise_mystical_tree.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, true , true , false, false, false],
@@ -219,7 +219,7 @@ func register() -> void:
 	Registry.register_encounter("woodsman", {
 		enemies = [
 			{
-				character = preload("res://encounters/woodsman/woodsman.png"),
+				character = preload("res://encounters/4/woodsman/woodsman.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -250,7 +250,7 @@ func register() -> void:
 	Registry.register_encounter("snail", {
 		enemies = [
 			{
-				character = preload("res://encounters/snail/snail.png"),
+				character = preload("res://encounters/5/snail/snail.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, true , true , true , true , false, false],
@@ -293,7 +293,7 @@ func register() -> void:
 	Registry.register_encounter("worm", {
 		enemies = [
 			{
-				character = preload("res://encounters/worm/worm.png"),
+				character = preload("res://encounters/5/worm/worm.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -332,7 +332,7 @@ func register() -> void:
 	Registry.register_encounter("witch", {
 		enemies = [
 			{
-				character = preload("res://encounters/witch/witch.png"),
+				character = preload("res://encounters/6/witch/witch.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, true , true , true , true , false, false],
@@ -375,7 +375,7 @@ func register() -> void:
 	Registry.register_encounter("skeleton", {
 		enemies = [
 			{
-				character = preload("res://encounters/skeleton/skeleton.png"),
+				character = preload("res://encounters/6/skeleton/skeleton.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
@@ -418,7 +418,7 @@ func register() -> void:
 	Registry.register_encounter("cactus", {
 		enemies = [
 			{
-				character = preload("res://encounters/cactus/cactus.png"),
+				character = preload("res://encounters/7/cactus/cactus.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -469,7 +469,7 @@ func register() -> void:
 	Registry.register_encounter("alien", {
 		enemies = [
 			{
-				character = preload("res://encounters/alien/alien.png"),
+				character = preload("res://encounters/7/alien/alien.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, true , true , true , true , false, false],
@@ -508,7 +508,7 @@ func register() -> void:
 	Registry.register_encounter("sun", {
 		enemies = [
 			{
-				character = preload("res://encounters/sun/sun.png"),
+				character = preload("res://encounters/8/sun/sun.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
@@ -555,7 +555,7 @@ func register() -> void:
 	Registry.register_encounter("slot_machine", {
 		enemies = [
 			{
-				character = preload("res://encounters/slot_machine/slot_machine.png"),
+				character = preload("res://encounters/8/slot_machine/slot_machine.png"),
 				layout = [
 					[false, false, true , true , true , true , false, false],
 					[false, false, true , true , true , true , false, false],
@@ -598,7 +598,7 @@ func register() -> void:
 	Registry.register_encounter("police", {
 		enemies = [
 			{
-				character = preload("res://encounters/police/police.png"),
+				character = preload("res://encounters/9/police/police.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
@@ -657,7 +657,7 @@ func register() -> void:
 	Registry.register_encounter("grey_goo", {
 		enemies = [
 			{
-				character = preload("res://encounters/grey_goo/grey_goo.png"),
+				character = preload("res://encounters/9/grey_goo/grey_goo.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
@@ -708,7 +708,7 @@ func register() -> void:
 	Registry.register_encounter("president", {
 		enemies = [
 			{
-				character = preload("res://encounters/president/president.png"),
+				character = preload("res://encounters/10/president/president.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
@@ -744,7 +744,7 @@ func register() -> void:
 						position = Vector2(4, 4),
 						rotation = 0,
 					}, {
-						type = "spinach",
+						type = "salt",
 						position = Vector2(1, 1),
 						rotation = 0,
 					}, {
@@ -772,6 +772,90 @@ func register() -> void:
 						position = Vector2(4, 3),
 						rotation = 0,
 					},]
+			}
+		]
+	}, [10])
+	
+	Registry.register_encounter("capitalist", {
+		enemies = [
+			{
+				character = preload("res://encounters/10/capitalist/capitalist.png"),
+				cash = 777777,
+				layout = [
+					[false, false, false, false, false, false, false, false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, false, false, false, false, false, false, false]
+				],
+				equipment = [{
+						type = "slots",
+						position = Vector2(1, 1),
+						rotation = 0,
+					},{
+						type = "slots",
+						position = Vector2(1, 2),
+						rotation = 0,
+					},{
+						type = "slots",
+						position = Vector2(1, 3),
+						rotation = 0,
+					},{
+						type = "slots",
+						position = Vector2(1, 4),
+						rotation = 0,
+					},{
+						type = "poker_chip",
+						position = Vector2(4, 1),
+						rotation = 0,
+					},{
+						type = "poker_chip",
+						position = Vector2(4, 2),
+						rotation = 0,
+					},{
+						type = "poker_chip",
+						position = Vector2(4, 3),
+						rotation = 0,
+					},{
+						type = "poker_chip",
+						position = Vector2(4, 4),
+						rotation = 0,
+					},{
+						type = "top_hat",
+						position = Vector2(5, 1),
+						rotation = 0,
+					},{
+						type = "money_bag",
+						position = Vector2(5, 3),
+						rotation = 0,
+					},{
+						type = "money_bag",
+						position = Vector2(5, 5),
+						rotation = 0,
+					},{
+						type = "serum",
+						position = Vector2(3, 5),
+						rotation = 0,
+					},{
+						type = "serum",
+						position = Vector2(3, 6),
+						rotation = 0,
+					},{
+						type = "salt",
+						position = Vector2(1, 5),
+						rotation = 0,
+					},{
+						type = "spinach",
+						position = Vector2(2, 5),
+						rotation = 0,
+					},{
+						type = "cheese",
+						position = Vector2(1, 6),
+						rotation = 0,
+					}]
 			}
 		]
 	}, [10])

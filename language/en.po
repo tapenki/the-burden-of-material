@@ -54,6 +54,9 @@ msgstr "Scaling Items - $10"
 msgid "ui_product_economy"
 msgstr "Economy Items - $10"
 
+msgid "ui_restart"
+msgstr "Restart"
+
 msgid "message_fatigue"
 msgstr "FATIGUE"
 
@@ -356,6 +359,21 @@ msgid "item_ray_gun_title"
 msgstr "Ray Gun"
 msgid "item_ray_gun_description"
 msgstr "•Use (after 16 seconds): Shoot the enemy, dealing *{damage}* attack damage 3 times, applying *{status_applied}* of a random debuff with each hit."
+
+msgid "item_money_bag_title"
+msgstr "Money Bag"
+msgid "item_money_bag_description"
+msgstr "•Battle start (have $25): Activate superior healthcare, gaining *{health_gain}* bonus health.[br]•Battle end: Get richer, earning $2."
+
+msgid "item_top_hat_title"
+msgstr "Top Hat"
+msgid "item_top_hat_description"
+msgstr "•You have can use +1 item at a time while in possession of $25."
+
+msgid "item_serum_title"
+msgstr "Serum"
+msgid "item_serum_description"
+msgstr "•Battle start: Inject serum, gaining *{status_applied}* regeneration and delaying fatigue by 2 seconds."
 
 
 # statuses

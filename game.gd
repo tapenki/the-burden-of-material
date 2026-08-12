@@ -33,6 +33,7 @@ func start_run():
 	player_equipment.character_sprite.get_node("Cash").visible = true
 	get_node("CharacterPicker").visible = false
 	get_node("DayCounter").visible = true
+	get_node("Restart").visible = true
 	update_lives()
 	get_node("DayCounter").text = tr("ui_day_counter").format({day = day})
 

@@ -1074,3 +1074,54 @@ func register() -> void:
 				grid.add_item_stat(this, "charge", tick, "base")},
 		tags = ["treasure_loot", "active", "weapon", "offense", "scaling"]
 	}) 
+	
+	Registry.register_item("money_bag", {
+		scene = preload("res://equipment/m/money_bag/money_bag.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			health_gain = 25
+		},
+		passive_ability = {
+			generate_loot = func(_loot, grid, _this):
+				grid.add_cash(2),
+			battle_start = func(grid, this):
+				if grid.cash >= 25:
+					var health_gain = grid.get_item_stat(this, "health_gain")
+					grid.add_stat("max_health", health_gain["final"])
+					grid.recover_health(health_gain)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense", "economy"]
+	})
+	
+	Registry.register_item("top_hat", {
+		scene = preload("res://equipment/t/top_hat/top_hat.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		passive_ability = {
+			stat_modifiers = func(stat, modifiers, grid, _this):
+				if stat == "multitasking" and grid.cash >= 25:
+					modifiers["base"] += 1},
+		tags = ["treasure_loot", "passive"]
+	}) 
+	
+	Registry.register_item("serum", {
+		scene = preload("res://equipment/s/serum/serum.tscn"),
+		shape = [
+			[true , true ],
+		],
+		stats = {
+			status_applied = 1
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+				grid.add_status("regeneration", status_applied)
+				grid.add_stat("fatigue", -2)
+				this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
+	}) 
