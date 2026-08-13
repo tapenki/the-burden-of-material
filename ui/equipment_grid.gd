@@ -35,9 +35,8 @@ var statuses: Dictionary
 var stats = {
 	max_health = 50,
 	health = 50,
-	cooldown = 1.0,
 	loot_quantity = 1,
-	multitasking = 1,
+	multitasking = 1
 }
 var cash = 0
 
@@ -138,6 +137,15 @@ func set_item_stat(item, stat, value):
 		item["stat_changes"][stat] = {"base" = 0, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}
 	var offset = get_item_stat(item, stat)["final"] - value
 	item["stat_changes"][stat]["base"] -= offset
+
+func get_cooldown():
+	var cooldown = 1.0
+	var speed = get_stat("speed")["final"]
+	if speed >= 0:
+		cooldown = cooldown / (1 + speed)
+	else:
+		cooldown = cooldown * (1 + abs(speed))
+	return cooldown
 
 func roll_item_chance(odds_stat, item):
 	var odds_value = get_item_stat(item, odds_stat)["final"]
@@ -501,7 +509,7 @@ func _process(_delta: float) -> void:
 	#if not battle.get("active"):
 	#	return
 	var chargebar_max_value_tween = create_tween()
-	chargebar_max_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "max_value", get_stat("cooldown")["final"], 0.05)
+	chargebar_max_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "max_value", get_cooldown(), 0.05)
 	var chargebar_value_tween = create_tween()
 	chargebar_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "value", get_stat("charge")["final"], 0.05)
 	
@@ -530,7 +538,7 @@ func progress_fatigue(time):
 	take_damage({"base" = fatigue_damage, "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = fatigue_damage, "fatigue" = true})
 
 func _on_game_tick(tick) -> void:
-	var cooldown = get_stat("cooldown")["final"]
+	var cooldown = get_cooldown()
 	if get_stat("charge")["final"] >= cooldown:
 		use_item()
 		add_stat("charge", -cooldown)

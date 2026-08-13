@@ -104,6 +104,24 @@ func _ready() -> void:
 		tags = ["buff"]
 	})
 	
+	register_status("haste", {
+		counteracts = "slow",
+		passive_ability = {
+			stat_modifiers = func(stat, modifiers, _grid, this):
+				if stat == "speed":
+					modifiers["base"] += this["stacks"] * 0.1},
+		tags = ["buff"]
+	})
+	
+	register_status("slow", {
+		counteracts = "haste",
+		passive_ability = {
+			stat_modifiers = func(stat, modifiers, _grid, this):
+				if stat == "speed":
+					modifiers["base"] -= this["stacks"] * 0.1},
+		tags = ["debuff"]
+	})
+	
 	## pockets
 	register_item("magic_pockets_o", {
 		scene = preload("res://equipment/m/magic_pockets/pockets_o.tscn"),
