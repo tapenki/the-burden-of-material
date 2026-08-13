@@ -22,18 +22,27 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			damage = 10
+			damage = 8,
+			status_applied = 1
 		},
-		active_ability = func(grid, this): ## example active ability
+		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var damage = grid.get_item_stat(this, "damage")
 			damage["item_source"] = this
-			if grid.attack(enemy, damage):
-				var hp = enemy.get_stat("health")["final"]
-				var max_hp = enemy.get_stat("max_health")["final"]
-				if hp > 0 and hp < max_hp * 0.2:
-					enemy.set_stat("health", 0)
-					enemy.text_effect("message_execution", Color.RED),
+			if grid.attack(enemy, damage) and grid.statuses.has("strength"):
+				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+				grid.add_status("strength", -1)
+				enemy.add_status("exposure", status_applied),
+				#var hp = enemy.get_stat("health")["final"]
+				#var max_hp = enemy.get_stat("max_health")["final"]
+				#if hp > 0 and hp < max_hp * 0.2:
+					#enemy.set_stat("health", 0)
+					#enemy.text_effect("message_execution", Color.RED),
+		passive_ability = {
+			battle_start = func(grid, this):
+				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+				grid.add_status("strength", status_applied)
+				this["item_scene"].pop()},
 		tags = ["heirloom", "active", "weapon", "offense"]
 	})
 	

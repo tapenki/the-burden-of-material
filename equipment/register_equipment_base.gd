@@ -38,14 +38,10 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			health_gain = 5,
 			status_applied = 1
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var health_gain = grid.get_item_stat(this, "health_gain")
-				grid.add_stat("max_health", health_gain["final"])
-				grid.recover_health(health_gain)
 				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 				grid.add_status("strength", status_applied)
 				this["item_scene"].pop()},
@@ -553,16 +549,14 @@ func register() -> void:
 		stats = {
 			status_applied = 2
 		},
+		active_requirement = func(grid, _this):
+			return grid.get_statuses_of_tag("debuff").size() > 0,
+		active_ability = func(grid, _this):
+			var statuses = grid.get_statuses_of_tag("debuff")
+			if statuses.size() > 0:
+				var status = statuses.pick_random()
+				grid.add_status(status, -1),
 		passive_ability = {
-			game_tick = func(tick, grid, this):
-				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 2.0:
-					grid.add_item_stat(this, "charge", -2.0, "base")
-					var statuses = grid.get_statuses_of_tag("debuff")
-					if statuses.size() > 0:
-						var status = statuses.pick_random()
-						grid.add_status(status, -1)
-					this["item_scene"].pop(),
 			battle_start = func(grid, this):
 				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 				grid.add_status("dodge", status_applied)
@@ -1009,7 +1003,7 @@ func register() -> void:
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, _this):
 				if stat.substr(0, 5) == "odds_":
-					modifiers["add_mult"] += 0.25},
+					modifiers["add_mult"] += 0.20},
 		tags = ["treasure_loot", "passive"]
 	}) 
 	
@@ -1109,8 +1103,8 @@ func register() -> void:
 		tags = ["treasure_loot", "passive"]
 	}) 
 	
-	Registry.register_item("serum", {
-		scene = preload("res://equipment/s/serum/serum.tscn"),
+	Registry.register_item("adrenochrome", {
+		scene = preload("res://equipment/a/adrenochrome/adrenochrome.tscn"),
 		shape = [
 			[true , true ],
 		],
@@ -1125,3 +1119,19 @@ func register() -> void:
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
+	
+	Registry.register_item("forcefield_generator", {
+		scene = preload("res://equipment/f/forcefield_generator/forcefield_generator.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		passive_ability = {
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base"),
+			damage_taken_modifiers = func(damage, grid, this):
+				if grid.get_item_stat(this, "charge")["final"] < 5.0:
+					damage["mult_mult"] *= 0.5
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
+	})

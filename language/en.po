@@ -63,6 +63,9 @@ msgstr "FATIGUE"
 msgid "message_miss"
 msgstr "MISS"
 
+msgid "message_execution"
+msgstr "EXECUTION"
+
 # item descriptions
 
 msgid "item_magic_pockets_o_title"
@@ -108,7 +111,7 @@ msgstr "•Your items have +1 health and shield gain."
 msgid "item_milk_title"
 msgstr "Milk"
 msgid "item_milk_description"
-msgstr "•Use (under 50% health): Sip milk, recovering *{health_gain}* health."
+msgstr "•Use (missing 50% health): Sip milk, recovering *{health_gain}* health."
 
 msgid "item_cheese_title"
 msgstr "Cheese"
@@ -178,7 +181,7 @@ msgstr "•Fatigue start: Sleep on pillow, recovering *{health_gain}* health and
 msgid "item_beehive_title"
 msgstr "Beehive"
 msgid "item_beehive_description"
-msgstr "•Damaged by attack: Bees retaliate, applying *{status_applied}* poison with *{odds_0}%* chance."
+msgstr "•Damaged by attack (*{odds_0}%* chance): Bees retaliate, applying *{status_applied}* poison."
 
 msgid "item_honeycomb_title"
 msgstr "Honeycomb"
@@ -198,7 +201,7 @@ msgstr "•Use (after 8 seconds): Shoot the enemy, dealing *{damage}* attack dam
 msgid "item_berries_title"
 msgstr "Berries"
 msgid "item_berries_description"
-msgstr "•Has *{uses}* use(s).[br]•Use (under 50% health): Eat the berries, recovering *{health_gain}* health."
+msgstr "•Has *{uses}* use(s).[br]•Use (missing 50% health): Eat the berries, recovering *{health_gain}* health."
 
 msgid "item_fish_title"
 msgstr "Fish"
@@ -233,12 +236,12 @@ msgstr "•Use: Brew a potion, recovering *{health_gain}* health and applying *{
 msgid "item_magic_broom_title"
 msgstr "Magic Broom"
 msgid "item_magic_broom_description"
-msgstr "•Battle start: Ride the broom, gaining *{status_applied}* dodge.[br]•Every 2 seconds: Broom sweeps, removing 1 of a random debuff on you."
+msgstr "•Battle start: Ride the broom, gaining *{status_applied}* dodge.[br]•Use (have debuffs): Sweep with broom, removing 1 of a random debuff on you."
 
 msgid "item_cactus_title"
 msgstr "Cactus"
 msgid "item_cactus_description"
-msgstr "•Damaged by attack: Cactus retaliates, dealing *{damage}* damage with *{odds_0}%* chance."
+msgstr "•Damaged by attack (*{odds_0}%* chance): Cactus retaliates, dealing *{damage}* damage."
 
 msgid "item_plasma_core_title"
 msgstr "Plasma Core"
@@ -263,7 +266,7 @@ msgstr "•Use: Escape country, gaining *{shield_gain}* shield, 1 dodge, and pro
 msgid "item_spinach_title"
 msgstr "Spinach"
 msgid "item_spinach_description"
-msgstr "•Battle start: Eat spinach, gaining *{health_gain}* bonus health and *{status_applied}* strength."
+msgstr "•Battle start: Eat spinach, gaining *{status_applied}* strength."
 
 msgid "item_deal_with_the_devil_title"
 msgstr "Deal With The Devil"
@@ -313,7 +316,7 @@ msgstr "•Fatigue start: Star nuclear war, dealing *{damage}* attack damage and
 msgid "item_skull_title"
 msgstr "Skull"
 msgid "item_skull_description"
-msgstr "•You have can use +1 item at a time while under 50% health."
+msgstr "•You have can use +1 item at a time while missing 50% health."
 
 msgid "item_bones_title"
 msgstr "Bones"
@@ -328,7 +331,7 @@ msgstr "•Has *{uses}* use(s).[br]•Use: Sound the trumpet, gaining *{status_a
 msgid "item_regenerative_tissue_title"
 msgstr "Regenerative Tissue"
 msgid "item_regenerative_tissue_description"
-msgstr "•Damaged by attack: Adapt, gaining *{status_applied}* regeneration with *{odds_0}%* chance."
+msgstr "•Damaged by attack (*{odds_0}%* chance): Adapt, gaining *{status_applied}* regeneration."
 
 msgid "item_shovel_title"
 msgstr "Shovel"
@@ -343,12 +346,12 @@ msgstr "•Use: Spin the slots! *{odds_0}%* chance for each of the following:[br
 msgid "item_sheet_metal_title"
 msgstr "Sheet Metal"
 msgid "item_sheet_metal_description"
-msgstr "•Attack incoming: Block, reducing damage taken by 3 with *{odds_0}%* chance."
+msgstr "•Attack incoming (*{odds_0}%* chance): Block, reducing damage taken by 3."
 
 msgid "item_poker_chip_title"
 msgstr "Poker Chip"
 msgid "item_poker_chip_description"
-msgstr "•Your items have +25% probability."
+msgstr "•Your items have +20% probability."
 
 msgid "item_alien_beacon_title"
 msgstr "Alien Beacon"
@@ -370,10 +373,15 @@ msgstr "Top Hat"
 msgid "item_top_hat_description"
 msgstr "•You have can use +1 item at a time while in possession of $25."
 
-msgid "item_serum_title"
-msgstr "Serum"
-msgid "item_serum_description"
-msgstr "•Battle start: Inject serum, gaining *{status_applied}* regeneration and delaying fatigue by 2 seconds."
+msgid "item_adrenochrome_title"
+msgstr "Adrenochrome"
+msgid "item_adrenochrome_description"
+msgstr "•Battle start: Inject adrenochrome, gaining *{status_applied}* regeneration and delaying fatigue by 2 seconds."
+
+msgid "item_forcefield_generator_title"
+msgstr "Forcefield Generator"
+msgid "item_forcefield_generator_description"
+msgstr "•Attack incoming (first 5 seconds): Deflect, reducing damage taken to x0.5."
 
 
 # statuses
@@ -425,15 +433,12 @@ msgstr "•Your items have +1 damage for each stack of strength.[br]•Counterac
 msgid "item_zweihander_title"
 msgstr "Zweihander"
 msgid "item_zweihander_description"
-msgstr "•Use: Slash an enemy, dealing *{damage}* attack damage. Then, if the enemy health is below 20%, execute your foe."
+msgstr "•Use: Slash an enemy, dealing *{damage}* attack damage and consuming 1 strength to apply *{status_applied}* exposure.[br]•Battle start: Draw power from the sword, gaining *{status_applied}* strength."
 
 msgid "item_whetstone_title"
 msgstr "Whetstone"
 msgid "item_whetstone_description"
 msgstr "•Connected items have +15% damage."
-
-msgid "message_execution"
-msgstr "EXECUTION"
 
 # chef
 
@@ -464,7 +469,7 @@ msgstr "•Use: Set an enemy on fire, dealing *{damage}* attack damage.[br]•Co
 msgid "item_fisticuffs_title"
 msgstr "Fisticuffs"
 msgid "item_fisticuffs_description"
-msgstr "•Use: Punch an enemy, dealing *{damage}* attack damage. Hits twice when below 50% health."
+msgstr "•Use: Punch an enemy, dealing *{damage}* attack damage. Hits twice while missing 50% health."
 
 msgid "item_bleach_title"
 msgstr "Bleach"

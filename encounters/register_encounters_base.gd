@@ -833,27 +833,15 @@ func register() -> void:
 						rotation = 0,
 					},{
 						type = "money_bag",
-						position = Vector2(5, 5),
+						position = Vector2(4, 5),
 						rotation = 0,
 					},{
-						type = "serum",
-						position = Vector2(3, 5),
-						rotation = 0,
-					},{
-						type = "serum",
-						position = Vector2(3, 6),
-						rotation = 0,
-					},{
-						type = "salt",
-						position = Vector2(1, 5),
-						rotation = 0,
-					},{
-						type = "spinach",
+						type = "adrenochrome",
 						position = Vector2(2, 5),
 						rotation = 0,
 					},{
-						type = "cheese",
-						position = Vector2(1, 6),
+						type = "adrenochrome",
+						position = Vector2(2, 6),
 						rotation = 0,
 					}]
 			}
