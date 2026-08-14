@@ -303,7 +303,7 @@ func register() -> void:
 				var health_gain = grid.get_item_stat(this, "health_gain")
 				grid.recover_health(health_gain)
 				for item in grid.equipment:
-					grid.add_item_stat(item, "uses", 1, "base")
+					grid.add_item_stat(item, "uses", 3, "base")
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -411,12 +411,14 @@ func register() -> void:
 			[true , true , true ],
 		],
 		stats = {
+			status_applied = 1,
 			uses = 3
 		},
 		active_requirement = func(grid, this):
 			return grid.get_item_stat(this, "uses")["final"] >= 1,
 		active_ability = func(grid, this):
-			grid.add_status("dodge", 1)
+			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+			grid.add_status("dodge", status_applied)
 			grid.add_item_stat(this, "uses", -1, "base"),
 		tags = ["treasure_loot", "active", "food"]
 	}) 
@@ -561,7 +563,7 @@ func register() -> void:
 				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
 				grid.add_status("dodge", status_applied)
 				this["item_scene"].pop()},
-		tags = ["treasure_loot", "passive"]
+		tags = ["treasure_loot", "passive", "active", "defense"]
 	}) 
 	
 	Registry.register_item("cactus", {
@@ -694,7 +696,7 @@ func register() -> void:
 				var shield_gain = grid.get_item_stat(this, "shield_gain")
 				grid.recover_shield(shield_gain)
 				var enemy = grid.get_enemy()
-				enemy.add_stat("charge", -0.4)
+				enemy.progress_charge(-0.4)
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	})
@@ -738,8 +740,8 @@ func register() -> void:
 			var shield_gain = grid.get_item_stat(this, "shield_gain")
 			grid.recover_shield(shield_gain)
 			var enemy = grid.get_enemy()
-			enemy.add_stat("charge", -0.2),
-		tags = ["treasure_loot", "passive", "defense"]
+			enemy.progress_charge(-0.2),
+		tags = ["treasure_loot", "active", "defense"]
 	}) 
 	
 	Registry.register_item("bulletproof_vest", {
@@ -755,7 +757,7 @@ func register() -> void:
 			damage_taken = func(damage, grid, this):
 				if damage.get("attack") and damage["final"] >= 10:
 					var enemy = grid.get_enemy()
-					enemy.add_stat("charge", -0.2)
+					enemy.progress_charge(-0.2)
 					this["item_scene"].pop(),
 			battle_start = func(grid, this):
 				var shield_gain = grid.get_item_stat(this, "shield_gain")
@@ -779,7 +781,7 @@ func register() -> void:
 			var damage = grid.get_item_stat(this, "damage")
 			damage["item_source"] = this
 			if grid.attack(enemy, damage):
-				enemy.add_stat("charge", -0.2),
+				enemy.progress_charge(-0.2),
 		tags = ["treasure_loot", "active", "weapon", "offense"],
 	}) 
 	
@@ -1003,7 +1005,7 @@ func register() -> void:
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, _this):
 				if stat.substr(0, 5) == "odds_":
-					modifiers["add_mult"] += 0.20},
+					modifiers["add_mult"] += 0.1},
 		tags = ["treasure_loot", "passive"]
 	}) 
 	
@@ -1135,3 +1137,41 @@ func register() -> void:
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	})
+	
+	Registry.register_item("tractor_beam", {
+		scene = preload("res://equipment/t/tractor_beam/tractor_beam.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			status_applied = 2
+		},
+		active_ability = func(grid, this):
+			var enemy = grid.get_enemy()
+			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+			enemy.add_status("haste", -1)
+			enemy.add_status("slow", status_applied),
+		tags = ["treasure_loot", "active", "defense", "scaling"]
+	}) 
+	
+	Registry.register_item("crank", {
+		scene = preload("res://equipment/c/crank/crank.tscn"),
+		shape = [
+			[true ],
+			[true ],
+			[true ],
+		],
+		stats = {
+			status_applied = 2,
+			uses = 5,
+		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
+		active_ability = func(grid, this):
+			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+			grid.add_status("haste", status_applied)
+			grid.add_item_stat(this, "uses", -1),
+		tags = ["treasure_loot", "active", "scaling"]
+	}) 

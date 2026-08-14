@@ -28,7 +28,6 @@ mouse_default_cursor_shape = 2
 [node name="Shape2" type="Control" parent="SelectionArea" unique_id=845606837]
 anchors_preset = 0
 offset_left = 48.0
-offset_top = 48.0
 offset_right = 96.0
 offset_bottom = 96.0
 mouse_filter = 1

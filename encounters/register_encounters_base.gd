@@ -583,6 +583,10 @@ func register() -> void:
 						position = Vector2(2, 2),
 						rotation = 0,
 					},{
+						type = "crank",
+						position = Vector2(5, 3),
+						rotation = 0,
+					},{
 						type = "sheet_metal",
 						position = Vector2(2, 4),
 						rotation = 0,
@@ -847,3 +851,66 @@ func register() -> void:
 			}
 		]
 	}, [10])
+	
+	Registry.register_encounter("ufo", {
+		enemies = [
+			{
+				character = preload("res://encounters/11/ufo/ufo.png"),
+				layout = [
+					[false, false, false, false, false, false, false, false],
+					[false, true , true , true , true , true , true , false],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[false, true , true , true , true , true , true , false],
+					[false, false, false, false, false, false, false, false]
+				],
+				equipment = [{
+						type = "sheet_metal",
+						position = Vector2(1, 5),
+						rotation = 0,
+					},{
+						type = "sheet_metal",
+						position = Vector2(3, 5),
+						rotation = 0,
+					},{
+						type = "sheet_metal",
+						position = Vector2(5, 5),
+						rotation = 0,
+					},{
+						type = "forcefield_generator",
+						position = Vector2(0, 4),
+						rotation = 0,
+					},{
+						type = "tractor_beam",
+						position = Vector2(6, 2),
+						rotation = 0,
+					},{
+						type = "plasma_core",
+						position = Vector2(3, 2),
+						rotation = 0,
+					},{
+						type = "ray_gun",
+						position = Vector2(0, 2),
+						rotation = 0,
+					},{
+						type = "ray_gun",
+						position = Vector2(1, 3),
+						rotation = 1,
+					},{
+						type = "adrenochrome",
+						position = Vector2(1, 1),
+						rotation = 0,
+					},{
+						type = "adrenochrome",
+						position = Vector2(3, 1),
+						rotation = 0,
+					},{
+						type = "adrenochrome",
+						position = Vector2(5, 1),
+						rotation = 0,
+					}]
+			}
+		]
+	}, [11])

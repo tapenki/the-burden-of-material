@@ -155,6 +155,15 @@ func equip(from_position):
 	return true
 
 func unequip():
+	equipment_reference["position"] = position / 48 + Vector2(grid.offset_x, grid.offset_y)
+	
+	if equipment_reference["rotation"] == 1: ## jank???
+		equipment_reference["position"] -= Vector2(grid_size.y, 0)
+	if equipment_reference["rotation"] == 2:
+		equipment_reference["position"] -= Vector2(grid_size.x, grid_size.y)
+	if equipment_reference["rotation"] == 3:
+		equipment_reference["position"] -= Vector2(0, grid_size.x)
+	
 	equipment_reference["equipped"] = false
 	grid.disconnect_item(equipment_reference)
 	z_index = 3

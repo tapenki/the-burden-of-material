@@ -34,4 +34,12 @@ offset_bottom = 96.0
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 
+[node name="Shape3" type="Control" parent="SelectionArea" unique_id=1980306149]
+anchors_preset = 0
+offset_left = 48.0
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

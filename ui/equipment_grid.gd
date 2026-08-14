@@ -138,14 +138,14 @@ func set_item_stat(item, stat, value):
 	var offset = get_item_stat(item, stat)["final"] - value
 	item["stat_changes"][stat]["base"] -= offset
 
-func get_cooldown():
-	var cooldown = 1.0
+func get_speed():
+	var result = 1.0
 	var speed = get_stat("speed")["final"]
 	if speed >= 0:
-		cooldown = cooldown / (1 + speed)
+		result = result * (1 + speed)
 	else:
-		cooldown = cooldown * (1 + abs(speed))
-	return cooldown
+		result = result / (1 + abs(speed))
+	return result
 
 func roll_item_chance(odds_stat, item):
 	var odds_value = get_item_stat(item, odds_stat)["final"]
@@ -461,7 +461,7 @@ func recover_shield(gain):
 	add_stat("shield", gain["final"])
 	text_effect("+" + str(gain["final"]), Color.ORANGE)
 
-func use_item():
+func use_item(rest = true):
 	var useable_items = []
 	for item in equipment:
 		var item_data = Registry.item_data[item["type"]]
@@ -485,7 +485,7 @@ func use_item():
 				useable_items.erase(item)
 			else:
 				break
-	else:
+	elif rest:
 		for item in equipment:
 			var item_data = Registry.item_data[item["type"]]
 			if item_data.has("active_ability") and item.get("used"):
@@ -508,11 +508,6 @@ func _process(_delta: float) -> void:
 	#var battle = get_node("/root/Game").battle
 	#if not battle.get("active"):
 	#	return
-	var chargebar_max_value_tween = create_tween()
-	chargebar_max_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "max_value", get_cooldown(), 0.05)
-	var chargebar_value_tween = create_tween()
-	chargebar_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "value", get_stat("charge")["final"], 0.05)
-	
 	var hp = get_stat("health")["final"]
 	var max_hp = get_stat("max_health")["final"]
 	var lifebar_max_value_tween = create_tween()
@@ -527,23 +522,29 @@ func _process(_delta: float) -> void:
 func progress_fatigue(time):
 	add_stat("fatigue", time)
 	var fatigue = get_stat("fatigue")["final"]
-	var threshold = get_stat("fatigue_threshold")["final"]
-	if fatigue < 20 + threshold:
-		return
-	if threshold == 0:
-		fatigue_start.emit([self])
-		text_effect("message_fatigue", Color.PURPLE)
-	var fatigue_damage = 1 + int(floor(threshold))
-	add_stat("fatigue_threshold", 0.5)
-	take_damage({"base" = fatigue_damage, "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = fatigue_damage, "fatigue" = true})
+	while fatigue >= 20 + get_stat("fatigue_threshold")["final"]:
+		if get_stat("fatigue_threshold")["final"] == 0:
+			fatigue_start.emit([self])
+			text_effect("message_fatigue", Color.PURPLE)
+		var fatigue_damage = 1 + int(floor(get_stat("fatigue_threshold")["final"]))
+		add_stat("fatigue_threshold", 0.5)
+		take_damage({"base" = fatigue_damage, "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = fatigue_damage, "fatigue" = true})
+
+func progress_charge(time):
+	add_stat("charge", time)
+	
+	## tween the chargebar so player can see charge progress
+	var chargebar_value_tween = create_tween()
+	chargebar_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "value", get_stat("charge")["final"], 0.05)
+	
+	while get_stat("charge")["final"] >= 1.0:
+		use_item()
+		add_stat("charge", -1.0)
+
 
 func _on_game_tick(tick) -> void:
-	var cooldown = get_cooldown()
-	if get_stat("charge")["final"] >= cooldown:
-		use_item()
-		add_stat("charge", -cooldown)
-	add_stat("charge", tick)
-	
+	var speed = get_speed()
+	progress_charge(tick * speed)
 	progress_fatigue(tick)
 	
 	game_tick.emit([tick, self])
