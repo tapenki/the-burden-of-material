@@ -45,8 +45,7 @@ func init_battle(encounter):
 	player_equipment.team = 0
 	player_equipment.target_team = 1
 	player_equipment.target_enemy = 0
-	var cooldown = player_equipment.get_stat("cooldown")["final"]
-	player_equipment.add_stat("charge", cooldown*0.5)
+	player_equipment.add_stat("charge", 0.5)
 	
 	player_equipment.character_sprite.get_node("LifeBar").visible = true
 	player_equipment.character_sprite.get_node("ChargeBar").visible = true
@@ -169,15 +168,15 @@ func proceed_to_battle():
 func items_from_pool(list, pool, quantity):
 	if not Registry.item_tag_lists.has(pool):
 		return
-	var valid_items = Registry.item_tag_lists[pool].duplicate()
-	for item in list:
-		valid_items.erase(item)
+	var valid_items = Registry.item_tag_lists[pool]#.duplicate()
+	#for item in list:
+	#	valid_items.erase(item)
 	for i in quantity:
 		if valid_items.size() == 0:
 			return
 		var chosen_item = valid_items.pick_random()
 		list.append(chosen_item)
-		valid_items.erase(chosen_item)
+		#valid_items.erase(chosen_item)
 
 func generate_reward(items):
 	var prize_items = []

@@ -22,27 +22,25 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			damage = 8,
+			damage = 10,
 			status_applied = 1
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			if grid.attack(enemy, damage) and grid.statuses.has("strength"):
+			var cycle = grid.get_item_stat(this, "cycle")["final"]
+			if cycle % 2 == 0:
 				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
-				grid.add_status("strength", -1)
-				enemy.add_status("exposure", status_applied),
+				enemy.add_status("exposure", status_applied)
+			else:
+				var damage = grid.get_item_stat(this, "damage")
+				damage["item_source"] = this
+				grid.attack(enemy, damage)
+			grid.add_item_stat(this, "cycle", 1),
 				#var hp = enemy.get_stat("health")["final"]
 				#var max_hp = enemy.get_stat("max_health")["final"]
 				#if hp > 0 and hp < max_hp * 0.2:
 					#enemy.set_stat("health", 0)
 					#enemy.text_effect("message_execution", Color.RED),
-		passive_ability = {
-			battle_start = func(grid, this):
-				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
-				grid.add_status("strength", status_applied)
-				this["item_scene"].pop()},
 		tags = ["heirloom", "active", "weapon", "offense"]
 	})
 	
@@ -79,7 +77,7 @@ func register() -> void:
 		},{
 			type = "whetstone",
 			position = Vector2(4, 4),
-			rotation = 3,
+			rotation = 0,
 		}]
 	})
 	
@@ -196,12 +194,12 @@ func register() -> void:
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 5:
+				if grid.get_item_stat(this, "charge")["final"] >= 8:
 					var enemy = grid.get_enemy()
 					var damage = grid.get_item_stat(this, "damage")
 					damage["item_source"] = this
 					if grid.attack(enemy, damage):
-						enemy.add_stat("charge", -2)
+						enemy.add_stat("charge", -3)
 					grid.disable_item(this)
 					this["item_scene"].pop()},
 		tags = ["heirloom", "passive", "weapon", "offense"]
@@ -254,7 +252,7 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			status_applied = 3,
+			status_applied = 4,
 			uses = 1
 		},
 		active_requirement = func(grid, this):
@@ -277,10 +275,6 @@ func register() -> void:
 			rotation = 0,
 		}, {
 			type = "fisticuffs",
-			position = Vector2(3, 4),
-			rotation = 0,
-		}, {
-			type = "tractor_beam",
 			position = Vector2(3, 4),
 			rotation = 0,
 		}]

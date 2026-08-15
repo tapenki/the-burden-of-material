@@ -211,7 +211,7 @@ msgstr "•Has *{uses}* use(s).[br]•Use: Eat the fish, gaining *{status_applie
 msgid "item_mushroom_title"
 msgstr "Mushroom"
 msgid "item_mushroom_description"
-msgstr "•Use: Spread the spores, recovering *{health_gain}* health and applying *{status_applied}* poison to an enemy."
+msgstr "•Use: Have a fungus, recovering *{health_gain}* health and applying *{status_applied}* poison to an enemy."
 
 msgid "item_snail_shell_title"
 msgstr "Snail's Shell"
@@ -393,6 +393,16 @@ msgstr "Crank"
 msgid "item_crank_description"
 msgstr "•Has *{uses}* use(s).[br]•Use: Pull the crank, gaining *{status_applied}* haste."
 
+msgid "item_leftovers_title"
+msgstr "Leftovers"
+msgid "item_leftovers_description"
+msgstr "•Battle start: Finish leftovers, gaining *{health_gain}* bonus health and *{status_applied}* poison."
+
+msgid "item_pox_title"
+msgstr "Pox"
+msgid "item_pox_description"
+msgstr "•Battle start: Spread disease, applying *{status_applied}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
+
 
 # statuses
 
@@ -457,7 +467,7 @@ msgstr "•You use items 10% slower.[br]•Counteracts haste."
 msgid "item_zweihander_title"
 msgstr "Zweihander"
 msgid "item_zweihander_description"
-msgstr "•Use: Slash an enemy, dealing *{damage}* attack damage and consuming 1 strength to apply *{status_applied}* exposure.[br]•Battle start: Draw power from the sword, gaining *{status_applied}* strength."
+msgstr "•Use 1: Study the blade, applying *{status_applied}* exposure to an enemy.[br]•Use 2: Slash an enemy, dealing *{damage}* attack damage."
 
 msgid "item_whetstone_title"
 msgstr "Whetstone"
@@ -481,7 +491,7 @@ msgstr "•Use: Eat egg, recovering *{health_gain}* health and gaining *{status_
 msgid "item_bomb_title"
 msgstr "Bomb"
 msgid "item_bomb_description"
-msgstr "•After 5 seconds: Explode an enemy, dealing *{damage}* attack damage and stunning them for 2 seconds."
+msgstr "•After 8 seconds: Explode an enemy, dealing *{damage}* attack damage and stunning them for 3 seconds."
 
 msgid "item_matches_title"
 msgstr "Matches"

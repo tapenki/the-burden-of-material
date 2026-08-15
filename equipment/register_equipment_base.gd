@@ -1175,3 +1175,45 @@ func register() -> void:
 			grid.add_item_stat(this, "uses", -1),
 		tags = ["treasure_loot", "active", "scaling"]
 	}) 
+	
+	Registry.register_item("leftovers", {
+		scene = preload("res://equipment/l/leftovers/leftovers.tscn"),
+		shape = [
+			[true ],
+			[true ],
+		],
+		stats = {
+			health_gain = 25,
+			status_applied = 2,
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var health_gain = grid.get_item_stat(this, "health_gain")
+				grid.add_stat("max_health", health_gain["final"])
+				grid.recover_health(health_gain)
+				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+				grid.add_status("poison", status_applied)
+				this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
+	}) 
+	
+	Registry.register_item("pox", {
+		scene = preload("res://equipment/p/pox/pox.tscn"),
+		shape = [
+			[true ],
+			[true ],
+		],
+		stats = {
+			odds_0 = 25,
+			status_applied = 2,
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var enemy = grid.get_enemy()
+				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+				enemy.add_status("poison", status_applied),
+			generate_loot = func(loot, grid, this):
+				if grid.roll_item_chance("odds_0", this):
+					loot.append("pox")},
+		tags = ["treasure_loot", "passive", "offense", "economy"]
+	})
