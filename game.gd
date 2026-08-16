@@ -207,20 +207,7 @@ func proceed_to_rewards():
 			get_tree().reload_current_scene()
 			return
 		
-		var valid_loot = []
-		
-		for item in enemy_equipment.equipment:
-			valid_loot.append(item)
-		
-		for i in player_equipment.get_stat("loot_quantity")["final"]:
-			if valid_loot.size() <= 0:
-				break
-			var chosen_item = valid_loot.pick_random()
-			rewards.append(chosen_item["type"])
-			valid_loot.erase(chosen_item)
-		
 			#get_node("RewardBackground/Title").text = "ui_stolen_goods"
-		player_equipment.add_cash(3)
 	else:
 		if lives <= 0:
 			erase_run()
@@ -228,9 +215,8 @@ func proceed_to_rewards():
 			return
 		#else:
 			#get_node("RewardBackground/Title").text = "ui_gift_from_grandma"
-		player_equipment.add_cash(5)
 	
-	items_from_pool(rewards, "treasure_loot", 3)
+	items_from_pool(rewards, "treasure_loot", 4)
 	
 	player_equipment.generate_loot.emit([rewards, player_equipment])
 	
@@ -238,6 +224,8 @@ func proceed_to_rewards():
 	
 	items_from_pool(pocket_reward, "pockets", 1)
 	generate_reward(pocket_reward)
+	
+	player_equipment.add_cash(3)
 	
 	trader_selling = trader_sells.pick_random()
 	get_node("TraderUI/Product").text = "ui_product_" + trader_selling
@@ -267,7 +255,6 @@ func proceed_to_rewards():
 	#get_node("BattleTimer").visible = false
 	get_node("SpeedButton").visible = false
 	get_node("BattleEndLabel").visible = false
-	battle["active"] = false
 	player_equipment.can_edit = true
 	write_run()
 

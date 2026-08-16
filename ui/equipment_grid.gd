@@ -35,7 +35,6 @@ var statuses: Dictionary
 var stats = {
 	max_health = 50,
 	health = 50,
-	loot_quantity = 1,
 	multitasking = 1
 }
 var cash = 0
@@ -409,8 +408,8 @@ func get_connected_items(item, connections_index):
 
 func get_enemy():
 	var battle = get_node("/root/Game").battle
-	if not battle.get("active"):
-		return null
+	#if not battle.get("active"):
+	#	return null
 	return battle["teams"][target_team][target_enemy]
 
 func take_damage(damage):

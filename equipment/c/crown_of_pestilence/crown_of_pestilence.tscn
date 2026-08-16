@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://c836lc6wjafk0"]
 
-[ext_resource type="Script" uid="uid://hcvljlmyr8es" path="res://ui/equipment_item.gd" id="1_31m8i"]
-[ext_resource type="Texture2D" uid="uid://dotqu708ueoyc" path="res://equipment/l/leaden_crown/leaden_crown.png" id="2_eovip"]
+[ext_resource type="Script" uid="uid://hcvljlmyr8es" path="res://ui/equipment_item.gd" id="1_yymil"]
+[ext_resource type="Texture2D" uid="uid://dotqu708ueoyc" path="res://equipment/c/crown_of_pestilence/crown_of_pestilence.png" id="2_iiqtp"]
 
 [node name="LeadenCrown" type="Control" unique_id=1620977827]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_31m8i")
+script = ExtResource("1_yymil")
 
 [node name="Sprite" type="TextureRect" parent="." unique_id=1247240217]
 layout_mode = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = ExtResource("2_eovip")
+texture = ExtResource("2_iiqtp")
 
 [node name="SelectionArea" type="Control" parent="." unique_id=761036972]
 anchors_preset = 0

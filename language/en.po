@@ -116,7 +116,7 @@ msgstr "•Use (missing 50% health): Sip milk, recovering *{health_gain}* health
 msgid "item_cheese_title"
 msgstr "Cheese"
 msgid "item_cheese_description"
-msgstr "•Use (have poison): Eat cheese, removing 3 poison and gaining *{status_applied}* regeneration."
+msgstr "•Use (be poisoned): Eat cheese, removing 3 poison and gaining *{status_applied}* regeneration."
 
 msgid "item_shiv_title"
 msgstr "Shiv"
@@ -126,7 +126,7 @@ msgstr "•Use: Stab an enemy, dealing *{damage}* attack damage."
 msgid "item_bandana_title"
 msgstr "Bandana"
 msgid "item_bandana_description"
-msgstr "•Steal +1 item when defeating an enemy."
+msgstr "•Battle end: Mug the enemy."
 
 msgid "item_roots_title"
 msgstr "Roots"
@@ -236,7 +236,7 @@ msgstr "•Use: Brew a potion, recovering *{health_gain}* health and applying *{
 msgid "item_magic_broom_title"
 msgstr "Magic Broom"
 msgid "item_magic_broom_description"
-msgstr "•Battle start: Ride the broom, gaining *{status_applied}* dodge.[br]•Use (have debuffs): Sweep with broom, removing 1 of a random debuff on you."
+msgstr "•Battle start: Ride the broom, gaining *{status_applied}* dodge.[br]•Use (be debuffed): Sweep with broom, removing 1 of a random debuff on you."
 
 msgid "item_cactus_title"
 msgstr "Cactus"
@@ -403,10 +403,15 @@ msgstr "Pox"
 msgid "item_pox_description"
 msgstr "•Battle start: Spread disease, applying *{status_applied}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
-msgid "item_leaden_crown_title"
-msgstr "Leaden Crown"
-msgid "item_leaden_crown_description"
-msgstr "•Incoming attack: Lead shields you, reducing damage taken by 5.[br]•Damaged by attack: Be poisoned by lead, applying *{status_applied}* poison to you."
+msgid "item_crown_of_pestilence_title"
+msgstr "Crown of Pestilence"
+msgid "item_crown_of_pestilence_description"
+msgstr "•Incoming attack: Pestilence shields you, reducing damage taken by 5.[br]•Damaged by attack: Be poisoned by pestilence, recieving *{status_applied}* poison."
+
+msgid "item_fly_title"
+msgstr "Fly"
+msgid "item_fly_description"
+msgstr "•Use (be poisoned): Command the fly to attack, applying *{status_applied}* poison to the enemy."
 
 # statuses
 

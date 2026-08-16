@@ -89,9 +89,12 @@ func register() -> void:
 			[true , false],
 		],
 		passive_ability = {
-			stat_modifiers = func(stat, modifiers, _grid, _this):
-				if stat == "loot_quantity":
-					modifiers["base"] += 1},
+			generate_loot = func(loot, grid, _this):
+				var enemy = grid.get_enemy()
+				if enemy.equipment.size() > 0:
+					var chosen_item = enemy.equipment.pick_random()
+					loot.append(chosen_item["type"])
+					enemy.equipment.erase(chosen_item)},
 		tags = ["treasure_loot", "passive", "economy"]
 	}) 
 	
@@ -534,7 +537,7 @@ func register() -> void:
 			item_used = func(item, grid, this):
 				if grid.get_connected_items(this, 0).has(item):
 					grid.add_item_stat(this, "health_gain", 1)
-					grid.add_item_stat(this, "status", 1)
+					grid.add_item_stat(this, "status_applied", 1)
 					this["item_scene"].pop()
 					grid.disable_item(item)},
 		tags = ["treasure_loot", "active"]
@@ -1224,8 +1227,8 @@ func register() -> void:
 		tags = ["treasure_loot", "passive", "offense", "economy"]
 	})
 	
-	Registry.register_item("leaden_crown", {
-		scene = preload("res://equipment/l/leaden_crown/leaden_crown.tscn"),
+	Registry.register_item("crown_of_pestilence", {
+		scene = preload("res://equipment/c/crown_of_pestilence/crown_of_pestilence.tscn"),
 		shape = [
 			[true , true ],
 			[true , true ],
@@ -1244,4 +1247,21 @@ func register() -> void:
 					grid.add_status("poison", status_applied)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
+	})
+	
+	Registry.register_item("fly", {
+		scene = preload("res://equipment/f/fly/fly.tscn"),
+		shape = [
+			[true ],
+		],
+		stats = {
+			status_applied = 3
+		},
+		active_requirement = func(grid, _this):
+			return grid.statuses.has("poison"),
+		active_ability = func(grid, this):
+			var enemy = grid.get_enemy()
+			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+			enemy.add_status("poison", status_applied),
+		tags = ["treasure_loot", "active", "offense", "scaling"]
 	})

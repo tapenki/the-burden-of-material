@@ -918,3 +918,106 @@ func register() -> void:
 			}
 		]
 	}, [11])
+	
+	Registry.register_encounter("pestilence", {
+		enemies = [
+			{
+				character = preload("res://encounters/12/pestilence/pestilence.png"),
+				layout = [
+					[false, false, true , true , true , true , false, false],
+					[false, true , true , true , true , true , true , false],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[false, true , true , true , true , true , true , false],
+					[false, false, true , true , true , true , false, false]
+				],
+				equipment = [{
+						type = "pox",
+						position = Vector2(2, 0),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(4, 0),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(1, 1),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(3, 1),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(5, 1),
+						rotation = 1,
+					}, {
+						type = "pox",
+						position = Vector2(2, 7),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(4, 7),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(1, 6),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(3, 6),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(5, 6),
+						rotation = 1,
+					},{
+						type = "crown_of_pestilence",
+						position = Vector2(3, 3),
+						rotation = 0,
+					},{
+						type = "leftovers",
+						position = Vector2(0, 3),
+						rotation = 0,
+					},{
+						type = "leftovers",
+						position = Vector2(1, 3),
+						rotation = 0,
+					},{
+						type = "leftovers",
+						position = Vector2(2, 3),
+						rotation = 0,
+					},{
+						type = "leftovers",
+						position = Vector2(5, 3),
+						rotation = 0,
+					},{
+						type = "leftovers",
+						position = Vector2(6, 3),
+						rotation = 0,
+					},{
+						type = "leftovers",
+						position = Vector2(7, 3),
+						rotation = 0,
+					},{
+						type = "fly",
+						position = Vector2(0, 2),
+						rotation = 0,
+					},{
+						type = "fly",
+						position = Vector2(4, 2),
+						rotation = 0,
+					},{
+						type = "fly",
+						position = Vector2(2, 5),
+						rotation = 0,
+					},{
+						type = "fly",
+						position = Vector2(6, 5),
+						rotation = 0,
+					}]
+			}
+		]
+	}, [12])
