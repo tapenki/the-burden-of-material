@@ -800,13 +800,16 @@ func register() -> void:
 			damage["item_source"] = this
 			grid.attack(enemy, damage),
 		passive_ability = {
-			rested = func(grid, this):
-				var enemy = grid.get_enemy()
-				var damage = grid.get_item_stat(this, "damage")
-				damage["item_source"] = this
-				grid.attack(enemy, damage)
-				this["item_scene"].pop()},
-		tags = ["treasure_loot", "active", "weapon", "offense"]
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				if grid.get_item_stat(this, "charge")["final"] >= 5.0:
+					grid.add_item_stat(this, "charge", -5.0, "base")
+					var enemy = grid.get_enemy()
+					var damage = grid.get_item_stat(this, "damage")
+					damage["item_source"] = this
+					grid.attack(enemy, damage)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "active", "passive", "weapon", "offense"]
 	}) 
 	
 	Registry.register_item("defense_drone", {
@@ -822,11 +825,14 @@ func register() -> void:
 			var shield_gain = grid.get_item_stat(this, "shield_gain")
 			grid.recover_shield(shield_gain),
 		passive_ability = {
-			rested = func(grid, this):
-				var shield_gain = grid.get_item_stat(this, "shield_gain")
-				grid.recover_shield(shield_gain)
-				this["item_scene"].pop()},
-		tags = ["treasure_loot", "active", "defense"]
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				if grid.get_item_stat(this, "charge")["final"] >= 5.0:
+					grid.add_item_stat(this, "charge", -5.0, "base")
+					var shield_gain = grid.get_item_stat(this, "shield_gain")
+					grid.recover_shield(shield_gain)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "active", "passive", "defense"]
 	}) 
 	
 	Registry.register_item("nuclear_launch_codes", {
@@ -1216,4 +1222,26 @@ func register() -> void:
 				if grid.roll_item_chance("odds_0", this):
 					loot.append("pox")},
 		tags = ["treasure_loot", "passive", "offense", "economy"]
+	})
+	
+	Registry.register_item("leaden_crown", {
+		scene = preload("res://equipment/l/leaden_crown/leaden_crown.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			status_applied = 1,
+		},
+		passive_ability = {
+			damage_taken_modifiers = func(damage, _grid, this):
+				if damage.get("attack"):
+					damage["flat"] -= 5
+					this["item_scene"].pop(),
+			damage_taken = func(damage, grid, this):
+				if damage.get("attack"):
+					var status_applied = grid.get_item_stat(this, "status_applied")["final"]
+					grid.add_status("poison", status_applied)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
 	})

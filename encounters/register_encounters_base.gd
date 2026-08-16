@@ -673,38 +673,42 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "attack_drone",
-						position = Vector2(1, 2),
-						rotation = 0,
-					}, {
-						type = "attack_drone",
-						position = Vector2(4, 5),
+						type = "defense_drone",
+						position = Vector2(1, 1),
 						rotation = 0,
 					}, {
 						type = "defense_drone",
-						position = Vector2(4, 2),
+						position = Vector2(4, 1),
 						rotation = 0,
 					}, {
-						type = "defense_drone",
+						type = "attack_drone",
+						position = Vector2(4, 3),
+						rotation = 0,
+					}, {
+						type = "attack_drone",
+						position = Vector2(1, 3),
+						rotation = 0,
+					}, {
+						type = "forcefield_generator",
+						position = Vector2(3, 5),
+						rotation = 0,
+					}, {
+						type = "slime",
+						position = Vector2(2, 5),
+						rotation = 2,
+					}, {
+						type = "slime",
+						position = Vector2(5, 5),
+						rotation = 2,
+					}, {
+						type = "sulphur",
 						position = Vector2(1, 5),
 						rotation = 0,
 					}, {
-						type = "slime",
-						position = Vector2(2, 1),
+						type = "sulphur",
+						position = Vector2(6, 5),
 						rotation = 0,
-					}, {
-						type = "slime",
-						position = Vector2(5, 1),
-						rotation = 0,
-					}, {
-						type = "slime",
-						position = Vector2(2, 4),
-						rotation = 0,
-					}, {
-						type = "slime",
-						position = Vector2(5, 4),
-						rotation = 0,
-					},]
+					}, ]
 			}
 		]
 	}, [9])

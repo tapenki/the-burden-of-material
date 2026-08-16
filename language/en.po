@@ -301,12 +301,12 @@ msgstr "•Use: Clobber the enemy dealing *{damage}* attack damage and stunning 
 msgid "item_attack_drone_title"
 msgstr "Attack Drone"
 msgid "item_attack_drone_description"
-msgstr "•Use or Rested: Call in a drone strike, dealing *{damage}* attack damage."
+msgstr "•Use and every 5 seconds: Call in a drone strike, dealing *{damage}* attack damage."
 
 msgid "item_defense_drone_title"
 msgstr "Defense Drone"
 msgid "item_defense_drone_description"
-msgstr "•Use or Rested: Call in a drone defense, gaining *{shield_gain}* shield."
+msgstr "•Use and every 5 seconds: Call in a drone defense, gaining *{shield_gain}* shield."
 
 msgid "item_nuclear_launch_codes_title"
 msgstr "Nuclear Launch Codes"
@@ -346,7 +346,7 @@ msgstr "•Use: Spin the slots! *{odds_0}%* chance for each of the following:[br
 msgid "item_sheet_metal_title"
 msgstr "Sheet Metal"
 msgid "item_sheet_metal_description"
-msgstr "•Attack incoming (*{odds_0}%* chance): Block, reducing damage taken by 3."
+msgstr "•Incoming attack (*{odds_0}%* chance): Block, reducing damage taken by 3."
 
 msgid "item_poker_chip_title"
 msgstr "Poker Chip"
@@ -381,7 +381,7 @@ msgstr "•Battle start: Inject adrenochrome, gaining *{status_applied}* regener
 msgid "item_forcefield_generator_title"
 msgstr "Forcefield Generator"
 msgid "item_forcefield_generator_description"
-msgstr "•Damage incoming (first 5 seconds): Deflect, reducing damage taken to x0.5."
+msgstr "•Incoming damage (first 5 seconds): Deflect, reducing damage taken to x0.5."
 
 msgid "item_tractor_beam_title"
 msgstr "Tractor Beam"
@@ -403,6 +403,10 @@ msgstr "Pox"
 msgid "item_pox_description"
 msgstr "•Battle start: Spread disease, applying *{status_applied}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
+msgid "item_leaden_crown_title"
+msgstr "Leaden Crown"
+msgid "item_leaden_crown_description"
+msgstr "•Incoming attack: Lead shields you, reducing damage taken by 5.[br]•Damaged by attack: Be poisoned by lead, applying *{status_applied}* poison to you."
 
 # statuses
 
@@ -425,14 +429,14 @@ msgstr "[color=#FF00FF]Exposure[/color]"
 msgid "status_exposure_title"
 msgstr "Exposure"
 msgid "status_exposure_description"
-msgstr "•Attack incoming: Lose 1 stack of exposure and double the damage.[br]•Counteracts dodge."
+msgstr "•Incoming attack: Lose 1 stack of exposure and double the damage.[br]•Counteracts dodge."
 
 msgid "status_dodge_counter"
 msgstr "[color=#00FFFF]Dodge[/color]"
 msgid "status_dodge_title"
 msgstr "Dodge"
 msgid "status_dodge_description"
-msgstr "•Attack incoming: Lose 1 stack of dodge and avoid the attack.[br]•Counteracts exposure."
+msgstr "•Incoming attack: Lose 1 stack of dodge and avoid the attack.[br]•Counteracts exposure."
 
 msgid "status_weakness_counter"
 msgstr "[color=#FF0000]Weakness[/color]"
