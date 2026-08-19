@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bnw6kgyg3bedn"]
+
+[ext_resource type="Texture2D" uid="uid://br1vpmipb65fd" path="res://ui/clubs_connection_active.png" id="1_xrmt7"]
+
+[node name="Connection" type="TextureRect" unique_id=839607892]
+mouse_filter = 2
+texture = ExtResource("1_xrmt7")

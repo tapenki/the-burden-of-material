@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bh2o1yrjbku2m"]
+
+[ext_resource type="PackedScene" uid="uid://gf31xls6mmex" path="res://characters/character_button.tscn" id="1_rhjim"]
+[ext_resource type="Texture2D" uid="uid://cyudwt766uso4" path="res://characters/alchemist/alchemist.png" id="2_fvs5f"]
+
+[node name="CharacterButton" unique_id=1430139252 instance=ExtResource("1_rhjim")]
+character_name = "alchemist"
+
+[node name="TextureRect" parent="Mask" parent_id_path=PackedInt32Array(544147442) index="0" unique_id=292215806]
+offset_top = -60.0
+offset_bottom = 84.0
+texture = ExtResource("2_fvs5f")
+
+[node name="Title" parent="." index="3" unique_id=1790409422]
+text = "Alchemist"

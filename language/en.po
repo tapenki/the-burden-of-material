@@ -116,7 +116,7 @@ msgstr "•Use (missing 50% health): Sip milk, recovering *{health_gain}* health
 msgid "item_cheese_title"
 msgstr "Cheese"
 msgid "item_cheese_description"
-msgstr "•Use (be poisoned): Eat cheese, removing 3 poison and gaining *{status_applied}* regeneration."
+msgstr "•Use (be poisoned): Eat cheese, removing 3 poison and gaining *{status_applied_0}* regeneration."
 
 msgid "item_shiv_title"
 msgstr "Shiv"
@@ -181,7 +181,7 @@ msgstr "•Fatigue start: Sleep on pillow, recovering *{health_gain}* health and
 msgid "item_beehive_title"
 msgstr "Beehive"
 msgid "item_beehive_description"
-msgstr "•Damaged by attack (*{odds_0}%* chance): Bees retaliate, applying *{status_applied}* poison."
+msgstr "•Damaged by attack (*{odds_0}%* chance): Bees retaliate, applying *{status_applied_0}* poison."
 
 msgid "item_honeycomb_title"
 msgstr "Honeycomb"
@@ -191,7 +191,7 @@ msgstr "•Use: Eat honey, gaining *{health_gain}* bonus health."
 msgid "item_stinger_title"
 msgstr "Stinger"
 msgid "item_stinger_description"
-msgstr "•Use: Sting an enemy, dealing *{damage}* attack damage and applying *{status_applied}* poison."
+msgstr "•Use: Sting an enemy, dealing *{damage}* attack damage and applying *{status_applied_0}* poison."
 
 msgid "item_hunting_rifle_title"
 msgstr "Hunting Rifle"
@@ -206,12 +206,12 @@ msgstr "•Has *{uses}* use(s).[br]•Use (missing 50% health): Eat the berries,
 msgid "item_fish_title"
 msgstr "Fish"
 msgid "item_fish_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Eat the fish, gaining *{status_applied}* dodge."
+msgstr "•Has *{uses}* use(s).[br]•Use: Eat the fish, gaining *{status_applied_0}* dodge."
 
 msgid "item_mushroom_title"
 msgstr "Mushroom"
 msgid "item_mushroom_description"
-msgstr "•Use: Have a fungus, recovering *{health_gain}* health and applying *{status_applied}* poison to an enemy."
+msgstr "•Use: Have a fungus, recovering *{health_gain}* health and applying *{status_applied_0}* poison to an enemy."
 
 msgid "item_snail_shell_title"
 msgstr "Snail's Shell"
@@ -231,12 +231,12 @@ msgstr "•Connected item can only be used after 8 seconds have passed."
 msgid "item_cauldron_title"
 msgstr "Cauldron"
 msgid "item_cauldron_description"
-msgstr "•Use: Brew a potion, recovering *{health_gain}* health and applying *{status_applied}* poison to an enemy.[br]•Used connected item: Add it to the cauldron, increasing health gain and status applied by 1."
+msgstr "•Use: Brew a potion, recovering *{health_gain}* health and applying *{status_applied_0}* poison to an enemy.[br]•Used connected item: Add it to the cauldron, increasing health gain and status applied by 1."
 
 msgid "item_magic_broom_title"
 msgstr "Magic Broom"
 msgid "item_magic_broom_description"
-msgstr "•Battle start: Ride the broom, gaining *{status_applied}* dodge.[br]•Use (be debuffed): Sweep with broom, removing 1 of a random debuff on you."
+msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep with broom, removing 1 of a random debuff on you."
 
 msgid "item_cactus_title"
 msgstr "Cactus"
@@ -266,7 +266,7 @@ msgstr "•Use: Escape country, gaining *{shield_gain}* shield, 1 dodge, and pro
 msgid "item_spinach_title"
 msgstr "Spinach"
 msgid "item_spinach_description"
-msgstr "•Battle start: Eat spinach, gaining *{status_applied}* strength."
+msgstr "•Battle start: Eat spinach, gaining *{status_applied_0}* strength."
 
 msgid "item_deal_with_the_devil_title"
 msgstr "Deal With The Devil"
@@ -311,7 +311,7 @@ msgstr "•Use and every 5 seconds: Call in a drone defense, gaining *{shield_ga
 msgid "item_nuclear_launch_codes_title"
 msgstr "Nuclear Launch Codes"
 msgid "item_nuclear_launch_codes_description"
-msgstr "•Fatigue start: Star nuclear war, dealing *{damage}* attack damage and applying *{status_applied}* poison."
+msgstr "•Fatigue start: Star nuclear war, dealing *{damage}* attack damage and applying *{status_applied_0}* poison."
 
 msgid "item_skull_title"
 msgstr "Skull"
@@ -326,12 +326,12 @@ msgstr "•Battle start: Gnaw bones, gaining *{health_gain}* unfilled max health
 msgid "item_trumpet_title"
 msgstr "Trumpet"
 msgid "item_trumpet_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Sound the trumpet, gaining *{status_applied}* strength.[br]•Your items have +77% damage while this is out of uses."
+msgstr "•Has *{uses}* use(s).[br]•Use: Sound the trumpet, gaining *{status_applied_0}* strength.[br]•Your items have +77% damage while this is out of uses."
 
 msgid "item_regenerative_tissue_title"
 msgstr "Regenerative Tissue"
 msgid "item_regenerative_tissue_description"
-msgstr "•Damaged by attack (*{odds_0}%* chance): Adapt, gaining *{status_applied}* regeneration."
+msgstr "•Damaged by attack (*{odds_0}%* chance): Adapt, gaining *{status_applied_0}* regeneration."
 
 msgid "item_shovel_title"
 msgstr "Shovel"
@@ -341,7 +341,7 @@ msgstr "•Use: Stab an enemy, dealing *{damage}* attack damage.[br]•Battle en
 msgid "item_slots_title"
 msgstr "Slots"
 msgid "item_slots_description"
-msgstr "•Use: Spin the slots! *{odds_0}%* chance for each of the following:[br]Deal *{damage}* attack damage.[br]Gain *{shield_gain}* shield.[br]Apply *{status_applied}* Of a random debuff.[br]Gain *{status_applied}* of a random buff."
+msgstr "•Use: Spin the slots! *{odds_0}%* chance for each of the following:[br]Deal *{damage}* attack damage.[br]Gain *{shield_gain}* shield.[br]Apply *{status_applied_0}* Of a random debuff.[br]Gain *{status_applied_0}* of a random buff."
 
 msgid "item_sheet_metal_title"
 msgstr "Sheet Metal"
@@ -356,12 +356,12 @@ msgstr "•Your items have +10% probability."
 msgid "item_alien_beacon_title"
 msgstr "Alien Beacon"
 msgid "item_alien_beacon_description"
-msgstr "•Fatigue start: Alien reinforcements arrive, granting you *{status_applied}* of a random buff for each connected item.[br]•Your items have +1 status applied."
+msgstr "•Fatigue start: Alien reinforcements arrive, granting you *{status_applied_0}* of a random buff for each connected item.[br]•Your items have +1 status applied."
 
 msgid "item_ray_gun_title"
 msgstr "Ray Gun"
 msgid "item_ray_gun_description"
-msgstr "•Use (after 16 seconds): Shoot the enemy, dealing *{damage}* attack damage 3 times, applying *{status_applied}* of a random debuff with each hit."
+msgstr "•Use (after 16 seconds): Shoot the enemy, dealing *{damage}* attack damage 3 times, applying *{status_applied_0}* of a random debuff with each hit."
 
 msgid "item_money_bag_title"
 msgstr "Money Bag"
@@ -376,7 +376,7 @@ msgstr "•You have can use +1 item at a time while in possession of $25."
 msgid "item_adrenochrome_title"
 msgstr "Adrenochrome"
 msgid "item_adrenochrome_description"
-msgstr "•Battle start: Inject adrenochrome, gaining *{status_applied}* regeneration and delaying fatigue by 2 seconds."
+msgstr "•Battle start: Inject adrenochrome, gaining *{status_applied_0}* regeneration and delaying fatigue by 2 seconds."
 
 msgid "item_forcefield_generator_title"
 msgstr "Forcefield Generator"
@@ -386,32 +386,32 @@ msgstr "•Incoming damage (first 5 seconds): Deflect, reducing damage taken to 
 msgid "item_tractor_beam_title"
 msgstr "Tractor Beam"
 msgid "item_tractor_beam_description"
-msgstr "•Use: Abduct the enemy, removing 1 haste and applying *{status_applied}* slow."
+msgstr "•Use: Abduct the enemy, removing 1 haste and applying *{status_applied_0}* slow."
 
 msgid "item_crank_title"
 msgstr "Crank"
 msgid "item_crank_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Pull the crank, gaining *{status_applied}* haste."
+msgstr "•Has *{uses}* use(s).[br]•Use: Pull the crank, gaining *{status_applied_0}* haste."
 
 msgid "item_leftovers_title"
 msgstr "Leftovers"
 msgid "item_leftovers_description"
-msgstr "•Battle start: Finish leftovers, gaining *{health_gain}* bonus health and *{status_applied}* poison."
+msgstr "•Battle start: Finish leftovers, gaining *{health_gain}* bonus health and *{status_applied_0}* poison."
 
 msgid "item_pox_title"
 msgstr "Pox"
 msgid "item_pox_description"
-msgstr "•Battle start: Spread disease, applying *{status_applied}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
+msgstr "•Battle start: Spread disease, applying *{status_applied_0}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
 msgid "item_crown_of_pestilence_title"
 msgstr "Crown of Pestilence"
 msgid "item_crown_of_pestilence_description"
-msgstr "•Incoming attack: Pestilence shields you, reducing damage taken by 5.[br]•Damaged by attack: Be poisoned by pestilence, recieving *{status_applied}* poison."
+msgstr "•Incoming attack: Pestilence shields you, reducing damage taken by 5.[br]•Damaged by attack: Be poisoned by pestilence, recieving *{status_applied_0}* poison."
 
 msgid "item_fly_title"
 msgstr "Fly"
 msgid "item_fly_description"
-msgstr "•Use (be poisoned): Command the fly to attack, applying *{status_applied}* poison to the enemy."
+msgstr "•Use (be poisoned): Command the fly to attack, applying *{status_applied_0}* poison to the enemy."
 
 # statuses
 
@@ -476,7 +476,7 @@ msgstr "•You use items 10% slower.[br]•Counteracts haste."
 msgid "item_zweihander_title"
 msgstr "Zweihander"
 msgid "item_zweihander_description"
-msgstr "•Use 1: Study the blade, applying *{status_applied}* exposure to an enemy.[br]•Use 2: Slash an enemy, dealing *{damage}* attack damage."
+msgstr "•Use 1: Study the blade, applying *{status_applied_0}* exposure to an enemy.[br]•Use 2: Slash an enemy, dealing *{damage}* attack damage."
 
 msgid "item_whetstone_title"
 msgstr "Whetstone"
@@ -493,7 +493,7 @@ msgstr "•Use: Bludgeon an enemy, dealing *{damage}* attack damage.[br]•Conne
 msgid "item_egg_title"
 msgstr "Egg"
 msgid "item_egg_description"
-msgstr "•Use: Eat egg, recovering *{health_gain}* health and gaining *{status_applied}* strength."
+msgstr "•Use: Eat egg, recovering *{health_gain}* health and gaining *{status_applied_0}* strength."
 
 # bomber
 
@@ -517,4 +517,11 @@ msgstr "•Use: Punch an enemy, dealing *{damage}* attack damage. Hits twice whi
 msgid "item_bleach_title"
 msgstr "Bleach"
 msgid "item_bleach_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Drink bleach, applying *{status_applied}* poison and strength."
+msgstr "•Has *{uses}* use(s).[br]•Use: Drink bleach, applying *{status_applied_0}* poison and strength."
+
+# alchemist
+
+msgid "item_philosophers_stone_title"
+msgstr "Philosopher's Stone"
+msgid "item_philosophers_stone_description"
+msgstr "•Battle start: Perform alchemy![br]For each connected item (Hearts):[br]Gain *{status_applied_0}* regeneration and slow.[br]For each connected item (Diamonds):[br]Gain *{status_applied_0}* haste and exposure.[br]For each connected item (Spades):[br]Gain *{status_applied_0}* dodge and weakness.[br]For each connected item (Clubs):[br]Gain *{status_applied_0}* strength and poison."

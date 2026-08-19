@@ -23,14 +23,14 @@ func register() -> void:
 		],
 		stats = {
 			damage = 10,
-			status_applied = 1
+			status_applied_0 = 1
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var cycle = grid.get_item_stat(this, "cycle")["final"]
 			if cycle % 2 == 0:
-				var status_applied = grid.get_item_stat(this, "status_applied")["final"]
-				enemy.add_status("exposure", status_applied)
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				enemy.add_status("exposure", status_applied_0)
 			else:
 				var damage = grid.get_item_stat(this, "damage")
 				damage["item_source"] = this
@@ -123,13 +123,13 @@ func register() -> void:
 		],
 		stats = {
 			health_gain = 4,
-			status_applied = 1
+			status_applied_0 = 1
 		},
 		active_ability = func(grid, this):
 			var health_gain = grid.get_item_stat(this, "health_gain")
 			grid.recover_health(health_gain)
-			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
-			grid.add_status("strength", status_applied),
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			grid.add_status("strength", status_applied_0),
 		tags = ["treasure_loot", "active", "food", "defence", "scaling"]
 	})
 	
@@ -252,15 +252,15 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			status_applied = 4,
+			status_applied_0 = 4,
 			uses = 1
 		},
 		active_requirement = func(grid, this):
 			return grid.get_item_stat(this, "uses")["final"] >= 1,
 		active_ability = func(grid, this):
-			var status_applied = grid.get_item_stat(this, "status_applied")["final"]
-			grid.add_status("poison", status_applied)
-			grid.add_status("strength", status_applied)
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			grid.add_status("poison", status_applied_0)
+			grid.add_status("strength", status_applied_0)
 			grid.add_item_stat(this, "uses", -1, "base"),
 		tags = ["heirloom", "active", "food"]
 	})
@@ -278,4 +278,83 @@ func register() -> void:
 			position = Vector2(3, 4),
 			rotation = 0,
 		}]
+	})
+	
+	## alchemist
+	
+	Registry.register_item("philosophers_stone", {
+		scene = preload("res://characters/alchemist/philosophers_stone/philosophers_stone.tscn"),
+		shape = [
+			[true ],
+		],
+		connections = [
+			{
+				active = preload("res://ui/hearts_connection_active.tscn"),
+				inactive = preload("res://ui/hearts_connection_inactive.tscn"),
+				shape = [
+					[true ],
+					[true ],
+				],
+				offset = Vector2i(0, -2)
+			},
+			{
+				active = preload("res://ui/diamonds_connection_active.tscn"),
+				inactive = preload("res://ui/diamonds_connection_inactive.tscn"),
+				shape = [
+					[true , true ],
+				],
+				offset = Vector2i(1, 0)
+			},
+			{
+				active = preload("res://ui/spades_connection_active.tscn"),
+				inactive = preload("res://ui/spades_connection_inactive.tscn"),
+				shape = [
+					[true ],
+					[true ],
+				],
+				offset = Vector2i(0, 1)
+			},
+			{
+				active = preload("res://ui/clubs_connection_active.tscn"),
+				inactive = preload("res://ui/clubs_connection_inactive.tscn"),
+				shape = [
+					[true , true ],
+				],
+				offset = Vector2i(-2, 0)
+			},
+		],
+		stats = {
+			status_applied_0 = 1,
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				for i in grid.get_connected_items(this, 0):
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					grid.add_status("regeneration", status_applied_0)
+					grid.add_status("slow", status_applied_0)
+				for i in grid.get_connected_items(this, 1):
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					grid.add_status("haste", status_applied_0)
+					grid.add_status("exposure", status_applied_0)
+				for i in grid.get_connected_items(this, 2):
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					grid.add_status("dodge", status_applied_0)
+					grid.add_status("weakness", status_applied_0)
+				for i in grid.get_connected_items(this, 3):
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					grid.add_status("strength", status_applied_0)
+					grid.add_status("poison", status_applied_0)
+				this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive"]
+	})
+	
+	Registry.register_character("alchemist", {
+		character = preload("res://characters/alchemist/alchemist.png"),
+		button_scene = preload("res://characters/alchemist/alchemist_button.tscn"),
+		layout = basic_layout,
+		equipment = [{
+			type = "philosophers_stone",
+			position = Vector2(2, 3),
+			rotation = 0,
+		}, ]
 	})
