@@ -41,7 +41,7 @@ func register() -> void:
 				#if hp > 0 and hp < max_hp * 0.2:
 					#enemy.set_stat("health", 0)
 					#enemy.text_effect("message_execution", Color.RED),
-		tags = ["heirloom", "active", "weapon", "offense"]
+		tags = ["heirloom"]
 	})
 	
 	Registry.register_item("whetstone", {
@@ -113,7 +113,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				if stat == "health_gain" and grid.get_connected_items(this, 0).has(item):
 					modifiers["add_mult"] += 1},
-		tags = ["heirloom", "passive", "active", "weapon", "offense"]
+		tags = ["heirloom"]
 	})
 	
 	Registry.register_item("egg", {
@@ -262,7 +262,7 @@ func register() -> void:
 			grid.add_status("poison", status_applied_0)
 			grid.add_status("strength", status_applied_0)
 			grid.add_item_stat(this, "uses", -1, "base"),
-		tags = ["heirloom", "active", "food"]
+		tags = ["heirloom"]
 	})
 	
 	Registry.register_character("brawler", {
@@ -345,8 +345,48 @@ func register() -> void:
 					grid.add_status("strength", status_applied_0)
 					grid.add_status("poison", status_applied_0)
 				this["item_scene"].pop()},
-		tags = ["treasure_loot", "passive"]
+		tags = ["heirloom"]
 	})
+	
+	Registry.register_item("flask", {
+		scene = preload("res://characters/alchemist/flask/flask.tscn"),
+		shape = [
+			[true ],
+			[true ]
+		],
+		connections = [
+			{
+				active = preload("res://ui/spades_connection_active.tscn"),
+				inactive = preload("res://ui/spades_connection_inactive.tscn"),
+				shape = [
+					[false, false, true ],
+					[true , false, false],
+				],
+				offset = Vector2i(-1, 0)
+			}
+		],
+		stats = {
+			uses = 3,
+			status_applied_0 = 2
+		},
+		active_ability = func(grid, this):
+			var enemy = grid.get_enemy()
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			enemy.add_status("poison", status_applied_0)
+			grid.add_item_stat(this, "uses", -1, "base"),
+		passive_ability = {
+			can_use_item = func(modifiers, item, grid, this):
+				if item == this and grid.get_item_stat(this, "uses")["final"] <= 0:
+					modifiers["usable"] = false
+				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "uses")["final"] > 0:
+					modifiers["usable"] = false,
+			item_used = func(item, grid, this):
+				if grid.get_connected_items(this, 0).has(item):
+					var enemy = grid.get_enemy()
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					enemy.add_status("poison", status_applied_0),},
+		tags = ["treasure_loot", "active", "food", "scaling"]
+	}) 
 	
 	Registry.register_character("alchemist", {
 		character = preload("res://characters/alchemist/alchemist.png"),
@@ -354,7 +394,15 @@ func register() -> void:
 		layout = basic_layout,
 		equipment = [{
 			type = "philosophers_stone",
-			position = Vector2(2, 3),
+			position = Vector2(2, 4),
 			rotation = 0,
-		}, ]
+		}, {
+			type = "flask",
+			position = Vector2(3, 2),
+			rotation = 1,
+		} ,{
+			type = "flask",
+			position = Vector2(4, 3),
+			rotation = 0,
+		} ]
 	})

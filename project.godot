@@ -17,7 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/use_filter=false
 boot_splash/image="uid://bddjv35ihfifm"
-config/icon="res://icon.svg"
+config/icon="uid://dfr8cxpnrwbbp"
 
 [autoload]
 

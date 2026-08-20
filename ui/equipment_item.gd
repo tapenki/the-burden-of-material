@@ -15,7 +15,10 @@ var highlights = []
 var descriptions = []
 
 func get_center():
-	return position - (grid_size * 24).rotated(rotation)
+	return position + (grid_size * 24).rotated(rotation)
+
+func get_global_center():
+	return global_position + (grid_size * 24).rotated(rotation)
 
 func get_grid_pos_and_shape(from_position):
 	if equipment_reference["rotation"] == 1: ## jank???
@@ -231,7 +234,7 @@ func pop():
 
 func describe():
 	var description_instance = preload("res://ui/description.tscn").instantiate()
-	if global_position.x + grid_size.x * 24 > 450:
+	if get_global_center().x > 450:
 		description_instance.position = Vector2(48, 12)
 	else:
 		description_instance.position = Vector2(602, 12)

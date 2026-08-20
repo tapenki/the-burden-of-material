@@ -498,7 +498,7 @@ func register() -> void:
 			}
 		],
 		passive_ability = {
-			can_use_item = func(modifiers, item, grid, this): ## example ability boosting the damage of all connected items
+			can_use_item = func(modifiers, item, grid, this):
 				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "charge")["final"] < 8.0:
 					modifiers["usable"] = false,
 			game_tick = func(tick, grid, this):
@@ -524,22 +524,23 @@ func register() -> void:
 			}
 		],
 		stats = {
-			health_gain = 1,
+			uses = 3,
 			status_applied_0 = 1,
 		},
 		active_ability = func(grid, this):
-			var health_gain = grid.get_item_stat(this, "health_gain")
-			grid.recover_health(health_gain)
-			var enemy = grid.get_enemy()
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-			enemy.add_status("poison", status_applied_0),
+			grid.add_status("regeneration", status_applied_0)
+			grid.add_item_stat(this, "uses", -1, "base"),
 		passive_ability = {
+			can_use_item = func(modifiers, item, grid, this):
+				if item == this and grid.get_item_stat(this, "uses")["final"] <= 0:
+					modifiers["usable"] = false
+				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "uses")["final"] > 0:
+					modifiers["usable"] = false,
 			item_used = func(item, grid, this):
 				if grid.get_connected_items(this, 0).has(item):
-					grid.add_item_stat(this, "health_gain", 1)
-					grid.add_item_stat(this, "status_applied_0", 1)
-					this["item_scene"].pop()
-					grid.disable_item(item)},
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					grid.add_status("regeneration", status_applied_0),},
 		tags = ["treasure_loot", "active"]
 	}) 
 	
