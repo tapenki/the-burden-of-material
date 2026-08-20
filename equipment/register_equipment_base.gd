@@ -1043,8 +1043,8 @@ func register() -> void:
 						var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 						grid.add_status(status, status_applied_0)
 				this["item_scene"].pop(),
-			item_stat_modifiers = func(stat, modifiers, _grid, _item, _this):
-				if stat.substr(0, 15) == "status_applied_":
+			item_stat_modifiers = func(stat, modifiers, grid, item, this):
+				if stat.substr(0, 15) == "status_applied_" and grid.get_connected_items(this, 0).has(item):
 					modifiers["base"] += 1},
 		tags = ["treasure_loot", "passive"]
 	})

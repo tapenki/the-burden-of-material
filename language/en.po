@@ -356,7 +356,7 @@ msgstr "•Your items have +10% probability."
 msgid "item_alien_beacon_title"
 msgstr "Alien Beacon"
 msgid "item_alien_beacon_description"
-msgstr "•Fatigue start: Alien reinforcements arrive, granting you *{status_applied_0}* of a random buff for each connected item.[br]•Your items have +1 status applied."
+msgstr "•Fatigue start: Alien reinforcements arrive, granting you *{status_applied_0}* of a random buff for each connected item.[br]•Connected items have +1 status applied."
 
 msgid "item_ray_gun_title"
 msgstr "Ray Gun"
