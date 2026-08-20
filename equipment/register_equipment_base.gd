@@ -442,7 +442,7 @@ func register() -> void:
 			var enemy = grid.get_enemy()
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 			enemy.add_status("poison", status_applied_0),
-		tags = ["treasure_loot", "active", "food", "scaling"]
+		tags = ["treasure_loot", "active", "food", "defense", "offense", "scaling"]
 	}) 
 	
 	Registry.register_item("snail_shell", {
@@ -525,7 +525,7 @@ func register() -> void:
 		],
 		stats = {
 			uses = 3,
-			status_applied_0 = 1,
+			status_applied_0 = 2,
 		},
 		active_ability = func(grid, this):
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
@@ -540,8 +540,9 @@ func register() -> void:
 			item_used = func(item, grid, this):
 				if grid.get_connected_items(this, 0).has(item):
 					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-					grid.add_status("regeneration", status_applied_0),},
-		tags = ["treasure_loot", "active"]
+					grid.add_status("regeneration", status_applied_0)
+					this["item_scene"].pop(),},
+		tags = ["treasure_loot", "passive", "active", "defense", "scaling"]
 	}) 
 	
 	Registry.register_item("magic_broom", {
@@ -1215,13 +1216,15 @@ func register() -> void:
 		],
 		stats = {
 			odds_0 = 25,
-			status_applied_0 = 2,
+			status_applied_0 = 3,
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var enemy = grid.get_enemy()
-				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-				enemy.add_status("poison", status_applied_0),
+				if grid.roll_item_chance("odds_0", this):
+					var enemy = grid.get_enemy()
+					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+					enemy.add_status("poison", status_applied_0)
+					this["item_scene"].pop(),
 			generate_loot = func(loot, grid, this):
 				if grid.roll_item_chance("odds_0", this):
 					loot.append("pox")},

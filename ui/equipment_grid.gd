@@ -460,28 +460,32 @@ func recover_shield(gain):
 	add_stat("shield", gain["final"])
 	text_effect("+" + str(gain["final"]), Color.ORANGE)
 
+func check_item_usable(item):
+	var item_data = Registry.item_data[item["type"]]
+	if item_data.has("active_requirement") and not item_data["active_requirement"].call(self, item):
+		return false
+	var item_usability_modifiers = {usable = true}
+	can_use_item.emit([item_usability_modifiers, item, self])
+	if not item_usability_modifiers["usable"]:
+		return false
+	if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed")and not item.get("disabled") and item.get("equipped", true):
+		return true
+
 func use_item(rest = true):
-	var useable_items = []
+	var usable_items = []
 	for item in equipment:
-		var item_data = Registry.item_data[item["type"]]
-		if item_data.has("active_requirement") and not item_data["active_requirement"].call(self, item):
-			continue
-		var item_usability_modifiers = {usable = true}
-		can_use_item.emit([item_usability_modifiers, item, self])
-		if not item_usability_modifiers["usable"]:
-			continue
-		if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed")and not item.get("disabled") and item.get("equipped", true):
-			useable_items.append(item)
-	if useable_items.size() > 0:
+		if check_item_usable(item):
+			usable_items.append(item)
+	if usable_items.size() > 0:
 		for i in get_stat("multitasking")["final"]:
-			if useable_items.size() > 0:
-				var item = useable_items.pick_random()
+			if usable_items.size() > 0:
+				var item = usable_items.pick_random()
 				var item_data = Registry.item_data[item["type"]]
 				item["used"] = true
 				item["item_scene"].pop()
 				item_data["active_ability"].call(self, item)
 				item_used.emit([item, self])
-				useable_items.erase(item)
+				usable_items.erase(item)
 			else:
 				break
 	elif rest:

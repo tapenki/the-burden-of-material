@@ -384,8 +384,9 @@ func register() -> void:
 				if grid.get_connected_items(this, 0).has(item):
 					var enemy = grid.get_enemy()
 					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-					enemy.add_status("poison", status_applied_0),},
-		tags = ["treasure_loot", "active", "food", "scaling"]
+					enemy.add_status("poison", status_applied_0)
+					this["item_scene"].pop(),},
+		tags = ["treasure_loot", "passive", "active", "offense", "scaling"]
 	}) 
 	
 	Registry.register_character("alchemist", {

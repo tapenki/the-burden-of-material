@@ -401,7 +401,7 @@ msgstr "•Battle start: Finish leftovers, gaining *{health_gain}* bonus health 
 msgid "item_pox_title"
 msgstr "Pox"
 msgid "item_pox_description"
-msgstr "•Battle start: Spread disease, applying *{status_applied_0}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
+msgstr "•Battle start (*{odds_0}%* chance): Spread disease, applying *{status_applied_0}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
 msgid "item_crown_of_pestilence_title"
 msgstr "Crown of Pestilence"
@@ -411,7 +411,7 @@ msgstr "•Incoming attack: Pestilence shields you, reducing damage taken by 5.[
 msgid "item_fly_title"
 msgstr "Fly"
 msgid "item_fly_description"
-msgstr "•Use (be poisoned): Command the fly to attack, applying *{status_applied_0}* poison to the enemy."
+msgstr "•Use (be poisoned): Spread disease, applying *{status_applied_0}* poison to the enemy."
 
 # statuses
 

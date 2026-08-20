@@ -219,7 +219,8 @@ func _process(delta: float) -> void:
 			flash_direction = 1
 		modulate = lerp(Color.WHITE, Color.DIM_GRAY, flash_progress)
 	else:
-		if equipment_reference.get("used") or equipment_reference.get("disabled"):
+		var active = get_node("/root/Game").battle.get("active")
+		if active and item_data.get("active_ability") and not grid.check_item_usable(equipment_reference):
 			modulate = Color.DIM_GRAY
 			return
 		flash_progress = 0.0
