@@ -354,17 +354,6 @@ func register() -> void:
 			[true ],
 			[true ]
 		],
-		connections = [
-			{
-				active = preload("res://ui/spades_connection_active.tscn"),
-				inactive = preload("res://ui/spades_connection_inactive.tscn"),
-				shape = [
-					[false, false, true ],
-					[true , false, false],
-				],
-				offset = Vector2i(-1, 0)
-			}
-		],
 		stats = {
 			uses = 3,
 			status_applied_0 = 2
@@ -375,18 +364,10 @@ func register() -> void:
 			enemy.add_status("poison", status_applied_0)
 			grid.add_item_stat(this, "uses", -1, "base"),
 		passive_ability = {
-			can_use_item = func(modifiers, item, grid, this):
+			can_use_item_modifiers = func(_source, modifiers, item, grid, this):
 				if item == this and grid.get_item_stat(this, "uses")["final"] <= 0:
-					modifiers["usable"] = false
-				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "uses")["final"] > 0:
-					modifiers["usable"] = false,
-			item_used = func(item, grid, this):
-				if grid.get_connected_items(this, 0).has(item):
-					var enemy = grid.get_enemy()
-					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-					enemy.add_status("poison", status_applied_0)
-					this["item_scene"].pop(),},
-		tags = ["treasure_loot", "passive", "active", "offense", "scaling"]
+					modifiers["usable"] = false},
+		tags = ["treasure_loot", "active", "offense", "scaling"]
 	}) 
 	
 	Registry.register_character("alchemist", {
@@ -396,14 +377,14 @@ func register() -> void:
 		equipment = [{
 			type = "philosophers_stone",
 			position = Vector2(2, 4),
+			rotation = 3,
+		}, {
+			type = "flask",
+			position = Vector2(3, 3),
 			rotation = 0,
 		}, {
 			type = "flask",
-			position = Vector2(3, 2),
-			rotation = 1,
-		} ,{
-			type = "flask",
 			position = Vector2(4, 3),
-			rotation = 0,
-		} ]
+			rotation = 2,
+		}]
 	})

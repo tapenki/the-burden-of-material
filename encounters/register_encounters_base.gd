@@ -349,20 +349,20 @@ func register() -> void:
 						rotation = 0,
 					}, {
 						type = "mushroom",
-						position = Vector2(2, 2),
+						position = Vector2(3, 1),
 						rotation = 1,
 					}, {
 						type = "mushroom",
-						position = Vector2(2, 3),
+						position = Vector2(3, 2),
+						rotation = 3,
+					}, {
+						type = "mushroom",
+						position = Vector2(3, 3),
 						rotation = 1,
 					}, {
 						type = "mushroom",
-						position = Vector2(4, 2),
-						rotation = 1,
-					}, {
-						type = "mushroom",
-						position = Vector2(4, 3),
-						rotation = 1,
+						position = Vector2(5, 3),
+						rotation = 0,
 					}, {
 						type = "magic_broom",
 						position = Vector2(2, 6),

@@ -51,7 +51,7 @@ signal stat_modifiers(arguments)
 signal item_stat_modifiers(arguments)
 
 signal item_used(arguments)
-signal can_use_item(arguments)
+signal can_use_item_modifiers(arguments)
 signal rested(arguments)
 
 signal damage_dealt(arguments)
@@ -73,7 +73,7 @@ var signals = [
 	stat_modifiers,
 	item_stat_modifiers,
 	item_used,
-	can_use_item,
+	can_use_item_modifiers,
 	rested,
 	damage_dealt,
 	damage_taken,
@@ -460,21 +460,29 @@ func recover_shield(gain):
 	add_stat("shield", gain["final"])
 	text_effect("+" + str(gain["final"]), Color.ORANGE)
 
-func check_item_usable(item):
+func can_use_item(source, item):
 	var item_data = Registry.item_data[item["type"]]
 	if item_data.has("active_requirement") and not item_data["active_requirement"].call(self, item):
 		return false
 	var item_usability_modifiers = {usable = true}
-	can_use_item.emit([item_usability_modifiers, item, self])
+	can_use_item_modifiers.emit([source, item_usability_modifiers, item, self])
 	if not item_usability_modifiers["usable"]:
 		return false
 	if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed")and not item.get("disabled") and item.get("equipped", true):
 		return true
 
-func use_item(rest = true):
+func use_item(source, item):
+	if can_use_item(source, item):
+		var item_data = Registry.item_data[item["type"]]
+		item["used"] = true
+		item["item_scene"].pop()
+		item_data["active_ability"].call(self, item)
+		item_used.emit([item, self])
+
+func use_items(rest = true):
 	var usable_items = []
 	for item in equipment:
-		if check_item_usable(item):
+		if can_use_item(item, item):
 			usable_items.append(item)
 	if usable_items.size() > 0:
 		for i in get_stat("multitasking")["final"]:
@@ -541,7 +549,7 @@ func progress_charge(time):
 	chargebar_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "value", get_stat("charge")["final"], 0.05)
 	
 	while get_stat("charge")["final"] >= 1.0:
-		use_item()
+		use_items()
 		add_stat("charge", -1.0)
 
 

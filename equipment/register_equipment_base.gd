@@ -498,7 +498,7 @@ func register() -> void:
 			}
 		],
 		passive_ability = {
-			can_use_item = func(modifiers, item, grid, this):
+			can_use_item_modifiers = func(_source, modifiers, item, grid, this):
 				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "charge")["final"] < 8.0:
 					modifiers["usable"] = false,
 			game_tick = func(tick, grid, this):
@@ -517,31 +517,26 @@ func register() -> void:
 				active = preload("res://ui/spades_connection_active.tscn"),
 				inactive = preload("res://ui/spades_connection_inactive.tscn"),
 				shape = [
-					[true , true ],
-					[true , true ],
+					[true , false],
+					[false, true ],
+					[true , false],
 				],
-				offset = Vector2i(0, -2)
+				offset = Vector2i(0, -3)
 			}
 		],
 		stats = {
 			uses = 3,
-			status_applied_0 = 2,
 		},
 		active_ability = func(grid, this):
-			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-			grid.add_status("regeneration", status_applied_0)
+			for item in grid.get_connected_items(this, 0):
+				grid.use_item(this, item)
 			grid.add_item_stat(this, "uses", -1, "base"),
 		passive_ability = {
-			can_use_item = func(modifiers, item, grid, this):
+			can_use_item_modifiers = func(source, modifiers, item, grid, this):
 				if item == this and grid.get_item_stat(this, "uses")["final"] <= 0:
 					modifiers["usable"] = false
-				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "uses")["final"] > 0:
-					modifiers["usable"] = false,
-			item_used = func(item, grid, this):
-				if grid.get_connected_items(this, 0).has(item):
-					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-					grid.add_status("regeneration", status_applied_0)
-					this["item_scene"].pop(),},
+				if source != this and grid.get_connected_items(this, 0).has(item):
+					modifiers["usable"] = false,},
 		tags = ["treasure_loot", "passive", "active", "defense", "scaling"]
 	}) 
 	
