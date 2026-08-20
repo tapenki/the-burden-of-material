@@ -90,7 +90,7 @@ func _ready() -> void:
 		counteracts = "strength",
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, this):
-				if stat == "damage":
+				if stat.substr(0, 7) == "damage_":
 					modifiers["base"] -= this["stacks"]},
 		tags = ["debuff"]
 	})
@@ -99,7 +99,7 @@ func _ready() -> void:
 		counteracts = "weakness",
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, this):
-				if stat == "damage":
+				if stat.substr(0, 7) == "damage_":
 					modifiers["base"] += this["stacks"]},
 		tags = ["buff"]
 	})

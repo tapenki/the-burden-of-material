@@ -8,7 +8,7 @@ func register() -> void:
 		],
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, _grid, _item, _this):
-				if stat == "health_gain" or stat == "shield_gain":
+				if stat.substr(0, 12) == "health_gain_" or stat.substr(0, 12) == "shield_gain_":
 					modifiers["base"] += 1},
 		tags = ["treasure_loot", "passive", "food", "defense"]
 	}) 
@@ -20,15 +20,15 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			health_gain = 8
+			health_gain_0 = 8
 		},
 		active_requirement = func(grid, _this):
 			var hp = grid.get_stat("health")["final"]
 			var max_hp = grid.get_stat("max_health")["final"]
 			return hp <= max_hp * 0.5,
 		active_ability = func(grid, this):
-			var health_gain = grid.get_item_stat(this, "health_gain")
-			grid.recover_health(health_gain),
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.recover_health(health_gain_0),
 		tags = ["treasure_loot", "active", "food", "defense"]
 	})
 	
@@ -72,13 +72,13 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			damage = 8
+			damage_0 = 8
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			grid.attack(enemy, damage),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 		tags = ["treasure_loot", "active", "weapon", "offense"]
 	}) 
 	
@@ -106,18 +106,18 @@ func register() -> void:
 			[true , false]
 		],
 		stats = {
-			damage = 8
+			damage_0 = 8
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage
+			var damage_0
 			if enemy.get_stat("shield")["final"] > 0:
-				damage = grid.get_item_stat(this, "damage")
-				damage["item_source"] = this
-				grid.attack(enemy, damage)
-			damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			grid.attack(enemy, damage),
+				damage_0 = grid.get_item_stat(this, "damage_0")
+				damage_0["item_source"] = this
+				grid.attack(enemy, damage_0)
+			damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 		tags = ["treasure_loot", "active", "weapon", "offense"]
 	}) 
 	
@@ -139,7 +139,7 @@ func register() -> void:
 		],
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
-				if stat == "health_gain" and grid.get_connected_items(this, 0).has(item):
+				if stat.substr(0, 12) == "health_gain_" and grid.get_connected_items(this, 0).has(item):
 					modifiers["base"] += 3},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -150,16 +150,16 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain = 3
+			health_gain_0 = 3
 		},
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
 				if grid.get_item_stat(this, "charge")["final"] >= 3.0:
 					grid.add_item_stat(this, "charge", -3.0, "base")
-					var health_gain = grid.get_item_stat(this, "health_gain")
-					grid.add_stat("max_health", health_gain["final"])
-					grid.recover_health(health_gain)
+					var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+					grid.add_stat("max_health", health_gain_0["final"])
+					grid.recover_health(health_gain_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -173,14 +173,14 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			damage = 2
+			damage_0 = 2
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			for i in 3:
-				var damage = grid.get_item_stat(this, "damage")
-				damage["item_source"] = this
-				grid.attack(enemy, damage),
+				var damage_0 = grid.get_item_stat(this, "damage_0")
+				damage_0["item_source"] = this
+				grid.attack(enemy, damage_0),
 		tags = ["treasure_loot", "active", "weapon", "offense"]
 	}) 
 	
@@ -201,13 +201,13 @@ func register() -> void:
 			}
 		],
 		stats = {
-			health_gain = 2
+			health_gain_0 = 2
 		},
 		passive_ability = {
-			damage_dealt = func(damage, _target, grid, this):
-				if damage.has("item_source") and grid.get_connected_items(this, 0).has(damage["item_source"]):
-					var health_gain = grid.get_item_stat(this, "health_gain")
-					grid.recover_health(health_gain)
+			damage_dealt = func(damage_0, _target, grid, this):
+				if damage_0.has("item_source") and grid.get_connected_items(this, 0).has(damage_0["item_source"]):
+					var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+					grid.recover_health(health_gain_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -219,13 +219,13 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain = 25
+			health_gain_0 = 25
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var health_gain = grid.get_item_stat(this, "health_gain")
-				grid.add_stat("max_health", health_gain["final"])
-				grid.recover_health(health_gain)
+				var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+				grid.add_stat("max_health", health_gain_0["final"])
+				grid.recover_health(health_gain_0)
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -237,16 +237,16 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			damage = 4
+			damage_0 = 4
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			grid.attack(enemy, damage),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, grid, _item, _this):
-				if stat == "damage":
+				if stat.substr(0, 7) == "damage_":
 					var hp = grid.get_stat("health")
 					modifiers["base"] += int(hp["final"] / 15)},
 		tags = ["treasure_loot", "active", "technique"]
@@ -269,13 +269,13 @@ func register() -> void:
 			}
 		],
 		stats = {
-			shield_gain = 3
+			shield_gain_0 = 3
 		},
 		passive_ability = {
 			item_used = func(item, grid, this):
 				if grid.get_connected_items(this, 0).has(item):
-					var shield_gain = grid.get_item_stat(this, "shield_gain")
-					grid.recover_shield(shield_gain)
+					var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+					grid.recover_shield(shield_gain_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -299,12 +299,12 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain = 50
+			health_gain_0 = 50
 		},
 		passive_ability = {
 			fatigue_start = func(grid, this):
-				var health_gain = grid.get_item_stat(this, "health_gain")
-				grid.recover_health(health_gain)
+				var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+				grid.recover_health(health_gain_0)
 				for item in grid.equipment:
 					grid.add_item_stat(item, "uses", 3, "base")
 				this["item_scene"].pop()},
@@ -322,8 +322,8 @@ func register() -> void:
 			status_applied_0 = 3
 		},
 		passive_ability = {
-			damage_taken = func(damage, grid, this):
-				if damage.get("attack") and grid.roll_item_chance("odds_0", this):
+			damage_taken = func(damage_0, grid, this):
+				if damage_0.get("attack") and grid.roll_item_chance("odds_0", this):
 					var enemy = grid.get_enemy()
 					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 					enemy.add_status("poison", status_applied_0)
@@ -338,14 +338,14 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			damage = 4,
+			damage_0 = 4,
 			status_applied_0 = 1
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			if grid.attack(enemy, damage):
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			if grid.attack(enemy, damage_0):
 				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 				enemy.add_status("poison", status_applied_0),
 		tags = ["treasure_loot", "active", "weapon", "offense", "scaling"],
@@ -357,12 +357,12 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain = 8
+			health_gain_0 = 8
 		},
 		active_ability = func(grid, this):
-			var health_gain = grid.get_item_stat(this, "health_gain")
-			grid.add_stat("max_health", health_gain["final"])
-			grid.recover_health(health_gain),
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.add_stat("max_health", health_gain_0["final"])
+			grid.recover_health(health_gain_0),
 		tags = ["treasure_loot", "active", "food"]
 	}) 
 	
@@ -373,15 +373,15 @@ func register() -> void:
 			[true , true , true , true ],
 		],
 		stats = {
-			damage = 15
+			damage_0 = 15
 		},
 		active_requirement = func(grid, this):
 			return grid.get_item_stat(this, "charge")["final"] >= 8.0,
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			grid.attack(enemy, damage),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")},
@@ -394,7 +394,7 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			health_gain = 16,
+			health_gain_0 = 16,
 			uses = 1
 		},
 		active_requirement = func(grid, this):
@@ -402,8 +402,8 @@ func register() -> void:
 			var max_hp = grid.get_stat("max_health")["final"]
 			return hp <= max_hp * 0.5 and grid.get_item_stat(this, "uses")["final"] >= 1,
 		active_ability = func(grid, this):
-			var health_gain = grid.get_item_stat(this, "health_gain")
-			grid.recover_health(health_gain)
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.recover_health(health_gain_0)
 			grid.add_item_stat(this, "uses", -1, "base"),
 		tags = ["treasure_loot", "active", "food"]
 	}) 
@@ -433,12 +433,12 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			health_gain = 4,
+			health_gain_0 = 4,
 			status_applied_0 = 1
 		},
 		active_ability = func(grid, this):
-			var health_gain = grid.get_item_stat(this, "health_gain")
-			grid.recover_health(health_gain)
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.recover_health(health_gain_0)
 			var enemy = grid.get_enemy()
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 			enemy.add_status("poison", status_applied_0),
@@ -453,10 +453,10 @@ func register() -> void:
 		],
 		passive_ability = {
 			health_gained = func(gain, grid, this):
-				var shield_gain = gain.duplicate()
-				shield_gain["mult_mult"] *= 0.5
-				grid.calculate_modifiers(shield_gain)
-				grid.recover_shield(shield_gain)
+				var shield_gain_0 = gain.duplicate()
+				shield_gain_0["mult_mult"] *= 0.5
+				grid.calculate_modifiers(shield_gain_0)
+				grid.recover_shield(shield_gain_0)
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -468,14 +468,14 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			health_gain = 4
+			health_gain_0 = 4
 		},
 		active_ability = func(grid, this):
-			var health_gain = grid.get_item_stat(this, "health_gain")
-			grid.recover_health(health_gain),
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.recover_health(health_gain_0),
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, grid, _item, _this):
-				if stat == "health_gain":
+				if stat.substr(0, 12) == "health_gain_":
 					var enemy = grid.get_enemy()
 					if enemy and enemy.statuses.has("poison"):
 						modifiers["base"] += int(enemy.statuses["poison"]["stacks"] / 2)},
@@ -574,15 +574,15 @@ func register() -> void:
 		],
 		stats = {
 			odds_0 = 40,
-			damage = 5
+			damage_0 = 5
 		},
 		passive_ability = {
-			damage_taken = func(damage, grid, this):
-				if damage.get("attack") and grid.roll_item_chance("odds_0", this):
+			damage_taken = func(damage_0, grid, this):
+				if damage_0.get("attack") and grid.roll_item_chance("odds_0", this):
 					var enemy = grid.get_enemy()
-					var dealt_damage = grid.get_item_stat(this, "damage")
-					dealt_damage["item_source"] = this
-					grid.deal_damage(enemy, dealt_damage)
+					var dealt_damage_0 = grid.get_item_stat(this, "damage_0")
+					dealt_damage_0["item_source"] = this
+					grid.deal_damage(enemy, dealt_damage_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -595,12 +595,12 @@ func register() -> void:
 			[true , true , true ],
 		],
 		stats = {
-			shield_gain = 75
+			shield_gain_0 = 75
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var shield_gain = grid.get_item_stat(this, "shield_gain")
-				grid.recover_shield(shield_gain)
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
 				grid.progress_fatigue(5.0)
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
@@ -625,7 +625,7 @@ func register() -> void:
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				var threshold = grid.get_stat("fatigue_threshold")["final"]
-				if threshold > 0 and stat == "damage" and grid.get_connected_items(this, 0).has(item):
+				if threshold > 0 and stat.substr(0, 7) == "damage_" and grid.get_connected_items(this, 0).has(item):
 					modifiers["add_mult"] += 1.0},
 		tags = ["treasure_loot", "passive", "offense"]
 	}) 
@@ -637,15 +637,15 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			damage = 4
+			damage_0 = 4
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			if grid.attack(enemy, damage):
-				enemy.add_stat("health", -damage["final"])
-				enemy.add_stat("max_health", -damage["final"]),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			if grid.attack(enemy, damage_0):
+				enemy.add_stat("health", -damage_0["final"])
+				enemy.add_stat("max_health", -damage_0["final"]),
 		tags = ["treasure_loot", "active", "technique"]
 	}) 
 	
@@ -656,12 +656,12 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			shield_gain = 5
+			shield_gain_0 = 5
 		},
 		active_ability = func(grid, this):
 			grid.add_status("dodge", 1)
-			var shield_gain = grid.get_item_stat(this, "shield_gain")
-			grid.recover_shield(shield_gain)
+			var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+			grid.recover_shield(shield_gain_0)
 			grid.progress_fatigue(0.5),
 		tags = ["treasure_loot", "active", "defense"]
 	}) 
@@ -689,12 +689,12 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			shield_gain = 5
+			shield_gain_0 = 5
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var shield_gain = grid.get_item_stat(this, "shield_gain")
-				grid.recover_shield(shield_gain)
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
 				var enemy = grid.get_enemy()
 				enemy.progress_charge(-0.4)
 				this["item_scene"].pop()},
@@ -721,7 +721,7 @@ func register() -> void:
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick),
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
-				if stat == "damage" and grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "charge")["final"] >= 8:
+				if stat.substr(0, 7) == "damage_" and grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "charge")["final"] >= 8:
 					modifiers["base"] += 3},
 		tags = ["treasure_loot", "passive", "offense"]
 	}) 
@@ -734,11 +734,11 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			shield_gain = 10
+			shield_gain_0 = 10
 		},
 		active_ability = func(grid, this):
-			var shield_gain = grid.get_item_stat(this, "shield_gain")
-			grid.recover_shield(shield_gain)
+			var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+			grid.recover_shield(shield_gain_0)
 			var enemy = grid.get_enemy()
 			enemy.progress_charge(-0.2),
 		tags = ["treasure_loot", "active", "defense"]
@@ -751,17 +751,17 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			shield_gain = 25,
+			shield_gain_0 = 25,
 		},
 		passive_ability = {
-			damage_taken = func(damage, grid, this):
-				if damage.get("attack") and damage["final"] >= 10:
+			damage_taken = func(damage_0, grid, this):
+				if damage_0.get("attack") and damage_0["final"] >= 10:
 					var enemy = grid.get_enemy()
 					enemy.progress_charge(-0.2)
 					this["item_scene"].pop(),
 			battle_start = func(grid, this):
-				var shield_gain = grid.get_item_stat(this, "shield_gain")
-				grid.recover_shield(shield_gain)
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -774,13 +774,13 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			damage = 8,
+			damage_0 = 8,
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			if grid.attack(enemy, damage):
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			if grid.attack(enemy, damage_0):
 				enemy.progress_charge(-0.2),
 		tags = ["treasure_loot", "active", "weapon", "offense"],
 	}) 
@@ -792,22 +792,22 @@ func register() -> void:
 			[true , true , true ],
 		],
 		stats = {
-			damage = 8
+			damage_0 = 8
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			grid.attack(enemy, damage),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
 				if grid.get_item_stat(this, "charge")["final"] >= 5.0:
 					grid.add_item_stat(this, "charge", -5.0, "base")
 					var enemy = grid.get_enemy()
-					var damage = grid.get_item_stat(this, "damage")
-					damage["item_source"] = this
-					grid.attack(enemy, damage)
+					var damage_0 = grid.get_item_stat(this, "damage_0")
+					damage_0["item_source"] = this
+					grid.attack(enemy, damage_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "active", "passive", "weapon", "offense"]
 	}) 
@@ -819,18 +819,18 @@ func register() -> void:
 			[true , true , true ],
 		],
 		stats = {
-			shield_gain = 8
+			shield_gain_0 = 8
 		},
 		active_ability = func(grid, this):
-			var shield_gain = grid.get_item_stat(this, "shield_gain")
-			grid.recover_shield(shield_gain),
+			var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+			grid.recover_shield(shield_gain_0),
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
 				if grid.get_item_stat(this, "charge")["final"] >= 5.0:
 					grid.add_item_stat(this, "charge", -5.0, "base")
-					var shield_gain = grid.get_item_stat(this, "shield_gain")
-					grid.recover_shield(shield_gain)
+					var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+					grid.recover_shield(shield_gain_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "active", "passive", "defense"]
 	}) 
@@ -841,15 +841,15 @@ func register() -> void:
 			[true , true , true ],
 		],
 		stats = {
-			damage = 25,
+			damage_0 = 25,
 			status_applied_0 = 10
 		},
 		passive_ability = {
 			fatigue_start = func(grid, this):
 				var enemy = grid.get_enemy()
-				var damage = grid.get_item_stat(this, "damage")
-				damage["item_source"] = this
-				if grid.attack(enemy, damage):
+				var damage_0 = grid.get_item_stat(this, "damage_0")
+				damage_0["item_source"] = this
+				if grid.attack(enemy, damage_0):
 					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 					enemy.add_status("poison", status_applied_0)
 				this["item_scene"].pop()},
@@ -879,12 +879,12 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain = 50
+			health_gain_0 = 50
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var health_gain = grid.get_item_stat(this, "health_gain")
-				grid.add_stat("max_health", health_gain["final"])
+				var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+				grid.add_stat("max_health", health_gain_0["final"])
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
@@ -906,7 +906,7 @@ func register() -> void:
 			grid.add_item_stat(this, "uses", -1, "base"),
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, grid, _item, this):
-				if stat == "damage" and grid.get_item_stat(this, "uses")["final"] == 0:
+				if stat.substr(0, 7) == "damage_" and grid.get_item_stat(this, "uses")["final"] == 0:
 					modifiers["add_mult"] += 0.77},
 		tags = ["treasure_loot", "active", "scaling"]
 	})
@@ -923,8 +923,8 @@ func register() -> void:
 			status_applied_0 = 3
 		},
 		passive_ability = {
-			damage_taken = func(damage, grid, this):
-				if damage.get("attack") and grid.roll_item_chance("odds_0", this):
+			damage_taken = func(damage_0, grid, this):
+				if damage_0.get("attack") and grid.roll_item_chance("odds_0", this):
 					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 					grid.add_status("regeneration", status_applied_0)
 					this["item_scene"].pop()},
@@ -940,13 +940,13 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			damage = 8
+			damage_0 = 8
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage = grid.get_item_stat(this, "damage")
-			damage["item_source"] = this
-			grid.attack(enemy, damage),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 		passive_ability = {
 			generate_loot = func(loot, grid, _this):
 				grid.get_node("/root/Game").items_from_pool(loot, "treasure_loot", 1)},
@@ -960,19 +960,19 @@ func register() -> void:
 		],
 		stats = {
 			odds_0 = 40,
-			damage = 8,
-			shield_gain = 8,
+			damage_0 = 8,
+			shield_gain_0 = 8,
 			status_applied_0 = 1,
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			if grid.roll_item_chance("odds_0", this):
-				var damage = grid.get_item_stat(this, "damage")
-				damage["item_source"] = this
-				grid.attack(enemy, damage)
+				var damage_0 = grid.get_item_stat(this, "damage_0")
+				damage_0["item_source"] = this
+				grid.attack(enemy, damage_0)
 			if grid.roll_item_chance("odds_0", this):
-				var shield_gain = grid.get_item_stat(this, "shield_gain")
-				grid.recover_shield(shield_gain)
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
 			if grid.roll_item_chance("odds_0", this):
 				if Registry.status_tag_lists.has("debuff"):
 					var status = Registry.status_tag_lists["debuff"].pick_random()
@@ -996,9 +996,9 @@ func register() -> void:
 			odds_0 = 30,
 		},
 		passive_ability = {
-			damage_taken_modifiers = func(damage, grid, this):
-				if damage.get("attack") and grid.roll_item_chance("odds_0", this):
-					damage["flat"] -= 3
+			damage_taken_modifiers = func(damage_0, grid, this):
+				if damage_0.get("attack") and grid.roll_item_chance("odds_0", this):
+					damage_0["flat"] -= 3
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	})
@@ -1056,7 +1056,7 @@ func register() -> void:
 			[true , false],
 		],
 		stats = {
-			damage = 5,
+			damage_0 = 5,
 			status_applied_0 = 1,
 		},
 		active_requirement = func(grid, this):
@@ -1064,9 +1064,9 @@ func register() -> void:
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			for i in 3:
-				var damage = grid.get_item_stat(this, "damage")
-				damage["item_source"] = this
-				if grid.attack(enemy, damage):
+				var damage_0 = grid.get_item_stat(this, "damage_0")
+				damage_0["item_source"] = this
+				if grid.attack(enemy, damage_0):
 					if Registry.status_tag_lists.has("debuff"):
 						var status = Registry.status_tag_lists["debuff"].pick_random()
 						var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
@@ -1084,16 +1084,16 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain = 25
+			health_gain_0 = 25
 		},
 		passive_ability = {
 			generate_loot = func(_loot, grid, _this):
 				grid.add_cash(2),
 			battle_start = func(grid, this):
 				if grid.cash >= 25:
-					var health_gain = grid.get_item_stat(this, "health_gain")
-					grid.add_stat("max_health", health_gain["final"])
-					grid.recover_health(health_gain)
+					var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+					grid.add_stat("max_health", health_gain_0["final"])
+					grid.recover_health(health_gain_0)
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense", "economy"]
 	})
@@ -1105,10 +1105,12 @@ func register() -> void:
 			[true , true ],
 		],
 		passive_ability = {
-			stat_modifiers = func(stat, modifiers, grid, _this):
-				if stat == "multitasking" and grid.cash >= 25:
-					modifiers["base"] += 1},
-		tags = ["treasure_loot", "passive"]
+			generate_loot = func(_loot, grid, _this):
+				grid.add_cash(2),
+			item_stat_modifiers = func(stat, modifiers, grid, _item, _this):
+				if stat.substr(0, 5) == "odds_":
+					modifiers["add_mult"] += 0.01 * grid.cash},
+		tags = ["treasure_loot", "passive", "economy"]
 	}) 
 	
 	Registry.register_item("adrenochrome", {
@@ -1137,9 +1139,9 @@ func register() -> void:
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base"),
-			damage_taken_modifiers = func(damage, grid, this):
+			damage_taken_modifiers = func(damage_0, grid, this):
 				if grid.get_item_stat(this, "charge")["final"] < 5.0:
-					damage["mult_mult"] *= 0.5
+					damage_0["mult_mult"] *= 0.5
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	})
@@ -1189,14 +1191,14 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			health_gain = 25,
+			health_gain_0 = 25,
 			status_applied_0 = 2,
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
-				var health_gain = grid.get_item_stat(this, "health_gain")
-				grid.add_stat("max_health", health_gain["final"])
-				grid.recover_health(health_gain)
+				var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+				grid.add_stat("max_health", health_gain_0["final"])
+				grid.recover_health(health_gain_0)
 				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 				grid.add_status("poison", status_applied_0)
 				this["item_scene"].pop()},
@@ -1236,12 +1238,12 @@ func register() -> void:
 			status_applied_0 = 1,
 		},
 		passive_ability = {
-			damage_taken_modifiers = func(damage, _grid, this):
-				if damage.get("attack"):
-					damage["flat"] -= 5
+			damage_taken_modifiers = func(damage_0, _grid, this):
+				if damage_0.get("attack"):
+					damage_0["flat"] -= 5
 					this["item_scene"].pop(),
-			damage_taken = func(damage, grid, this):
-				if damage.get("attack"):
+			damage_taken = func(damage_0, grid, this):
+				if damage_0.get("attack"):
 					var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 					grid.add_status("poison", status_applied_0)
 					this["item_scene"].pop()},

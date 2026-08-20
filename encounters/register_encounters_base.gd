@@ -788,7 +788,7 @@ func register() -> void:
 		enemies = [
 			{
 				character = preload("res://encounters/10/capitalist/capitalist.png"),
-				cash = 777777,
+				cash = 999,
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
@@ -801,35 +801,19 @@ func register() -> void:
 				],
 				equipment = [{
 						type = "slots",
-						position = Vector2(1, 1),
+						position = Vector2(2, 1),
 						rotation = 0,
 					},{
 						type = "slots",
-						position = Vector2(1, 2),
+						position = Vector2(2, 2),
 						rotation = 0,
 					},{
 						type = "slots",
-						position = Vector2(1, 3),
+						position = Vector2(2, 3),
 						rotation = 0,
 					},{
 						type = "slots",
-						position = Vector2(1, 4),
-						rotation = 0,
-					},{
-						type = "poker_chip",
-						position = Vector2(4, 1),
-						rotation = 0,
-					},{
-						type = "poker_chip",
-						position = Vector2(4, 2),
-						rotation = 0,
-					},{
-						type = "poker_chip",
-						position = Vector2(4, 3),
-						rotation = 0,
-					},{
-						type = "poker_chip",
-						position = Vector2(4, 4),
+						position = Vector2(2, 4),
 						rotation = 0,
 					},{
 						type = "top_hat",
@@ -841,15 +825,15 @@ func register() -> void:
 						rotation = 0,
 					},{
 						type = "money_bag",
-						position = Vector2(4, 5),
+						position = Vector2(5, 5),
 						rotation = 0,
 					},{
 						type = "adrenochrome",
-						position = Vector2(2, 5),
+						position = Vector2(3, 5),
 						rotation = 0,
 					},{
 						type = "adrenochrome",
-						position = Vector2(2, 6),
+						position = Vector2(3, 6),
 						rotation = 0,
 					}]
 			}
