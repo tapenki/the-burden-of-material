@@ -206,10 +206,6 @@ func destroy_item(item):
 	item["item_scene"].kill()
 	update_equipment_layout()
 
-func disable_item(item):
-	disconnect_item(item)
-	item["disabled"] = true
-
 func load_item(item):
 	if item.get("equipped", true):
 		connect_item(item)
@@ -468,7 +464,7 @@ func can_use_item(source, item):
 	can_use_item_modifiers.emit([source, item_usability_modifiers, item, self])
 	if not item_usability_modifiers["usable"]:
 		return false
-	if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed")and not item.get("disabled") and item.get("equipped", true):
+	if item_data.has("active_ability") and not item.get("used") and not item.get("destroyed") and item.get("equipped", true):
 		return true
 
 func use_item(source, item):

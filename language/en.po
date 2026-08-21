@@ -116,7 +116,7 @@ msgstr "•Use (missing 50% health): Sip milk, recovering *{health_gain_0}* heal
 msgid "item_cheese_title"
 msgstr "Cheese"
 msgid "item_cheese_description"
-msgstr "•Use (be poisoned): Eat cheese, removing 3 poison and gaining *{status_applied_0}* regeneration."
+msgstr "•Use (be poisoned): Eat cheese, removing 2 poison and gaining *{status_applied_0}* regeneration."
 
 msgid "item_shiv_title"
 msgstr "Shiv"
@@ -401,7 +401,7 @@ msgstr "•Battle start: Finish leftovers, gaining *{health_gain_0}* bonus healt
 msgid "item_pox_title"
 msgstr "Pox"
 msgid "item_pox_description"
-msgstr "•Battle start (*{odds_0}%* chance): Spread disease, applying *{status_applied_0}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
+msgstr "•Battle start: Spread disease, applying *{status_applied_0}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
 msgid "item_crown_of_pestilence_title"
 msgstr "Crown of Pestilence"
@@ -512,12 +512,12 @@ msgstr "•Use: Set an enemy on fire, dealing *{damage_0}* attack damage.[br]•
 msgid "item_fisticuffs_title"
 msgstr "Fisticuffs"
 msgid "item_fisticuffs_description"
-msgstr "•Use: Punch an enemy, dealing *{damage_0}* attack damage. Hits twice while missing 50% health."
+msgstr "•Use: Punch an enemy, dealing *{damage_0}* attack damage. Hits twice when missing 80% health.[br]•Damaged: Enrage, increasing the damage of this by 10%."
 
 msgid "item_bleach_title"
 msgstr "Bleach"
 msgid "item_bleach_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Drink bleach, applying *{status_applied_0}* poison and strength."
+msgstr "•Has *{uses}* use(s).[br]•Use: Enter bleach rage, gaining *{status_applied_0}* poison and strength."
 
 # alchemist
 

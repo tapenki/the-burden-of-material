@@ -194,15 +194,16 @@ func register() -> void:
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 8:
+				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
 					var enemy = grid.get_enemy()
 					var damage_0 = grid.get_item_stat(this, "damage_0")
 					damage_0["item_source"] = this
-					if grid.attack(enemy, damage_0):
-						enemy.add_stat("charge", -3)
-					grid.disable_item(this)
+					grid.attack(enemy, damage_0)
+					enemy.add_stat("charge", -3)
+					grid.add_item_stat(this, "flag", 1, "base")
+					this["disabled"] = true
 					this["item_scene"].pop()},
-		tags = ["heirloom", "passive", "weapon", "offense"]
+		tags = ["heirloom"]
 	})
 	
 	Registry.register_character("bomber", {
@@ -235,14 +236,18 @@ func register() -> void:
 			var max_hp = grid.get_stat("max_health")["final"]
 			var enemy = grid.get_enemy()
 			var damage_0
-			if hp <= max_hp * 0.5:
+			if hp <= max_hp * 0.2:
 				damage_0 = grid.get_item_stat(this, "damage_0")
 				damage_0["item_source"] = this
 				grid.attack(enemy, damage_0)
 			damage_0 = grid.get_item_stat(this, "damage_0")
 			damage_0["item_source"] = this
 			grid.attack(enemy, damage_0),
-		tags = ["treasure_loot", "active", "weapon", "offense"]
+		passive_ability = {
+			damage_taken = func(_damage, grid, this):
+				grid.add_item_stat(this, "damage_0", 0.1, "add_mult")
+				this["item_scene"].pop(), },
+		tags = ["heirloom"]
 	})
 	
 	Registry.register_item("bleach", {
@@ -252,8 +257,8 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			status_applied_0 = 4,
-			uses = 1
+			status_applied_0 = 2,
+			uses = 2
 		},
 		active_requirement = func(grid, this):
 			return grid.get_item_stat(this, "uses")["final"] >= 1,
@@ -262,7 +267,7 @@ func register() -> void:
 			grid.add_status("poison", status_applied_0)
 			grid.add_status("strength", status_applied_0)
 			grid.add_item_stat(this, "uses", -1, "base"),
-		tags = ["heirloom"]
+		tags = ["treasure_loot", "active", "offense"]
 	})
 	
 	Registry.register_character("brawler", {
@@ -294,14 +299,15 @@ func register() -> void:
 				shape = [
 					[true ],
 					[true ],
+					[true ],
 				],
-				offset = Vector2i(0, -2)
+				offset = Vector2i(0, -3)
 			},
 			{
 				active = preload("res://ui/diamonds_connection_active.tscn"),
 				inactive = preload("res://ui/diamonds_connection_inactive.tscn"),
 				shape = [
-					[true , true ],
+					[true , true , true ],
 				],
 				offset = Vector2i(1, 0)
 			},
@@ -311,6 +317,7 @@ func register() -> void:
 				shape = [
 					[true ],
 					[true ],
+					[true ],
 				],
 				offset = Vector2i(0, 1)
 			},
@@ -318,9 +325,9 @@ func register() -> void:
 				active = preload("res://ui/clubs_connection_active.tscn"),
 				inactive = preload("res://ui/clubs_connection_inactive.tscn"),
 				shape = [
-					[true , true ],
+					[true , true , true ],
 				],
-				offset = Vector2i(-2, 0)
+				offset = Vector2i(-3, 0)
 			},
 		],
 		stats = {

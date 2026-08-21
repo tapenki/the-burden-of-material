@@ -939,6 +939,14 @@ func register() -> void:
 						rotation = 1,
 					}, {
 						type = "pox",
+						position = Vector2(2, 2),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(4, 2),
+						rotation = 1,
+					}, {
+						type = "pox",
 						position = Vector2(2, 7),
 						rotation = 1,
 					},{
@@ -956,6 +964,14 @@ func register() -> void:
 					},{
 						type = "pox",
 						position = Vector2(5, 6),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(2, 5),
+						rotation = 1,
+					},{
+						type = "pox",
+						position = Vector2(4, 5),
 						rotation = 1,
 					},{
 						type = "crown_of_pestilence",
@@ -991,15 +1007,15 @@ func register() -> void:
 						rotation = 0,
 					},{
 						type = "fly",
-						position = Vector2(4, 2),
+						position = Vector2(6, 2),
 						rotation = 0,
 					},{
 						type = "fly",
-						position = Vector2(2, 5),
+						position = Vector2(1, 5),
 						rotation = 0,
 					},{
 						type = "fly",
-						position = Vector2(6, 5),
+						position = Vector2(7, 5),
 						rotation = 0,
 					}]
 			}

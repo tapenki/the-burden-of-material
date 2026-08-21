@@ -12,8 +12,6 @@ var trader_sells = [
 	"defense",
 	"offense",
 	"scaling",
-	"active",
-	"passive",
 	"economy",
 ]
 
