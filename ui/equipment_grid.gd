@@ -59,6 +59,8 @@ signal damage_taken(arguments)
 signal damage_taken_modifiers(arguments)
 signal check_evasion(arguments)
 
+signal stun_duration_modifiers(arguments)
+
 signal health_gained(arguments)
 
 signal game_tick(arguments)
@@ -79,6 +81,7 @@ var signals = [
 	damage_taken,
 	damage_taken_modifiers,
 	check_evasion,
+	stun_duration_modifiers,
 	health_gained,
 	game_tick,
 	fatigue_start,
@@ -212,6 +215,8 @@ func load_item(item):
 	instantiate_item(item)
 
 func remove_status(status):
+	if not statuses.has(status):
+		return
 	if statuses[status].get("connected_callables"):
 		for key in statuses[status]["connected_callables"].keys():
 			var callable = statuses[status]["connected_callables"][key]
@@ -538,6 +543,11 @@ func progress_fatigue(time):
 		take_damage({"base" = fatigue_damage, "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = fatigue_damage, "fatigue" = true})
 
 func progress_charge(time):
+	if time < 0:
+		var time_modifiers = {"add_mult" = 1, "mult_mult" = 1}
+		stun_duration_modifiers.emit([time_modifiers, self])
+		time = time * time_modifiers["add_mult"] * time_modifiers["mult_mult"]
+	
 	add_stat("charge", time)
 	
 	## tween the chargebar so player can see charge progress

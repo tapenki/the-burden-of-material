@@ -1268,3 +1268,43 @@ func register() -> void:
 			enemy.add_status("poison", status_applied_0),
 		tags = ["treasure_loot", "active", "offense", "scaling"]
 	})
+	
+	Registry.register_item("iron_helmet", {
+		scene = preload("res://equipment/i/iron_helmet/iron_helmet.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			shield_gain_0 = 25,
+		},
+		passive_ability = {
+			stun_duration_modifiers = func(modifiers, _grid, _this):
+				modifiers["mult_mult"] *= 0,
+			battle_start = func(grid, this):
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
+				this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
+	})
+	
+	Registry.register_item("banner", {
+		scene = preload("res://equipment/b/banner/banner.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			status_applied_0 = 1
+		},
+		passive_ability = {
+			item_used = func(_item, grid, this):
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				grid.add_status("strength", status_applied_0)
+				this["item_scene"].pop(),
+			rested = func(grid, this):
+				grid.remove_status("strength")
+				this["item_scene"].pop(),},
+		tags = ["treasure_loot", "passive", "offense"]
+	}) 

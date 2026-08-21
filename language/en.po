@@ -413,6 +413,17 @@ msgstr "Fly"
 msgid "item_fly_description"
 msgstr "•Use (be poisoned): Spread disease, applying *{status_applied_0}* poison to the enemy."
 
+msgid "item_iron_helmet_title"
+msgstr "Helmet"
+msgid "item_iron_helmet_description"
+msgstr "•Battle start: Wear the helmet, gaining *{shield_gain_0}* shield.[br]•You are immune to stun."
+
+msgid "item_banner_title"
+msgstr "Banner"
+msgid "item_banner_description"
+msgstr "•Item use: Raise the banner, gaining *{status_applied_0}* strength.[br]•Rest: Lose all strength."
+
+
 # statuses
 
 msgid "status_poison_counter"

@@ -199,7 +199,7 @@ func register() -> void:
 					var damage_0 = grid.get_item_stat(this, "damage_0")
 					damage_0["item_source"] = this
 					grid.attack(enemy, damage_0)
-					enemy.add_stat("charge", -3)
+					enemy.progress_charge(-3)
 					grid.add_item_stat(this, "flag", 1, "base")
 					this["disabled"] = true
 					this["item_scene"].pop()},
@@ -391,6 +391,10 @@ func register() -> void:
 			rotation = 0,
 		}, {
 			type = "flask",
+			position = Vector2(4, 3),
+			rotation = 2,
+		}, {
+			type = "banner",
 			position = Vector2(4, 3),
 			rotation = 2,
 		}]
