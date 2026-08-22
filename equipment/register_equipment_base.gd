@@ -45,7 +45,7 @@ func register() -> void:
 				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 				grid.add_status("strength", status_applied_0)
 				this["item_scene"].pop()},
-		tags = ["treasure_loot", "passive", "food", "offense", "defense"]
+		tags = ["treasure_loot", "passive", "food", "offense"]
 	}) 
 	
 	Registry.register_item("cheese", {
