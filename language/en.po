@@ -423,6 +423,10 @@ msgstr "Banner"
 msgid "item_banner_description"
 msgstr "•Item use: Raise the banner, gaining *{status_applied_0}* strength.[br]•Rest: Lose all strength."
 
+msgid "item_crown_of_war_title"
+msgstr "Crown of War"
+msgid "item_crown_of_war_description"
+msgstr "•Battle start: Wear the crown, gaining *{shield_gain_0}* shield.[br]•After 8 seconds: Draw power from the war, doubling your shield."
 
 # statuses
 

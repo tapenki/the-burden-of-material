@@ -393,9 +393,5 @@ func register() -> void:
 			type = "flask",
 			position = Vector2(4, 3),
 			rotation = 2,
-		}, {
-			type = "banner",
-			position = Vector2(4, 3),
-			rotation = 2,
 		}]
 	})

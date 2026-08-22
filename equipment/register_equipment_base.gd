@@ -1308,3 +1308,28 @@ func register() -> void:
 				this["item_scene"].pop(),},
 		tags = ["treasure_loot", "passive", "offense"]
 	}) 
+	
+	Registry.register_item("crown_of_war", {
+		scene = preload("res://equipment/c/crown_of_war/crown_of_war.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			shield_gain_0 = 10,
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
+				this["item_scene"].pop(), 
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
+					var shield_gain_0 = grid.get_stat("shield")
+					grid.recover_shield(shield_gain_0)
+					grid.add_item_stat(this, "flag", 1, "base")
+					this["disabled"] = true
+					this["item_scene"].pop() },
+		tags = ["treasure_loot", "passive", "defense"]
+	})

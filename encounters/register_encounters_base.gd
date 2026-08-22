@@ -1021,3 +1021,74 @@ func register() -> void:
 			}
 		]
 	}, [12])
+	
+	Registry.register_encounter("war", {
+		enemies = [
+			{
+				character = preload("res://encounters/12/war/war.png"),
+				layout = [
+					[false, false, true , true , true , true , false, false],
+					[false, true , true , true , true , true , true , false],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[false, true , true , true , true , true , true , false],
+					[false, false, true , true , true , true , false, false]
+				],
+				equipment = [{
+						type = "banner",
+						position = Vector2(0, 3),
+						rotation = 0,
+					},{
+						type = "banner",
+						position = Vector2(6, 3),
+						rotation = 0,
+					},{
+						type = "crown_of_war",
+						position = Vector2(3, 0),
+						rotation = 0,
+					},{
+						type = "skull",
+						position = Vector2(3, 2),
+						rotation = 0,
+					},{
+						type = "bones",
+						position = Vector2(3, 4),
+						rotation = 0,
+					},{
+						type = "iron_helmet",
+						position = Vector2(1, 1),
+						rotation = 0,
+					},{
+						type = "iron_helmet",
+						position = Vector2(5, 1),
+						rotation = 0,
+					},{
+						type = "shiv",
+						position = Vector2(2, 5),
+						rotation = 2,
+					},{
+						type = "shiv",
+						position = Vector2(3, 6),
+						rotation = 0,
+					},{
+						type = "shiv",
+						position = Vector2(4, 6),
+						rotation = 0,
+					},{
+						type = "shiv",
+						position = Vector2(5, 5),
+						rotation = 2,
+					},{
+						type = "shiv",
+						position = Vector2(2, 3),
+						rotation = 0,
+					},{
+						type = "shiv",
+						position = Vector2(5, 3),
+						rotation = 0,
+					}]
+			}
+		]
+	}, [12])
