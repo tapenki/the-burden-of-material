@@ -116,7 +116,7 @@ msgstr "•Use (missing 50% health): Sip milk, recovering *{health_gain_0}* heal
 msgid "item_cheese_title"
 msgstr "Cheese"
 msgid "item_cheese_description"
-msgstr "•Use (be poisoned): Eat cheese, removing 2 poison and gaining *{status_applied_0}* regeneration."
+msgstr "•Use (be poisoned): Eat cheese, removing 2 poison."
 
 msgid "item_shiv_title"
 msgstr "Shiv"
@@ -426,7 +426,7 @@ msgstr "•Item use: Raise the banner, gaining *{status_applied_0}* strength.[br
 msgid "item_crown_of_war_title"
 msgstr "Crown of War"
 msgid "item_crown_of_war_description"
-msgstr "•Battle start: Wear the crown, gaining *{shield_gain_0}* shield.[br]•After 8 seconds: Draw power from the war, doubling your shield."
+msgstr "•After 8 seconds: Draw power from the war, gaining shield equal to missing health."
 
 # statuses
 
@@ -545,3 +545,15 @@ msgid "item_flask_title"
 msgstr "Flask"
 msgid "item_flask_description"
 msgstr "•Has *{uses}* use(s).[br]•Use: Poison the enemy, applying *{status_applied_0}* poison."
+
+# palladin
+
+msgid "item_cross_title"
+msgstr "Cross"
+msgid "item_cross_description"
+msgstr "•Battle start: Be protected by faith, gaining *{shield_gain_0}* shield.[br]•After 8 seconds: Recieve blessing, doubling your shield."
+
+msgid "item_shield_of_faith_title"
+msgstr "Shield of Faith"
+msgid "item_shield_of_faith_description"
+msgstr "•Use: Raise shield and pray, gaining *{shield_gain_0}* shield and *{status_applied_0}* slow."

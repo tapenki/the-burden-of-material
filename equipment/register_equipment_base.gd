@@ -58,10 +58,8 @@ func register() -> void:
 		},
 		active_requirement = func(grid, _this):
 			return grid.statuses.has("poison"),
-		active_ability = func(grid, this):
-			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-			grid.add_status("poison", -2)
-			grid.add_status("regeneration", status_applied_0),
+		active_ability = func(grid, _this):
+			grid.add_status("poison", -2),
 		tags = ["treasure_loot", "active", "food", "defense"]
 	}) 
 	
@@ -1315,19 +1313,17 @@ func register() -> void:
 			[true , true ],
 			[true , true ],
 		],
-		stats = {
-			shield_gain_0 = 10,
-		},
 		passive_ability = {
-			battle_start = func(grid, this):
-				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
-				grid.recover_shield(shield_gain_0)
-				this["item_scene"].pop(), 
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
 				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
-					var shield_gain_0 = grid.get_stat("shield")
-					grid.recover_shield(shield_gain_0)
+					var hp = grid.get_stat("health")["final"]
+					var max_hp = grid.get_stat("max_health")["final"]
+					if hp < max_hp:
+						var shield_gain = grid.get_item_stat(this, "shield_gain_0")
+						shield_gain["base"] += max_hp - hp
+						grid.calculate_modifiers(shield_gain)
+						grid.recover_shield(shield_gain)
 					grid.add_item_stat(this, "flag", 1, "base")
 					this["disabled"] = true
 					this["item_scene"].pop() },

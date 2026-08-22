@@ -395,3 +395,64 @@ func register() -> void:
 			rotation = 2,
 		}]
 	})
+	
+	## palladin
+	
+	Registry.register_item("cross", {
+		scene = preload("res://characters/paladin/cross/cross.tscn"),
+		shape = [
+			[false, true , false],
+			[true , true , true ],
+			[false, true , false],
+		],
+		stats = {
+			shield_gain_0 = 10,
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
+				this["item_scene"].pop(), 
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
+					var shield_gain_0 = grid.get_stat("shield")
+					grid.recover_shield(shield_gain_0)
+					grid.add_item_stat(this, "flag", 1, "base")
+					this["disabled"] = true
+					this["item_scene"].pop() },
+		tags = ["heirloom"]
+	})
+	
+	Registry.register_item("shield_of_faith", {
+		scene = preload("res://characters/paladin/shield_of_faith/shield_of_faith.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			shield_gain_0 = 12,
+			status_applied_0 = 1
+		},
+		active_ability = func(grid, this):
+			var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+			grid.recover_shield(shield_gain_0)
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			grid.add_status("slow", status_applied_0),
+		tags = ["treasure_loot", "active", "defense"]
+	}) 
+	
+	Registry.register_character("paladin", {
+		character = preload("res://characters/paladin/paladin.png"),
+		button_scene = preload("res://characters/paladin/paladin_button.tscn"),
+		layout = basic_layout,
+		equipment = [{
+			type = "cross",
+			position = Vector2(2, 3),
+			rotation = 0,
+		}, {
+			type = "shield_of_faith",
+			position = Vector2(4, 2),
+			rotation = 0,
+		}, ]
+	})
