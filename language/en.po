@@ -491,7 +491,7 @@ msgstr "•You use items 10% slower.[br]•Counteracts haste."
 msgid "item_zweihander_title"
 msgstr "Zweihander"
 msgid "item_zweihander_description"
-msgstr "•Use 1: Study the blade, applying *{status_applied_0}* exposure to an enemy.[br]•Use 2: Slash an enemy, dealing *{damage_0}* attack damage."
+msgstr "•Use: Cleave an enemy, dealing *{damage_0}* attack damage.[br]•This hits for 20 or more damage: Bolster, gaining *{shield_gain_0}* shield.[br]•This hits for 40 or more damage: Sunder the target, applying *{status_applied_0}* slow."
 
 msgid "item_whetstone_title"
 msgstr "Whetstone"
@@ -520,7 +520,7 @@ msgstr "•After 8 seconds: Explode an enemy, dealing *{damage_0}* attack damage
 msgid "item_matches_title"
 msgstr "Matches"
 msgid "item_matches_description"
-msgstr "•Use: Set an enemy on fire, dealing *{damage_0}* attack damage.[br]•Connected items have +25% damage."
+msgstr "•Use: Set an enemy on fire, dealing *{damage_0}* attack damage and applying *{status_applied_0}* exposure."
 
 # bum
 

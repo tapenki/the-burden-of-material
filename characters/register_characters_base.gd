@@ -23,19 +23,26 @@ func register() -> void:
 		],
 		stats = {
 			damage_0 = 10,
-			status_applied_0 = 1
+			shield_gain_0 = 10,
+			status_applied_0 = 5
 		},
+		passive_ability = {
+			damage_dealt = func(damage, target, grid, this):
+				if damage.has("item_source") and damage["item_source"] == this:
+					if damage["final"] >= 20:
+						var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+						grid.recover_shield(shield_gain_0)
+						#this["item_scene"].pop()
+					if damage["final"] >= 40:
+						var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+						target.add_status("slow", status_applied_0)
+						#this["item_scene"].pop()
+					},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var cycle = grid.get_item_stat(this, "cycle")["final"]
-			if cycle % 2 == 0:
-				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-				enemy.add_status("exposure", status_applied_0)
-			else:
-				var damage_0 = grid.get_item_stat(this, "damage_0")
-				damage_0["item_source"] = this
-				grid.attack(enemy, damage_0)
-			grid.add_item_stat(this, "cycle", 1),
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0),
 				#var hp = enemy.get_stat("health")["final"]
 				#var max_hp = enemy.get_stat("max_health")["final"]
 				#if hp > 0 and hp < max_hp * 0.2:
@@ -155,31 +162,18 @@ func register() -> void:
 		shape = [
 			[true ],
 		],
-		connections = [
-			{
-				active = preload("res://ui/diamonds_connection_active.tscn"),
-				inactive = preload("res://ui/diamonds_connection_inactive.tscn"),
-				shape = [
-					[true ],
-					[true ],
-					[true ],
-				],
-				offset = Vector2i(0, -3)
-			}
-		],
-		passive_ability = {
-			item_stat_modifiers = func(stat, modifiers, grid, item, this):
-				if stat == "damage_0" and grid.get_connected_items(this, 0).has(item):
-					modifiers["add_mult"] += 0.25},
 		stats = {
-			damage_0 = 6
+			damage_0 = 3,
+			status_applied_0 = 1
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var damage_0 = grid.get_item_stat(this, "damage_0")
 			damage_0["item_source"] = this
-			grid.attack(enemy, damage_0),
-		tags = ["treasure_loot", "active", "passive", "weapon", "offense"]
+			grid.attack(enemy, damage_0)
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			enemy.add_status("exposure", status_applied_0),
+		tags = ["treasure_loot", "active", "weapon", "offense"]
 	})
 	
 	Registry.register_item("bomb", {

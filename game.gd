@@ -275,14 +275,24 @@ func _physics_process(_delta: float) -> void:
 	tick.emit(0.05)
 	
 	var enemy_dead = true
+	var enemy_health = 0
 	var player_dead = true
+	var player_health = 0
 	for team in battle["teams"]:
 		for battler in team:
-			if battler.get_stat("health")["final"] > 0:
-				if team.has(player_equipment):
+			if team.has(player_equipment):
+				player_health += battler.get_stat("health")["final"]
+				if battler.get_stat("health")["final"] > 0:
 					player_dead = false
-				else:
+			else:
+				enemy_health += battler.get_stat("health")["final"]
+				if battler.get_stat("health")["final"] > 0:
 					enemy_dead = false
+	if enemy_dead and player_dead:
+		if player_health < enemy_health:
+			lose_battle()
+		else:
+			win_battle()
 	if enemy_dead:
 		win_battle()
 	elif player_dead:
