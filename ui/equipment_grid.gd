@@ -240,6 +240,8 @@ func add_status(status, stacks):
 			statuses[status]["stacks"] += stacks
 		else:
 			var status_instance = preload("res://ui/status_label.tscn").instantiate()
+			status_instance.grid = self
+			status_instance.status = status
 			if character_sprite.flip_h:
 				status_instance.horizontal_alignment = HorizontalAlignment.HORIZONTAL_ALIGNMENT_RIGHT
 			character_sprite.get_node("Statuses").add_child(status_instance)

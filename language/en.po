@@ -468,7 +468,7 @@ msgstr "•Your items have -1 damage for each stack of weakness.[br]•Counterac
 msgid "status_strength_counter"
 msgstr "[color=#FFAA00]Strength[/color]"
 msgid "status_strength_title"
-msgstr "Strengt"
+msgstr "Strength"
 msgid "status_strength_description"
 msgstr "•Your items have +1 damage for each stack of strength.[br]•Counteracts weakness."
 
@@ -477,14 +477,14 @@ msgstr "[color=#00AAFF]Haste[/color]"
 msgid "status_haste_title"
 msgstr "Haste"
 msgid "status_haste_description"
-msgstr "•You use items 10% faster.[br]•Counteracts slow."
+msgstr "•You use items 10% faster for each stack of haste.[br]•Counteracts slow."
 
 msgid "status_slow_counter"
 msgstr "[color=#AAAAFF]Slow[/color]"
 msgid "status_slow_title"
 msgstr "Slow"
 msgid "status_slow_description"
-msgstr "•You use items 10% slower.[br]•Counteracts haste."
+msgstr "•You use items 10% slower for each stack of slow.[br]•Counteracts haste."
 
 # knight
 

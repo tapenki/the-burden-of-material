@@ -291,37 +291,41 @@ func register() -> void:
 				active = preload("res://ui/hearts_connection_active.tscn"),
 				inactive = preload("res://ui/hearts_connection_inactive.tscn"),
 				shape = [
-					[true ],
-					[true ],
-					[true ],
+					[true , true , true ],
+					[true , true , true ],
+					[true , true , true ],
 				],
-				offset = Vector2i(0, -3)
+				offset = Vector2i(-1, -4)
 			},
 			{
 				active = preload("res://ui/diamonds_connection_active.tscn"),
 				inactive = preload("res://ui/diamonds_connection_inactive.tscn"),
 				shape = [
 					[true , true , true ],
+					[true , true , true ],
+					[true , true , true ],
 				],
-				offset = Vector2i(1, 0)
+				offset = Vector2i(2, -1)
 			},
 			{
 				active = preload("res://ui/spades_connection_active.tscn"),
 				inactive = preload("res://ui/spades_connection_inactive.tscn"),
 				shape = [
-					[true ],
-					[true ],
-					[true ],
+					[true , true , true ],
+					[true , true , true ],
+					[true , true , true ],
 				],
-				offset = Vector2i(0, 1)
+				offset = Vector2i(-1, 2)
 			},
 			{
 				active = preload("res://ui/clubs_connection_active.tscn"),
 				inactive = preload("res://ui/clubs_connection_inactive.tscn"),
 				shape = [
 					[true , true , true ],
+					[true , true , true ],
+					[true , true , true ],
 				],
-				offset = Vector2i(-3, 0)
+				offset = Vector2i(-4, -1)
 			},
 		],
 		stats = {
@@ -377,8 +381,8 @@ func register() -> void:
 		layout = basic_layout,
 		equipment = [{
 			type = "philosophers_stone",
-			position = Vector2(2, 4),
-			rotation = 3,
+			position = Vector2(3, 2),
+			rotation = 0,
 		}, {
 			type = "flask",
 			position = Vector2(3, 3),

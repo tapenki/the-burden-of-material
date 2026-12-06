@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://dg7pkpr1bi12i"]
 
+[ext_resource type="Script" uid="uid://2fpf1eieieto" path="res://ui/status_label.gd" id="1_lgtcd"]
+
 [node name="Label" type="RichTextLabel" unique_id=1847980476]
 offset_right = 200.0
 offset_bottom = 23.0
+mouse_default_cursor_shape = 2
 theme_override_constants/outline_size = 4
 bbcode_enabled = true
 text = "Poison (10)"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1
+script = ExtResource("1_lgtcd")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
