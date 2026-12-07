@@ -148,17 +148,14 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			health_gain_0 = 3
+			health_gain_0 = 2
 		},
 		passive_ability = {
-			game_tick = func(tick, grid, this):
-				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 3.0:
-					grid.add_item_stat(this, "charge", -3.0, "base")
-					var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
-					grid.add_stat("max_health", health_gain_0["final"])
-					grid.recover_health(health_gain_0)
-					this["item_scene"].pop()},
+			rested = func(grid, this):
+				var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+				grid.add_stat("max_health", health_gain_0["final"])
+				grid.recover_health(health_gain_0)
+				this["item_scene"].pop(),},
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
 	 
@@ -1294,15 +1291,17 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			status_applied_0 = 1
+			glory = 0
 		},
 		passive_ability = {
+			item_stat_modifiers = func(stat, modifiers, grid, _item, this):
+				if stat.substr(0, 7) == "damage_":
+					modifiers["base"] += grid.get_item_stat(this, "glory")["final"],
 			item_used = func(_item, grid, this):
-				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-				grid.add_status("strength", status_applied_0)
+				grid.add_item_stat(this, "glory", 1, "base")
 				this["item_scene"].pop(),
 			rested = func(grid, this):
-				grid.remove_status("strength")
+				grid.set_item_stat(this, "glory", 0)
 				this["item_scene"].pop(),},
 		tags = ["treasure_loot", "passive", "offense"]
 	}) 
@@ -1313,19 +1312,26 @@ func register() -> void:
 			[true , true ],
 			[true , true ],
 		],
+		stats = {
+			shield_gain_0 = 25,
+			damage_0 = 25,
+		},
 		passive_ability = {
+			battle_start = func(grid, this):
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
+				this["item_scene"].pop(),
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
 				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
-					var hp = grid.get_stat("health")["final"]
-					var max_hp = grid.get_stat("max_health")["final"]
-					if hp < max_hp:
-						var shield_gain = grid.get_item_stat(this, "shield_gain_0")
-						shield_gain["base"] += max_hp - hp
-						grid.calculate_modifiers(shield_gain)
-						grid.recover_shield(shield_gain)
+					for team in grid.get_battle()["teams"]:
+						for battler in team:
+							var damage_0 = grid.get_item_stat(this, "damage_0")
+							damage_0["item_source"] = this
+							grid.attack(battler, damage_0)
+							battler.progress_charge(-3)
 					grid.add_item_stat(this, "flag", 1, "base")
 					this["disabled"] = true
-					this["item_scene"].pop() },
-		tags = ["treasure_loot", "passive", "defense"]
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense", "offense"]
 	})

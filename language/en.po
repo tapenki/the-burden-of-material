@@ -131,7 +131,7 @@ msgstr "•Battle end: Mug the enemy."
 msgid "item_roots_title"
 msgstr "Roots"
 msgid "item_roots_description"
-msgstr "•Every 3 seconds: Absorb nutrients, gaining *{health_gain_0}* bonus health."
+msgstr "•Rest: Absorb nutrients, gaining *{health_gain_0}* bonus health."
 
 msgid "item_flower_title"
 msgstr "Flower"
@@ -421,12 +421,12 @@ msgstr "•Battle start: Wear the helmet, gaining *{shield_gain_0}* shield.[br]�
 msgid "item_banner_title"
 msgstr "Banner"
 msgid "item_banner_description"
-msgstr "•Item use: Raise the banner, gaining *{status_applied_0}* strength.[br]•Rest: Lose all strength."
+msgstr "•Has *{glory}* glory.[br]•Your items have +1 damage for each stack of glory this has.[br]•Item use: Raise the banner, this gains 1 glory.[br]•Rest: Lose all glory."
 
 msgid "item_crown_of_war_title"
 msgstr "Crown of War"
 msgid "item_crown_of_war_description"
-msgstr "•After 8 seconds: Draw power from the war, gaining shield equal to missing health."
+msgstr "•Battle start: Wear the crown, gaining *{shield_gain_0}* shield.[br]•After 8 seconds: Hat explodes, dealing *{damage_0}* attack damage to everyone and stunning everyone for 3 seconds."
 
 # statuses
 
@@ -515,7 +515,7 @@ msgstr "•Use: Eat egg, recovering *{health_gain_0}* health and gaining *{statu
 msgid "item_bomb_title"
 msgstr "Bomb"
 msgid "item_bomb_description"
-msgstr "•After 8 seconds: Explode an enemy, dealing *{damage_0}* attack damage and stunning them for 3 seconds."
+msgstr "•After 12 seconds: Explode an enemy, dealing *{damage_0}* attack damage and stunning them for 3 seconds."
 
 msgid "item_matches_title"
 msgstr "Matches"

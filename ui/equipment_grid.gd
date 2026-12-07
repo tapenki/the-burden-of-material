@@ -409,8 +409,11 @@ func get_connected_items(item, connections_index):
 					connected.append(connected_item)
 	return connected
 
+func get_battle():
+	return get_node("/root/Game").battle
+
 func get_enemy():
-	var battle = get_node("/root/Game").battle
+	var battle = get_battle()
 	#if not battle.get("active"):
 	#	return null
 	return battle["teams"][target_team][target_enemy]
@@ -519,7 +522,7 @@ func text_effect(text, color = Color.BLACK):
 	label_instance.queue_free()
 
 func _process(_delta: float) -> void:
-	#var battle = get_node("/root/Game").battle
+	#var battle = get_battle()
 	#if not battle.get("active"):
 	#	return
 	var hp = get_stat("health")["final"]

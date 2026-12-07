@@ -54,7 +54,7 @@ func register() -> void:
 					}]
 			}
 		]
-	}, [1])
+	}, [2])
 	
 	Registry.register_encounter("scarecrow", {
 		enemies = [
@@ -431,35 +431,27 @@ func register() -> void:
 				],
 				equipment = [{
 						type = "cactus",
-						position = Vector2(0, 3),
+						position = Vector2(1, 3),
 						rotation = 0,
 					}, {
 						type = "flower",
-						position = Vector2(2, 3),
+						position = Vector2(3, 3),
 						rotation = 0,
 					}, {
 						type = "cactus",
-						position = Vector2(4, 3),
-						rotation = 0,
-					}, {
-						type = "flower",
-						position = Vector2(6, 3),
+						position = Vector2(5, 3),
 						rotation = 0,
 					}, {
 						type = "roots",
-						position = Vector2(0, 5),
+						position = Vector2(1, 5),
 						rotation = 0,
 					}, {
 						type = "roots",
-						position = Vector2(2, 5),
+						position = Vector2(3, 5),
 						rotation = 0,
 					}, {
 						type = "roots",
-						position = Vector2(4, 5),
-						rotation = 0,
-					}, {
-						type = "roots",
-						position = Vector2(6, 5),
+						position = Vector2(5, 5),
 						rotation = 0,
 					},]
 			}

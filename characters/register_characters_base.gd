@@ -183,12 +183,12 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			damage_0 = 20
+			damage_0 = 25
 		},
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
+				if grid.get_item_stat(this, "charge")["final"] >= 12 and grid.get_item_stat(this, "flag")["final"] == 0:
 					var enemy = grid.get_enemy()
 					var damage_0 = grid.get_item_stat(this, "damage_0")
 					damage_0["item_source"] = this
