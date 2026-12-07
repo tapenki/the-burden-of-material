@@ -381,7 +381,7 @@ msgstr "•Battle start: Inject adrenochrome, gaining *{status_applied_0}* regen
 msgid "item_forcefield_generator_title"
 msgstr "Forcefield Generator"
 msgid "item_forcefield_generator_description"
-msgstr "•Incoming damage (first 5 seconds): Deflect, reducing damage taken to x0.5."
+msgstr "•Incoming damage (first 8 seconds): Deflect, reducing damage taken to x0.6."
 
 msgid "item_tractor_beam_title"
 msgstr "Tractor Beam"

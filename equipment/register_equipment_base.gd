@@ -1138,8 +1138,8 @@ func register() -> void:
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base"),
 			damage_taken_modifiers = func(damage, grid, this):
-				if grid.get_item_stat(this, "charge")["final"] < 5.0:
-					damage["mult_mult"] *= 0.5
+				if grid.get_item_stat(this, "charge")["final"] < 8.0:
+					damage["mult_mult"] *= 0.6
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense"]
 	})

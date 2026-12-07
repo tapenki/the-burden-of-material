@@ -69,7 +69,7 @@ func init_battle(encounter):
 	enemy_equipment.visible = true
 	enemy_equipment.character_sprite.visible = true
 	
-	#get_node("BattleTimer").visible = true
+	get_node("BattleTimer").visible = true
 	get_node("SpeedButton").visible = true
 	get_node("RewardBackground").visible = false
 	get_node("TraderUI").visible = false
@@ -250,7 +250,7 @@ func proceed_to_rewards():
 	get_node("RewardBackground").visible = true
 	get_node("ProceedToBattle").visible = true
 	get_node("TraderUI").visible = true
-	#get_node("BattleTimer").visible = false
+	get_node("BattleTimer").visible = false
 	get_node("SpeedButton").visible = false
 	get_node("BattleEndLabel").visible = false
 	player_equipment.can_edit = true
@@ -293,7 +293,7 @@ func _physics_process(_delta: float) -> void:
 			lose_battle()
 		else:
 			win_battle()
-	if enemy_dead:
+	elif enemy_dead:
 		win_battle()
 	elif player_dead:
 		lose_battle()

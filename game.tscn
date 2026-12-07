@@ -1071,7 +1071,9 @@ volume_db = -5.0
 bus = &"SFX"
 
 [connection signal="battle_ended" from="." to="ProceedToBattle" method="_on_game_battle_ended"]
+[connection signal="battle_initiated" from="." to="BattleTimer" method="_on_game_battle_initiated"]
 [connection signal="battle_initiated" from="." to="ProceedToBattle" method="_on_game_battle_initiated"]
+[connection signal="tick" from="." to="BattleTimer" method="_on_game_tick"]
 [connection signal="pressed" from="TraderUI/Buy" to="." method="buy_from_trader"]
 [connection signal="pressed" from="BattleEndLabel/ProceedToRewards" to="." method="proceed_to_rewards"]
 [connection signal="pressed" from="ProceedToBattle" to="." method="proceed_to_battle"]
