@@ -560,9 +560,8 @@ func progress_charge(time):
 	chargebar_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "value", get_stat("charge")["final"], 0.05)
 	
 	while get_stat("charge")["final"] >= 1.0:
-		use_items()
 		add_stat("charge", -1.0)
-
+		use_items()
 
 func _on_game_tick(tick) -> void:
 	var speed = get_speed()
