@@ -556,7 +556,7 @@ func progress_charge(time):
 	var chargebar_value_tween = create_tween()
 	chargebar_value_tween.tween_property(character_sprite.get_node("ChargeBar"), "value", get_stat("charge")["final"], 0.05)
 	
-	while get_stat("charge")["final"] >= 1.0:
+	while (is_equal_approx(get_stat("charge")["final"], 1.0) or get_stat("charge")["final"] > 1.0):
 		add_stat("charge", -1.0)
 		use_items()
 

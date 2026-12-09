@@ -188,7 +188,8 @@ func register() -> void:
 		passive_ability = {
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 12 and grid.get_item_stat(this, "flag")["final"] == 0:
+				var charge = grid.get_item_stat(this, "charge")["final"]
+				if (is_equal_approx(charge, 12.0) or charge > 12.0) and grid.get_item_stat(this, "flag")["final"] == 0:
 					var enemy = grid.get_enemy()
 					var damage_0 = grid.get_item_stat(this, "damage_0")
 					damage_0["item_source"] = this
@@ -414,7 +415,8 @@ func register() -> void:
 				this["item_scene"].pop(), 
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")
-				if grid.get_item_stat(this, "charge")["final"] >= 8 and grid.get_item_stat(this, "flag")["final"] == 0:
+				var charge = grid.get_item_stat(this, "charge")["final"]
+				if (is_equal_approx(charge, 8.0) or charge > 8.0) and grid.get_item_stat(this, "flag")["final"] == 0:
 					var shield_gain_0 = grid.get_stat("shield")
 					grid.recover_shield(shield_gain_0)
 					grid.add_item_stat(this, "flag", 1, "base")

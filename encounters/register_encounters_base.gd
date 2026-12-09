@@ -303,7 +303,7 @@ func register() -> void:
 				equipment = [{
 						type = "spinach",
 						position = Vector2(0, 2),
-						rotation = 3,
+						rotation = 0,
 					}, {
 						type = "shovel",
 						position = Vector2(0, 3),
@@ -490,8 +490,12 @@ func register() -> void:
 						rotation = 0,
 					},{
 						type = "regenerative_tissue",
-						position = Vector2(3, 4),
-						rotation = 0,
+						position = Vector2(2, 4),
+						rotation = 1,
+					},{
+						type = "regenerative_tissue",
+						position = Vector2(4, 4),
+						rotation = 1,
 					},]
 			}
 		]
@@ -618,15 +622,15 @@ func register() -> void:
 						position = Vector2(4, 1),
 						rotation = 0,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(6, 1),
 						rotation = 3,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(6, 2),
 						rotation = 3,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(6, 3),
 						rotation = 3,
 					}, {
@@ -693,11 +697,11 @@ func register() -> void:
 						position = Vector2(5, 5),
 						rotation = 2,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(1, 5),
 						rotation = 0,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(6, 5),
 						rotation = 0,
 					}, ]
@@ -752,15 +756,15 @@ func register() -> void:
 						position = Vector2(6, 4),
 						rotation = 0,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(1, 4),
 						rotation = 0,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(2, 4),
 						rotation = 0,
 					}, {
-						type = "sulphur",
+						type = "sulfur",
 						position = Vector2(3, 4),
 						rotation = 0,
 					}, {
@@ -872,16 +876,20 @@ func register() -> void:
 						rotation = 0,
 					},{
 						type = "ray_gun",
-						position = Vector2(0, 2),
+						position = Vector2(1, 1),
 						rotation = 0,
 					},{
 						type = "ray_gun",
-						position = Vector2(1, 3),
-						rotation = 1,
+						position = Vector2(1, 2),
+						rotation = 2,
+					},{
+						type = "sulfur",
+						position = Vector2(2, 4),
+						rotation = 0,
 					},{
 						type = "adrenochrome",
-						position = Vector2(1, 1),
-						rotation = 0,
+						position = Vector2(0, 2),
+						rotation = 3,
 					},{
 						type = "adrenochrome",
 						position = Vector2(3, 1),

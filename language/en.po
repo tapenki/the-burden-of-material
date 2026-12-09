@@ -295,9 +295,9 @@ msgstr "Badge"
 msgid "item_badge_description"
 msgstr "•Battle start: Show the badge, gaining *{shield_gain_0}* shield and stunning the enemy for 0.4 seconds."
 
-msgid "item_sulphur_title"
-msgstr "Sulphur"
-msgid "item_sulphur_description"
+msgid "item_sulfur_title"
+msgstr "Sulfur"
+msgid "item_sulfur_description"
 msgstr "•Connected items have +3 damage after 8 seconds have passed."
 
 msgid "item_riot_shield_title"
@@ -318,12 +318,12 @@ msgstr "•Use: Clobber the enemy dealing *{damage_0}* attack damage and stunnin
 msgid "item_attack_drone_title"
 msgstr "Attack Drone"
 msgid "item_attack_drone_description"
-msgstr "•Use and every 5 seconds: Call in a drone strike, dealing *{damage_0}* attack damage."
+msgstr "•Use and every 4 seconds: Call in a drone strike, dealing *{damage_0}* attack damage."
 
 msgid "item_defense_drone_title"
 msgstr "Defense Drone"
 msgid "item_defense_drone_description"
-msgstr "•Use and every 5 seconds: Call in a drone defense, gaining *{shield_gain_0}* shield."
+msgstr "•Use and every 4 seconds: Call in a drone defense, gaining *{shield_gain_0}* shield."
 
 msgid "item_nuclear_launch_codes_title"
 msgstr "Nuclear Launch Codes"
@@ -448,12 +448,12 @@ msgstr "•Battle start: Wear the crown, gaining *{shield_gain_0}* shield.[br]�
 msgid "item_shrink_drink_title"
 msgstr "Shrink Drink"
 msgid "item_shrink_drink_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Drink and shrink, losing 25 max health and gaining {status_applied_0}* dodge and haste."
+msgstr "•Has *{uses}* use(s).[br]•Use: Drink and shrink, losing 25 max health and gaining *{status_applied_0}* dodge and haste."
 
 msgid "item_grow_cake_title"
 msgstr "Grow Cake"
 msgid "item_grow_cake_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Eat and grow, gaining *{health_gain_0}* bonus health and {status_applied_0}* strength and slow."
+msgstr "•Has *{uses}* use(s).[br]•Use: Eat and grow, gaining *{health_gain_0}* bonus health and *{status_applied_0}* strength and slow."
 
 msgid "item_root_of_all_evil_title"
 msgstr "Root of All Evil"
