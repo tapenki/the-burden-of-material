@@ -232,18 +232,15 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			damage_0 = 4
+			damage_0 = 12
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var damage_0 = grid.get_item_stat(this, "damage_0")
 			damage_0["item_source"] = this
-			grid.attack(enemy, damage_0),
-		passive_ability = {
-			item_stat_modifiers = func(stat, modifiers, grid, _item, _this):
-				if stat.substr(0, 7) == "damage_":
-					var hp = grid.get_stat("health")
-					modifiers["base"] += int(hp["final"] / 15)},
+			grid.attack(enemy, damage_0)
+			if grid.get_stat("health")["final"] < 50:
+				grid.progress_charge(-1),
 		tags = ["treasure_loot", "active", "technique"]
 	}) 
 	
@@ -464,18 +461,34 @@ func register() -> void:
 			[true ],
 		],
 		stats = {
-			health_gain_0 = 4
+			odds_0 = 10,
 		},
-		active_ability = func(grid, this):
-			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
-			grid.recover_health(health_gain_0),
 		passive_ability = {
-			item_stat_modifiers = func(stat, modifiers, grid, _item, _this):
+			item_stat_modifiers = func(stat, modifiers, _grid, _item, _this):
 				if stat.substr(0, 12) == "health_gain_":
-					var enemy = grid.get_enemy()
-					if enemy and enemy.statuses.has("poison"):
-						modifiers["base"] += int(enemy.statuses["poison"]["stacks"] / 2)},
-		tags = ["treasure_loot", "active", "scaling"]
+					modifiers["base"] += 1,
+			health_gained = func(_gain, grid, this):
+				var statuses = grid.get_statuses_of_tag("debuff")
+				if statuses.size() > 0 and grid.roll_item_chance("odds_0", this):
+					var status = statuses.pick_random()
+					grid.add_status(status, -1)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defence"]
+	}) 
+	
+	Registry.register_item("antenna", {
+		scene = preload("res://equipment/a/antenna/antenna.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		passive_ability = {
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick),
+			item_stat_modifiers = func(stat, modifiers, grid, _item, this):
+				if (stat.substr(0, 12) == "health_gain_" or stat.substr(0, 12) == "shield_gain_") and grid.get_item_stat(this, "charge")["final"] >= 8:
+					modifiers["add_mult"] += 0.5},
+		tags = ["treasure_loot", "passive", "defence"]
 	}) 
 	
 	Registry.register_item("slime", {
@@ -1274,8 +1287,9 @@ func register() -> void:
 			shield_gain_0 = 25,
 		},
 		passive_ability = {
-			stun_duration_modifiers = func(modifiers, _grid, _this):
-				modifiers["mult_mult"] *= 0,
+			stat_modifiers = func(stat, modifiers, _grid, _this):
+				if stat == "stun_recieved":
+					modifiers["mult_mult"] *= 0,
 			battle_start = func(grid, this):
 				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
 				grid.recover_shield(shield_gain_0)

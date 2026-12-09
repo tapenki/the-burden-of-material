@@ -35,7 +35,8 @@ var statuses: Dictionary
 var stats = {
 	max_health = 50,
 	health = 50,
-	multitasking = 1
+	multitasking = 1,
+	stun_recieved = 1,
 }
 var cash = 0
 
@@ -59,8 +60,6 @@ signal damage_taken(arguments)
 signal damage_taken_modifiers(arguments)
 signal check_evasion(arguments)
 
-signal stun_duration_modifiers(arguments)
-
 signal health_gained(arguments)
 
 signal game_tick(arguments)
@@ -81,7 +80,6 @@ var signals = [
 	damage_taken,
 	damage_taken_modifiers,
 	check_evasion,
-	stun_duration_modifiers,
 	health_gained,
 	game_tick,
 	fatigue_start,
@@ -549,9 +547,8 @@ func progress_fatigue(time):
 
 func progress_charge(time):
 	if time < 0:
-		var time_modifiers = {"add_mult" = 1, "mult_mult" = 1}
-		stun_duration_modifiers.emit([time_modifiers, self])
-		time = time * time_modifiers["add_mult"] * time_modifiers["mult_mult"]
+		var stun_recieved = get_stat("stun_recieved")
+		time = time * stun_recieved["add_mult"] * stun_recieved["mult_mult"]
 	
 	add_stat("charge", time)
 	

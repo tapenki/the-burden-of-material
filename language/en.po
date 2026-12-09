@@ -151,7 +151,7 @@ msgstr "•Connected item dealt damage: Draw power from the hat, recovering *{he
 msgid "item_cow_slam_title"
 msgstr "Technique: Cow Slam"
 msgid "item_cow_slam_description"
-msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage.[br]•Your items have +1 damage for each 15 health you have."
+msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage and stunning yourself for 1 second if you have less than 50 health."
 
 msgid "item_beef_title"
 msgstr "Beef"
@@ -221,7 +221,12 @@ msgstr "•Gained health: Harden shell, gaining shield equal to half the health 
 msgid "item_sippy_straw_title"
 msgstr "Sippy Straw"
 msgid "item_sippy_straw_description"
-msgstr "•Use: Sip enemy poison, recovering *{health_gain_0}* health.[br]•Your items have +1 health gain for every 2 poison the enemy has."
+msgstr "•Your items have +1 health gain.[br]•Gained health (*{odds_0}%* chance): Straw filters your ailments, removing 1 of a random debuff on you."
+
+msgid "item_antenna_title"
+msgstr "Antenna"
+msgid "item_antenna_description"
+msgstr "•Your items have +50% health and shield gain after 8 seconds have passed."
 
 msgid "item_slime_title"
 msgstr "Slime"

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="The Burden Of Material"
+config/name="The Burden of Material"
 config/version="0.0.0"
 run/main_scene="uid://cukfs0payokhy"
 config/features=PackedStringArray("4.7", "GL Compatibility")

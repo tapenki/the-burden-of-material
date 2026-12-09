@@ -262,11 +262,7 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "sippy_straw",
-						position = Vector2(1, 4),
-						rotation = 1,
-					}, {
-						type = "slime",
+						type = "antenna",
 						position = Vector2(1, 3),
 						rotation = 0,
 					}, {
