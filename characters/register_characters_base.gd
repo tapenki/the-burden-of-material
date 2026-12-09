@@ -293,39 +293,39 @@ func register() -> void:
 				shape = [
 					[true , true , true ],
 					[true , true , true ],
-					[true , true , true ],
+					[false, true , false],
 				],
-				offset = Vector2i(-1, -4)
+				offset = Vector2i(-1, -3)
 			},
 			{
 				active = preload("res://ui/diamonds_connection_active.tscn"),
 				inactive = preload("res://ui/diamonds_connection_inactive.tscn"),
 				shape = [
+					[false, true , true ],
 					[true , true , true ],
-					[true , true , true ],
-					[true , true , true ],
+					[false, true , true ],
 				],
-				offset = Vector2i(2, -1)
+				offset = Vector2i(1, -1)
 			},
 			{
 				active = preload("res://ui/spades_connection_active.tscn"),
 				inactive = preload("res://ui/spades_connection_inactive.tscn"),
 				shape = [
-					[true , true , true ],
+					[false, true , false],
 					[true , true , true ],
 					[true , true , true ],
 				],
-				offset = Vector2i(-1, 2)
+				offset = Vector2i(-1, 1)
 			},
 			{
 				active = preload("res://ui/clubs_connection_active.tscn"),
 				inactive = preload("res://ui/clubs_connection_inactive.tscn"),
 				shape = [
+					[true , true , false],
 					[true , true , true ],
-					[true , true , true ],
-					[true , true , true ],
+					[true , true , false],
 				],
-				offset = Vector2i(-4, -1)
+				offset = Vector2i(-3, -1)
 			},
 		],
 		stats = {
@@ -363,15 +363,16 @@ func register() -> void:
 			uses = 3,
 			status_applied_0 = 2
 		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-			enemy.add_status("poison", status_applied_0)
-			grid.add_item_stat(this, "uses", -1, "base"),
-		passive_ability = {
-			can_use_item_modifiers = func(_source, modifiers, item, grid, this):
-				if item == this and grid.get_item_stat(this, "uses")["final"] <= 0:
-					modifiers["usable"] = false},
+			var statuses = grid.get_statuses_of_tag("debuff")
+			if statuses.size() > 0:
+				for status in statuses:
+					enemy.add_status(status, status_applied_0)
+					grid.add_item_stat(this, "uses", -1, "base"),
 		tags = ["treasure_loot", "active", "offense", "scaling"]
 	}) 
 	
@@ -381,7 +382,7 @@ func register() -> void:
 		layout = basic_layout,
 		equipment = [{
 			type = "philosophers_stone",
-			position = Vector2(3, 2),
+			position = Vector2(5, 2),
 			rotation = 0,
 		}, {
 			type = "flask",

@@ -3,7 +3,7 @@ extends Control
 @onready var player_equipment = get_node("PlayerEquipment")
 @onready var enemy_equipment = get_node("EnemyEquipment")
 
-var day = 5
+var day = 1
 var running = false
 
 var lives = 3
@@ -12,6 +12,7 @@ var trader_sells = [
 	"defense",
 	"offense",
 	"scaling",
+	"utility",
 	"economy",
 ]
 

@@ -301,6 +301,10 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
+						type = "spinach",
+						position = Vector2(0, 2),
+						rotation = 3,
+					}, {
 						type = "shovel",
 						position = Vector2(0, 3),
 						rotation = 3,
@@ -344,17 +348,17 @@ func register() -> void:
 						position = Vector2(3, 4),
 						rotation = 0,
 					}, {
-						type = "mushroom",
+						type = "leech",
 						position = Vector2(3, 1),
-						rotation = 1,
+						rotation = 0,
 					}, {
-						type = "mushroom",
+						type = "pickled_eyeball",
 						position = Vector2(3, 2),
-						rotation = 3,
-					}, {
-						type = "mushroom",
-						position = Vector2(3, 3),
 						rotation = 1,
+					}, {
+						type = "pickled_eyeball",
+						position = Vector2(3, 3),
+						rotation = 3,
 					}, {
 						type = "mushroom",
 						position = Vector2(5, 3),

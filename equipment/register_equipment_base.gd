@@ -483,11 +483,14 @@ func register() -> void:
 			[true , true ],
 		],
 		passive_ability = {
-			game_tick = func(tick, grid, this):
-				grid.add_item_stat(this, "charge", tick),
-			item_stat_modifiers = func(stat, modifiers, grid, _item, this):
-				if (stat.substr(0, 12) == "health_gain_" or stat.substr(0, 12) == "shield_gain_") and grid.get_item_stat(this, "charge")["final"] >= 8:
-					modifiers["add_mult"] += 0.5},
+			item_stat_modifiers = func(stat, modifiers, grid, _item, _this):
+				if (stat.substr(0, 12) == "health_gain_" or stat.substr(0, 12) == "shield_gain_"):
+					var enemy = grid.get_enemy()
+					if enemy:
+						var total_statuses = 0
+						for status in enemy.statuses:
+							total_statuses += enemy.statuses[status]["stacks"]
+						modifiers["add_mult"] += total_statuses * 0.03},
 		tags = ["treasure_loot", "passive", "defence"]
 	}) 
 	
@@ -512,7 +515,7 @@ func register() -> void:
 					modifiers["usable"] = false,
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")},
-		tags = ["treasure_loot", "passive"]
+		tags = ["treasure_loot", "passive", "utility"]
 	}) 
 	
 	Registry.register_item("cauldron", {
@@ -546,8 +549,48 @@ func register() -> void:
 					modifiers["usable"] = false
 				if source != this and grid.get_connected_items(this, 0).has(item):
 					modifiers["usable"] = false,},
-		tags = ["treasure_loot", "active"]
+		tags = ["treasure_loot", "active", "utility"]
+	})
+	
+	Registry.register_item("leech", {
+		scene = preload("res://equipment/l/leech/leech.tscn"),
+		shape = [
+			[true , true ],
+		],
+		stats = {
+			uses = 3,
+		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
+		active_ability = func(grid, this):
+			var enemy = grid.get_enemy()
+			enemy.add_stat("health", -10)
+			enemy.add_stat("max_health", -10)
+			grid.add_item_stat(this, "uses", -1, "base"),
+		tags = ["treasure_loot", "active", "offense"]
 	}) 
+	
+	Registry.register_item("pickled_eyeball", {
+		scene = preload("res://equipment/p/pickled_eyeball/pickled_eyeball.tscn"),
+		shape = [
+			[true ],
+			[true ]
+		],
+		stats = {
+			uses = 3,
+			status_applied_0 = 1
+		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
+		active_ability = func(grid, this):
+			var enemy = grid.get_enemy()
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			enemy.add_status("poison", status_applied_0)
+			enemy.add_status("weakness", status_applied_0)
+			enemy.add_status("slow", status_applied_0)
+			grid.add_item_stat(this, "uses", -1, "base"),
+		tags = ["treasure_loot", "active", "offense", "scaling"]
+	})
 	
 	Registry.register_item("magic_broom", {
 		scene = preload("res://equipment/m/magic_broom/magic_broom.tscn"),
@@ -655,7 +698,7 @@ func register() -> void:
 			grid.attack(enemy, damage_0)
 			enemy.add_stat("health", -damage_0["final"])
 			enemy.add_stat("max_health", -damage_0["final"]),
-		tags = ["treasure_loot", "active", "technique"]
+		tags = ["treasure_loot", "active", "offense", "technique"]
 	}) 
 	
 	Registry.register_item("globe", {
@@ -665,10 +708,12 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			shield_gain_0 = 5
+			shield_gain_0 = 5,
+			status_applied_0 = 1,
 		},
 		active_ability = func(grid, this):
-			grid.add_status("dodge", 1)
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")
+			grid.add_status("dodge", status_applied_0["final"])
 			var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
 			grid.recover_shield(shield_gain_0)
 			grid.progress_fatigue(0.5),
@@ -1192,7 +1237,7 @@ func register() -> void:
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 			grid.add_status("haste", status_applied_0)
 			grid.add_item_stat(this, "uses", -1),
-		tags = ["treasure_loot", "active", "scaling"]
+		tags = ["treasure_loot", "active", "scaling", "utility"]
 	}) 
 	
 	Registry.register_item("leftovers", {
@@ -1349,3 +1394,68 @@ func register() -> void:
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense", "offense"]
 	})
+	
+	Registry.register_item("shrink_drink", {
+		scene = preload("res://equipment/s/shrink_drink/shrink_drink.tscn"),
+		shape = [
+			[true ],
+			[true ],
+		],
+		stats = {
+			status_applied_0 = 3,
+			uses = 1,
+		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
+		active_ability = func(grid, this):
+			grid.add_stat("max_health", -25)
+			grid.add_stat("health", -25)
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			grid.add_status("dodge", status_applied_0)
+			grid.add_status("haste", status_applied_0)
+			grid.add_item_stat(this, "uses", -1, "base"),
+		tags = ["treasure_loot", "active", "defense", "utility"]
+	})
+	
+	Registry.register_item("grow_cake", {
+		scene = preload("res://equipment/g/grow_cake/grow_cake.tscn"),
+		shape = [
+			[true , true ],
+		],
+		stats = {
+			health_gain_0 = 25,
+			status_applied_0 = 3,
+			uses = 1,
+		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
+		active_ability = func(grid, this):
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.add_stat("max_health", health_gain_0["final"])
+			grid.recover_health(health_gain_0)
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			grid.add_status("strength", status_applied_0)
+			grid.add_status("slow", status_applied_0)
+			grid.add_item_stat(this, "uses", -1, "base"),
+		tags = ["treasure_loot", "active", "defense", "offense"]
+	})
+	
+	Registry.register_item("root_of_all_evil", {
+		scene = preload("res://equipment/r/root_of_all_evil/root_of_all_evil.tscn"),
+		shape = [
+			[true ],
+			[true ],
+		],
+		stats = {
+			damage_0 = 2
+		},
+		passive_ability = {
+			generate_loot = func(_loot, grid, _this):
+				grid.add_cash(2),
+			rested = func(grid, this):
+				var dealt_damage_0 = grid.get_item_stat(this, "damage_0")
+				dealt_damage_0["item_source"] = this
+				grid.deal_damage(grid, dealt_damage_0)
+				this["item_scene"].pop(),},
+		tags = ["treasure_loot", "passive", "economy"]
+	}) 

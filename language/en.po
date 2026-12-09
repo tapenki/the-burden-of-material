@@ -53,6 +53,8 @@ msgid "ui_product_scaling"
 msgstr "Scaling Items - $10"
 msgid "ui_product_economy"
 msgstr "Economy Items - $10"
+msgid "ui_product_utility"
+msgstr "Utility Items - $10"
 
 msgid "ui_restart"
 msgstr "Restart"
@@ -226,7 +228,7 @@ msgstr "•Your items have +1 health gain.[br]•Gained health (*{odds_0}%* chan
 msgid "item_antenna_title"
 msgstr "Antenna"
 msgid "item_antenna_description"
-msgstr "•Your items have +50% health and shield gain after 8 seconds have passed."
+msgstr "•Your items have +3% health and shield for each stack of any status effect on the enemy."
 
 msgid "item_slime_title"
 msgstr "Slime"
@@ -238,10 +240,20 @@ msgstr "Cauldron"
 msgid "item_cauldron_description"
 msgstr "•Has *{uses}* use(s).[br]•Use: Brew potion, using each connected item.[br]•Connected items can only be used by the cauldron."
 
+msgid "item_leech_title"
+msgstr "Leech"
+msgid "item_leech_description"
+msgstr "•Has *{uses}* use(s).[br]•Use: Feed leech, Reducing enemy max health by 10."
+
+msgid "item_pickled_eyeball_title"
+msgstr "Pickled Eyeball"
+msgid "item_pickled_eyeball_description"
+msgstr "•Has *{uses}* use(s).[br]•Use: Poison an enemy, applying *{status_applied_0}* poison, weakness, and slow."
+
 msgid "item_magic_broom_title"
 msgstr "Magic Broom"
 msgid "item_magic_broom_description"
-msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep with broom, removing 1 of a random debuff on you."
+msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep the broom, removing 1 of a random debuff on you."
 
 msgid "item_cactus_title"
 msgstr "Cactus"
@@ -266,7 +278,7 @@ msgstr "•Use: Laser the enemy, dealing *{damage_0}* attack damage and reducing
 msgid "item_globe_title"
 msgstr "Globe"
 msgid "item_globe_description"
-msgstr "•Use: Escape country, gaining *{shield_gain_0}* shield, 1 dodge, and progressing fatigue by 0.5 seconds."
+msgstr "•Use: Escape country, gaining *{shield_gain_0}* shield, *{status_applied_0}* dodge, and progressing fatigue by 0.5 seconds."
 
 msgid "item_spinach_title"
 msgstr "Spinach"
@@ -276,7 +288,7 @@ msgstr "•Battle start: Eat spinach, gaining *{status_applied_0}* strength."
 msgid "item_deal_with_the_devil_title"
 msgstr "Deal With The Devil"
 msgid "item_deal_with_the_devil_description"
-msgstr "•Battle start: Bleed out, losing 25 max health.[br]•You can use +1 item at a time.[br]•Death: The Phobiarch takes your soul."
+msgstr "•Battle start: Pay the price, losing 25 max health.[br]•You can use +1 item at a time.[br]•Death: The Phobiarch takes your soul."
 
 msgid "item_badge_title"
 msgstr "Badge"
@@ -433,6 +445,21 @@ msgstr "Crown of War"
 msgid "item_crown_of_war_description"
 msgstr "•Battle start: Wear the crown, gaining *{shield_gain_0}* shield.[br]•After 8 seconds: Hat explodes, dealing *{damage_0}* attack damage to everyone and stunning everyone for 3 seconds."
 
+msgid "item_shrink_drink_title"
+msgstr "Shrink Drink"
+msgid "item_shrink_drink_description"
+msgstr "•Has *{uses}* use(s).[br]•Use: Drink and shrink, losing 25 max health and gaining {status_applied_0}* dodge and haste."
+
+msgid "item_grow_cake_title"
+msgstr "Grow Cake"
+msgid "item_grow_cake_description"
+msgstr "•Has *{uses}* use(s).[br]•Use: Eat and grow, gaining *{health_gain_0}* bonus health and {status_applied_0}* strength and slow."
+
+msgid "item_root_of_all_evil_title"
+msgstr "Root of All Evil"
+msgid "item_root_of_all_evil_description"
+msgstr "•Rest: Feed the money, taking *{damage_0}* damage.[br]•Battle end: Get richer, earning $2."
+
 # statuses
 
 msgid "status_poison_counter"
@@ -549,7 +576,7 @@ msgstr "•Battle start: Perform alchemy![br]For each connected item (Hearts):[b
 msgid "item_flask_title"
 msgstr "Flask"
 msgid "item_flask_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Poison the enemy, applying *{status_applied_0}* poison."
+msgstr "•Has *{uses}* use(s).[br]•Use: Poison an enemy, applying *{status_applied_0}* stacks of each debuff on you."
 
 # palladin
 
