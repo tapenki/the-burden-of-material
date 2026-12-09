@@ -576,7 +576,7 @@ msgstr "•Battle start: Perform alchemy![br]For each connected item (Hearts):[b
 msgid "item_flask_title"
 msgstr "Flask"
 msgid "item_flask_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Poison an enemy, applying *{status_applied_0}* stacks of each debuff on you."
+msgstr "•Has *{uses}* use(s).[br]•Use (be debuffed): Poison an enemy, applying *{status_applied_0}* stacks of each debuff on you."
 
 # palladin
 

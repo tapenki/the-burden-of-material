@@ -365,7 +365,7 @@ func register() -> void:
 			status_applied_0 = 2
 		},
 		active_requirement = func(grid, this):
-			return grid.get_item_stat(this, "uses")["final"] >= 1,
+			return grid.get_item_stat(this, "uses")["final"] >= 1 and grid.get_statuses_of_tag("debuff").size() > 0,
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
@@ -373,7 +373,7 @@ func register() -> void:
 			if statuses.size() > 0:
 				for status in statuses:
 					enemy.add_status(status, status_applied_0)
-					grid.add_item_stat(this, "uses", -1, "base"),
+			grid.add_item_stat(this, "uses", -1, "base"),
 		tags = ["treasure_loot", "active", "offense", "scaling"]
 	}) 
 	
