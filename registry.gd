@@ -46,7 +46,7 @@ func _ready() -> void:
 				if not this.has("charge"):
 					this["charge"] = 0
 				this["charge"] += tick
-				if this["charge"] >= 2.0:
+				if (is_equal_approx(this["charge"], 2.0) or this["charge"] > 2.0):
 					this["charge"] -= 2.0
 					var damage = {"base" = this["stacks"], "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = this["stacks"]}
 					grid.deal_damage(grid, damage)},
@@ -60,7 +60,7 @@ func _ready() -> void:
 				if not this.has("charge"):
 					this["charge"] = 0
 				this["charge"] += tick
-				if this["charge"] >= 2.0:
+				if (is_equal_approx(this["charge"], 2.0) or this["charge"] > 2.0):
 					this["charge"] -= 2.0
 					var health_gain = {"base" = this["stacks"], "add_mult" = 1, "mult_mult" = 1, "flat" = 0, "final" = this["stacks"]}
 					grid.recover_health(health_gain)},

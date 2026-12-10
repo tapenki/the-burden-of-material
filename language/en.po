@@ -128,7 +128,7 @@ msgstr "•Use: Stab an enemy, dealing *{damage_0}* attack damage."
 msgid "item_bandana_title"
 msgstr "Bandana"
 msgid "item_bandana_description"
-msgstr "•Battle end: Mug the enemy."
+msgstr "•Battle end: Mug an enemy."
 
 msgid "item_roots_title"
 msgstr "Roots"
@@ -153,7 +153,7 @@ msgstr "•Connected item dealt damage: Draw power from the hat, recovering *{he
 msgid "item_cow_slam_title"
 msgstr "Technique: Cow Slam"
 msgid "item_cow_slam_description"
-msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage and stunning yourself for 1 second if you have less than 50 health."
+msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage and stunning yourself for 1.2 seconds if you have less than 50 health."
 
 msgid "item_beef_title"
 msgstr "Beef"
@@ -198,7 +198,7 @@ msgstr "•Use: Sting an enemy, dealing *{damage_0}* attack damage and applying 
 msgid "item_hunting_rifle_title"
 msgstr "Hunting Rifle"
 msgid "item_hunting_rifle_description"
-msgstr "•Use (after 8 seconds): Shoot the enemy, dealing *{damage_0}* attack damage."
+msgstr "•Use (after 8 seconds): Shoot an enemy, dealing *{damage_0}* attack damage."
 
 msgid "item_berries_title"
 msgstr "Berries"
@@ -223,12 +223,12 @@ msgstr "•Gained health: Harden shell, gaining shield equal to half the health 
 msgid "item_sippy_straw_title"
 msgstr "Sippy Straw"
 msgid "item_sippy_straw_description"
-msgstr "•Your items have +1 health gain.[br]•Gained health (*{odds_0}%* chance): Straw filters your ailments, removing 1 of a random debuff on you."
+msgstr "•Your items have +1 health gain.[br]•Gained health (*{odds_0}%* chance): Straw filters your ailments, removing 1 of a random debuff you have."
 
 msgid "item_antenna_title"
 msgstr "Antenna"
 msgid "item_antenna_description"
-msgstr "•Your items have +3% health and shield for each stack of any status effect on the enemy."
+msgstr "•Your items have +3% health and shield for each stack of every status effect enemies have."
 
 msgid "item_slime_title"
 msgstr "Slime"
@@ -253,7 +253,7 @@ msgstr "•Has *{uses}* use(s).[br]•Use: Poison an enemy, applying *{status_ap
 msgid "item_magic_broom_title"
 msgstr "Magic Broom"
 msgid "item_magic_broom_description"
-msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep the broom, removing 1 of a random debuff on you."
+msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep the broom, removing 1 of a random debuff you have."
 
 msgid "item_cactus_title"
 msgstr "Cactus"
@@ -273,7 +273,7 @@ msgstr "•Connected items have +100% damage during fatigue."
 msgid "item_laser_eyes_title"
 msgstr "Technique: Laser Eyes"
 msgid "item_laser_eyes_description"
-msgstr "•Use: Laser the enemy, dealing *{damage_0}* attack damage and reducing enemy max health by the same amount."
+msgstr "•Use: Laser an enemy, dealing *{damage_0}* attack damage and reducing enemy max health by the same amount."
 
 msgid "item_globe_title"
 msgstr "Globe"
@@ -293,7 +293,7 @@ msgstr "•Battle start: Pay the price, losing 25 max health.[br]•You can use 
 msgid "item_badge_title"
 msgstr "Badge"
 msgid "item_badge_description"
-msgstr "•Battle start: Show the badge, gaining *{shield_gain_0}* shield and stunning the enemy for 0.4 seconds."
+msgstr "•Battle start: Show the badge, gaining *{shield_gain_0}* shield and stunning an enemy for 0.4 seconds."
 
 msgid "item_sulfur_title"
 msgstr "Sulfur"
@@ -303,17 +303,17 @@ msgstr "•Connected items have +3 damage after 8 seconds have passed."
 msgid "item_riot_shield_title"
 msgstr "Riot Shield"
 msgid "item_riot_shield_description"
-msgstr "•Use: Raise shield, gaining *{shield_gain_0}* shield and stunning the enemy for 0.2 seconds."
+msgstr "•Use: Raise shield, gaining *{shield_gain_0}* shield and stunning an enemy for 0.2 seconds."
 
 msgid "item_bulletproof_vest_title"
 msgstr "Bulletproof Vest"
 msgid "item_bulletproof_vest_description"
-msgstr "•Battle start: Wear the vest, gaining *{shield_gain_0}* shield.[br]•10 or more attack damage taken: The vest retaliates, stunning the enemy for 0.2 seconds."
+msgstr "•Battle start: Wear the vest, gaining *{shield_gain_0}* shield.[br]•10 or more attack damage taken: The vest retaliates, stunning an enemy for 0.2 seconds."
 
 msgid "item_baton_title"
 msgstr "Baton"
 msgid "item_baton_description"
-msgstr "•Use: Clobber the enemy dealing *{damage_0}* attack damage and stunning for 0.2 seconds."
+msgstr "•Use: Clobber an enemy dealing *{damage_0}* attack damage and stunning for 0.2 seconds."
 
 msgid "item_attack_drone_title"
 msgstr "Attack Drone"
@@ -353,7 +353,7 @@ msgstr "•Damaged by attack (*{odds_0}%* chance): Adapt, gaining *{status_appli
 msgid "item_shovel_title"
 msgstr "Shovel"
 msgid "item_shovel_description"
-msgstr "•Use: Stab an enemy, dealing *{damage_0}* attack damage.[br]•Battle end: Dig for treasure."
+msgstr "•Use: Smack an enemy, dealing *{damage_0}* attack damage.[br]•Battle end: Dig for treasure."
 
 msgid "item_slots_title"
 msgstr "Slots"
@@ -378,7 +378,7 @@ msgstr "•Fatigue start: Alien reinforcements arrive, granting you *{status_app
 msgid "item_ray_gun_title"
 msgstr "Ray Gun"
 msgid "item_ray_gun_description"
-msgstr "•Use (after 16 seconds): Shoot the enemy, dealing *{damage_0}* attack damage 3 times, applying *{status_applied_0}* of a random debuff with each hit."
+msgstr "•Use (after 16 seconds): Shoot an enemy, dealing *{damage_0}* attack damage 3 times, applying *{status_applied_0}* of a random debuff with each hit."
 
 msgid "item_money_bag_title"
 msgstr "Money Bag"
@@ -403,7 +403,7 @@ msgstr "•Incoming damage (first 8 seconds): Deflect, reducing damage taken to 
 msgid "item_tractor_beam_title"
 msgstr "Tractor Beam"
 msgid "item_tractor_beam_description"
-msgstr "•Use: Abduct the enemy, removing 1 haste and applying *{status_applied_0}* slow."
+msgstr "•Use: Abduct an enemy, removing 1 haste and applying *{status_applied_0}* slow."
 
 msgid "item_crank_title"
 msgstr "Crank"
@@ -418,7 +418,7 @@ msgstr "•Battle start: Finish leftovers, gaining *{health_gain_0}* bonus healt
 msgid "item_pox_title"
 msgstr "Pox"
 msgid "item_pox_description"
-msgstr "•Battle start: Spread disease, applying *{status_applied_0}* poison to the enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
+msgstr "•Battle start: Spread disease, applying *{status_applied_0}* poison to an enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
 msgid "item_crown_of_pestilence_title"
 msgstr "Crown of Pestilence"
@@ -428,7 +428,7 @@ msgstr "•Incoming attack: Pestilence shields you, reducing damage taken by 5.[
 msgid "item_fly_title"
 msgstr "Fly"
 msgid "item_fly_description"
-msgstr "•Use (be poisoned): Spread disease, applying *{status_applied_0}* poison to the enemy."
+msgstr "•Use (be poisoned): Spread disease, applying *{status_applied_0}* poison to an enemy."
 
 msgid "item_iron_helmet_title"
 msgstr "Helmet"
@@ -559,12 +559,12 @@ msgstr "•Use: Set an enemy on fire, dealing *{damage_0}* attack damage and app
 msgid "item_fisticuffs_title"
 msgstr "Fisticuffs"
 msgid "item_fisticuffs_description"
-msgstr "•Use: Punch an enemy, dealing *{damage_0}* attack damage. Hits twice when missing 80% health.[br]•Damaged: Enrage, increasing the damage of this by 10%."
+msgstr "•Use 1-2: Punch an enemy, dealing *{damage_0}* attack damage.[br]•Use 3: Uppercut an enemy, dealing *{damage_1}* attack damage and stunning for 1 second.[br]•Damaged: Enrage, increasing the damage of this by 12%."
 
 msgid "item_bleach_title"
 msgstr "Bleach"
 msgid "item_bleach_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Enter bleach rage, gaining *{status_applied_0}* poison and strength."
+msgstr "•Battle start: Enter bleach rage, gaining *{status_applied_0}* poison.[br]•Damaged: Whiten, removing 1 of a random non-poison debuff you have."
 
 # alchemist
 
@@ -576,7 +576,7 @@ msgstr "•Battle start: Perform alchemy![br]For each connected item (Hearts):[b
 msgid "item_flask_title"
 msgstr "Flask"
 msgid "item_flask_description"
-msgstr "•Has *{uses}* use(s).[br]•Use (be debuffed): Poison an enemy, applying *{status_applied_0}* stacks of each debuff on you."
+msgstr "•Has *{uses}* use(s).[br]•Use (be debuffed): Throw flask, dealing *{damage_0}* attack damage and applying *{status_applied_0}* of each debuff you have to an enemy."
 
 # palladin
 

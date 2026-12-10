@@ -348,19 +348,23 @@ func register() -> void:
 						position = Vector2(3, 4),
 						rotation = 0,
 					}, {
-						type = "leech",
+						type = "mushroom",
 						position = Vector2(3, 1),
-						rotation = 0,
-					}, {
-						type = "pickled_eyeball",
-						position = Vector2(3, 2),
 						rotation = 1,
 					}, {
-						type = "pickled_eyeball",
-						position = Vector2(3, 3),
+						type = "mushroom",
+						position = Vector2(3, 2),
 						rotation = 3,
 					}, {
 						type = "mushroom",
+						position = Vector2(3, 3),
+						rotation = 1,
+					}, {
+						type = "leech",
+						position = Vector2(2, 3),
+						rotation = 3,
+					}, {
+						type = "pickled_eyeball",
 						position = Vector2(5, 3),
 						rotation = 0,
 					}, {
@@ -380,10 +384,10 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false],
 					[false, true , true , true , true , true , true , false],
 					[false, true , true , true , true , true , true , false],
-					[false, true , false, true , true , false, true ,false],
+					[false, true , true , true , true , true , true ,false],
 					[false, true , true , true , true , true , true , false],
 					[false, true , true , true , true , true , true , false],
-					[false, false, true , true , true , true , false, false],
+					[false, false, true , false, false, true , false, false],
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
@@ -392,7 +396,11 @@ func register() -> void:
 						rotation = 0,
 					}, {
 						type = "bones",
-						position = Vector2(3, 3),
+						position = Vector2(2, 3),
+						rotation = 0,
+					}, {
+						type = "bones",
+						position = Vector2(4, 3),
 						rotation = 0,
 					}, {
 						type = "trumpet",
@@ -401,6 +409,14 @@ func register() -> void:
 					}, {
 						type = "milk",
 						position = Vector2(6, 1),
+						rotation = 0,
+					}, {
+						type = "salt",
+						position = Vector2(3, 5),
+						rotation = 0,
+					}, {
+						type = "salt",
+						position = Vector2(4, 5),
 						rotation = 0,
 					}, {
 						type = "shiv",
@@ -474,16 +490,20 @@ func register() -> void:
 				],
 				equipment = [{
 						type = "alien_beacon",
-						position = Vector2(3, 1),
+						position = Vector2(3, 2),
+						rotation = 0,
+					},{
+						type = "beef",
+						position = Vector2(5, 2),
 						rotation = 0,
 					},{
 						type = "milk",
-						position = Vector2(2, 3),
-						rotation = 3,
+						position = Vector2(1, 2),
+						rotation = 0,
 					},{
 						type = "cheese",
-						position = Vector2(4, 3),
-						rotation = 0,
+						position = Vector2(2, 2),
+						rotation = 1,
 					},{
 						type = "ray_gun",
 						position = Vector2(1, 4),
@@ -841,8 +861,8 @@ func register() -> void:
 			{
 				character = preload("res://encounters/11/ufo/ufo.png"),
 				layout = [
-					[false, false, false, false, false, false, false, false],
-					[false, true , true , true , true , true , true , false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
 					[true , true , true , true , true , true , true , true ],
 					[true , true , true , true , true , true , true , true ],
 					[true , true , true , true , true , true , true , true ],
@@ -851,16 +871,12 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "sheet_metal",
-						position = Vector2(1, 5),
+						type = "alien_beacon",
+						position = Vector2(3, 0),
 						rotation = 0,
 					},{
-						type = "sheet_metal",
-						position = Vector2(3, 5),
-						rotation = 0,
-					},{
-						type = "sheet_metal",
-						position = Vector2(5, 5),
+						type = "forcefield_generator",
+						position = Vector2(0, 2),
 						rotation = 0,
 					},{
 						type = "forcefield_generator",
@@ -871,32 +887,36 @@ func register() -> void:
 						position = Vector2(6, 2),
 						rotation = 0,
 					},{
-						type = "plasma_core",
-						position = Vector2(3, 2),
+						type = "ray_gun",
+						position = Vector2(2, 2),
 						rotation = 0,
 					},{
 						type = "ray_gun",
-						position = Vector2(1, 1),
-						rotation = 0,
-					},{
-						type = "ray_gun",
-						position = Vector2(1, 2),
+						position = Vector2(2, 3),
 						rotation = 2,
 					},{
-						type = "sulfur",
-						position = Vector2(2, 4),
+						type = "adrenochrome",
+						position = Vector2(4, 2),
 						rotation = 0,
 					},{
 						type = "adrenochrome",
-						position = Vector2(0, 2),
-						rotation = 3,
+						position = Vector2(4, 3),
+						rotation = 1,
 					},{
 						type = "adrenochrome",
-						position = Vector2(3, 1),
+						position = Vector2(5, 3),
+						rotation = 1,
+					},{
+						type = "sheet_metal",
+						position = Vector2(1, 5),
 						rotation = 0,
 					},{
-						type = "adrenochrome",
-						position = Vector2(5, 1),
+						type = "sheet_metal",
+						position = Vector2(3, 5),
+						rotation = 0,
+					},{
+						type = "sheet_metal",
+						position = Vector2(5, 5),
 						rotation = 0,
 					}]
 			}

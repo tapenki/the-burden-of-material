@@ -224,23 +224,26 @@ func register() -> void:
 			[true ,true ],
 		],
 		stats = {
-			damage_0 = 6
+			damage_0 = 6,
+			damage_1 = 8
 		},
 		active_ability = func(grid, this):
-			var hp = grid.get_stat("health")["final"]
-			var max_hp = grid.get_stat("max_health")["final"]
 			var enemy = grid.get_enemy()
-			var damage_0
-			if hp <= max_hp * 0.2:
-				damage_0 = grid.get_item_stat(this, "damage_0")
+			var cycle = grid.get_item_stat(this, "cycle")["final"]
+			if cycle % 3 == 2:
+				var damage_1 = grid.get_item_stat(this, "damage_1")
+				damage_1["item_source"] = this
+				grid.attack(enemy, damage_1)
+				enemy.progress_charge(-1)
+			else:
+				var damage_0 = grid.get_item_stat(this, "damage_0")
 				damage_0["item_source"] = this
 				grid.attack(enemy, damage_0)
-			damage_0 = grid.get_item_stat(this, "damage_0")
-			damage_0["item_source"] = this
-			grid.attack(enemy, damage_0),
+			grid.add_item_stat(this, "cycle", 1),
 		passive_ability = {
 			damage_taken = func(_damage, grid, this):
-				grid.add_item_stat(this, "damage_0", 0.1, "add_mult")
+				grid.add_item_stat(this, "damage_0", 0.12, "add_mult")
+				grid.add_item_stat(this, "damage_1", 0.12, "add_mult")
 				this["item_scene"].pop(), },
 		tags = ["heirloom"]
 	})
@@ -252,17 +255,20 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			status_applied_0 = 2,
-			uses = 2
+			status_applied_0 = 1,
 		},
-		active_requirement = func(grid, this):
-			return grid.get_item_stat(this, "uses")["final"] >= 1,
-		active_ability = func(grid, this):
-			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-			grid.add_status("poison", status_applied_0)
-			grid.add_status("strength", status_applied_0)
-			grid.add_item_stat(this, "uses", -1, "base"),
-		tags = ["treasure_loot", "active", "offense"]
+		passive_ability = {
+			battle_start = func(grid, this):
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				grid.add_status("poison", status_applied_0),
+			damage_taken = func(_damage, grid, this):
+				var statuses = grid.get_statuses_of_tag("debuff")
+				statuses.erase("poison")
+				if statuses.size() > 0:
+					var status = statuses.pick_random()
+					grid.add_status(status, -1)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "utility"]
 	})
 	
 	Registry.register_character("brawler", {
@@ -362,17 +368,23 @@ func register() -> void:
 		],
 		stats = {
 			uses = 3,
-			status_applied_0 = 2
+			damage_0 = 4,
+			status_applied_0 = 1,
 		},
 		active_requirement = func(grid, this):
 			return grid.get_item_stat(this, "uses")["final"] >= 1 and grid.get_statuses_of_tag("debuff").size() > 0,
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
+			var damage_0 = grid.get_item_stat(this, "damage_0")
+			damage_0["item_source"] = this
+			grid.attack(enemy, damage_0)
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 			var statuses = grid.get_statuses_of_tag("debuff")
 			if statuses.size() > 0:
 				for status in statuses:
 					enemy.add_status(status, status_applied_0)
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.recover_health(health_gain_0)
 			grid.add_item_stat(this, "uses", -1, "base"),
 		tags = ["treasure_loot", "active", "offense", "scaling"]
 	}) 
@@ -392,7 +404,7 @@ func register() -> void:
 		}, {
 			type = "flask",
 			position = Vector2(4, 3),
-			rotation = 2,
+			rotation = 0,
 		}]
 	})
 	

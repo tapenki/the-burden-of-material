@@ -412,8 +412,8 @@ func get_battle():
 
 func get_enemy():
 	var battle = get_battle()
-	#if not battle.get("active"):
-	#	return null
+	if not battle.get("active"):
+		return null
 	return battle["teams"][target_team][target_enemy]
 
 func take_damage(damage):
@@ -537,7 +537,7 @@ func _process(_delta: float) -> void:
 func progress_fatigue(time):
 	add_stat("fatigue", time)
 	var fatigue = get_stat("fatigue")["final"]
-	while fatigue >= 20 + get_stat("fatigue_threshold")["final"]:
+	while is_equal_approx(fatigue, 20 + get_stat("fatigue_threshold")["final"]) or fatigue > 20 + get_stat("fatigue_threshold")["final"]:
 		if get_stat("fatigue_threshold")["final"] == 0:
 			fatigue_start.emit([self])
 			text_effect("message_fatigue", Color.PURPLE)
