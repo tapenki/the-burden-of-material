@@ -405,6 +405,11 @@ msgstr "Tractor Beam"
 msgid "item_tractor_beam_description"
 msgstr "•Use: Abduct an enemy, removing 1 haste and applying *{status_applied_0}* slow."
 
+msgid "item_complex_electronics_title"
+msgstr "Complex Electronics"
+msgid "item_complex_electronics_description"
+msgstr "•Connected items have +2 damage.[br]•Stun you recieve is reduced to x0.5 of its duration."
+
 msgid "item_crank_title"
 msgstr "Crank"
 msgid "item_crank_description"
@@ -433,7 +438,7 @@ msgstr "•Use (be poisoned): Spread disease, applying *{status_applied_0}* pois
 msgid "item_iron_helmet_title"
 msgstr "Helmet"
 msgid "item_iron_helmet_description"
-msgstr "•Battle start: Wear the helmet, gaining *{shield_gain_0}* shield.[br]•You are immune to stun."
+msgstr "•Battle start: Wear the helmet, gaining *{shield_gain_0}* shield.[br]•Stun you recieve is reduced to x0.5 of its duration."
 
 msgid "item_banner_title"
 msgstr "Banner"

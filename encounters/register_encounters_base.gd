@@ -690,39 +690,31 @@ func register() -> void:
 				],
 				equipment = [{
 						type = "defense_drone",
-						position = Vector2(1, 1),
+						position = Vector2(4, 5),
 						rotation = 0,
 					}, {
 						type = "defense_drone",
+						position = Vector2(1, 1),
+						rotation = 0,
+					}, {
+						type = "attack_drone",
 						position = Vector2(4, 1),
 						rotation = 0,
 					}, {
 						type = "attack_drone",
-						position = Vector2(4, 3),
-						rotation = 0,
-					}, {
-						type = "attack_drone",
-						position = Vector2(1, 3),
-						rotation = 0,
-					}, {
-						type = "forcefield_generator",
-						position = Vector2(3, 5),
-						rotation = 0,
-					}, {
-						type = "slime",
-						position = Vector2(2, 5),
-						rotation = 2,
-					}, {
-						type = "slime",
-						position = Vector2(5, 5),
-						rotation = 2,
-					}, {
-						type = "sulfur",
 						position = Vector2(1, 5),
 						rotation = 0,
 					}, {
-						type = "sulfur",
-						position = Vector2(6, 5),
+						type = "complex_electronics",
+						position = Vector2(1, 3),
+						rotation = 0,
+					}, {
+						type = "complex_electronics",
+						position = Vector2(3, 3),
+						rotation = 0,
+					}, {
+						type = "complex_electronics",
+						position = Vector2(5, 3),
 						rotation = 0,
 					}, ]
 			}
@@ -871,8 +863,12 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
+						type = "complex_electronics",
+						position = Vector2(2, 0),
+						rotation = 0,
+					},{
 						type = "alien_beacon",
-						position = Vector2(3, 0),
+						position = Vector2(4, 0),
 						rotation = 0,
 					},{
 						type = "forcefield_generator",

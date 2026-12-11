@@ -513,7 +513,8 @@ func register() -> void:
 		],
 		passive_ability = {
 			can_use_item_modifiers = func(_source, modifiers, item, grid, this):
-				if grid.get_connected_items(this, 0).has(item) and grid.get_item_stat(this, "charge")["final"] < 8.0:
+				var charge = grid.get_item_stat(this, "charge")["final"]
+				if grid.get_connected_items(this, 0).has(item) and charge < 8.0 and not is_equal_approx(charge, 8.0):
 					modifiers["usable"] = false,
 			game_tick = func(tick, grid, this):
 				grid.add_item_stat(this, "charge", tick, "base")},
@@ -1228,6 +1229,37 @@ func register() -> void:
 		tags = ["treasure_loot", "active", "defense", "scaling"]
 	}) 
 	
+	Registry.register_item("complex_electronics", {
+		scene = preload("res://equipment/c/complex_electronics/complex_electronics.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		connections = [
+			{
+				active = preload("res://ui/diamonds_connection_active.tscn"),
+				inactive = preload("res://ui/diamonds_connection_inactive.tscn"),
+				shape = [
+					[true , true ],
+					[true , true ],
+					[false, false],
+					[false, false],
+					[true , true ],
+					[true , true ],
+				],
+				offset = Vector2i(0, -2)
+			}
+		],
+		passive_ability = {
+			stat_modifiers = func(stat, modifiers, _grid, _this):
+				if stat == "stun_recieved":
+					modifiers["mult_mult"] *= 0.5,
+			item_stat_modifiers = func(stat, modifiers, grid, item, this):
+				if stat.substr(0, 7) == "damage_" and grid.get_connected_items(this, 0).has(item):
+					modifiers["base"] += 2},
+		tags = ["treasure_loot", "passive", "offense"]
+	})
+	
 	Registry.register_item("crank", {
 		scene = preload("res://equipment/c/crank/crank.tscn"),
 		shape = [
@@ -1342,7 +1374,7 @@ func register() -> void:
 		passive_ability = {
 			stat_modifiers = func(stat, modifiers, _grid, _this):
 				if stat == "stun_recieved":
-					modifiers["mult_mult"] *= 0,
+					modifiers["mult_mult"] *= 0.5,
 			battle_start = func(grid, this):
 				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
 				grid.recover_shield(shield_gain_0)
