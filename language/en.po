@@ -153,7 +153,7 @@ msgstr "•Connected item dealt damage: Draw power from the hat, recovering *{he
 msgid "item_cow_slam_title"
 msgstr "Technique: Cow Slam"
 msgid "item_cow_slam_description"
-msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage and stunning yourself for 1.2 seconds if you have less than 50 health."
+msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage. Stun yourself for 0.5 seconds if you have less than 50 health."
 
 msgid "item_beef_title"
 msgstr "Beef"
@@ -173,7 +173,7 @@ msgstr "•Use: Speak wisely, progressing enemy fatigue by 0.75 seconds."
 msgid "item_axe_title"
 msgstr "Axe"
 msgid "item_axe_description"
-msgstr "•Use: Chop an enemy, dealing *{damage_0}* attack damage. Hits twice against shielded enemies."
+msgstr "•Use: Chop an enemy, dealing *{damage_0}* attack damage. Hit twice against shielded enemies."
 
 msgid "item_pillow_title"
 msgstr "Pillow"
@@ -248,7 +248,7 @@ msgstr "•Has *{uses}* use(s).[br]•Use: Feed leech, Reducing enemy max health
 msgid "item_pickled_eyeball_title"
 msgstr "Pickled Eyeball"
 msgid "item_pickled_eyeball_description"
-msgstr "•Has *{uses}* use(s).[br]•Use: Poison an enemy, applying *{status_applied_0}* poison, weakness, and slow."
+msgstr "•Use: Poison an enemy, applying *{status_applied_0}* poison. Also apply *{status_applied_1}* weakness and slow and remove 1 exposure if the enemy is exposed."
 
 msgid "item_magic_broom_title"
 msgstr "Magic Broom"

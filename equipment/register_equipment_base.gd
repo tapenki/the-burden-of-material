@@ -233,7 +233,7 @@ func register() -> void:
 			[true , true ],
 		],
 		stats = {
-			damage_0 = 12
+			damage_0 = 10
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
@@ -241,7 +241,7 @@ func register() -> void:
 			damage_0["item_source"] = this
 			grid.attack(enemy, damage_0)
 			if grid.get_stat("health")["final"] < 50:
-				grid.progress_charge(-1.2),
+				grid.progress_charge(-0.5),
 		tags = ["treasure_loot", "active", "technique"]
 	}) 
 	
@@ -580,18 +580,18 @@ func register() -> void:
 			[true ]
 		],
 		stats = {
-			uses = 3,
-			status_applied_0 = 1
+			status_applied_0 = 2,
+			status_applied_1 = 1,
 		},
-		active_requirement = func(grid, this):
-			return grid.get_item_stat(this, "uses")["final"] >= 1,
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 			enemy.add_status("poison", status_applied_0)
-			enemy.add_status("weakness", status_applied_0)
-			enemy.add_status("slow", status_applied_0)
-			grid.add_item_stat(this, "uses", -1, "base"),
+			if enemy.statuses.has("exposure"):
+				var status_applied_1 = grid.get_item_stat(this, "status_applied_1")["final"]
+				enemy.add_status("weakness", status_applied_1)
+				enemy.add_status("slow", status_applied_1)
+				enemy.add_status("exposure", -1),
 		tags = ["treasure_loot", "active", "offense", "scaling"]
 	})
 	
