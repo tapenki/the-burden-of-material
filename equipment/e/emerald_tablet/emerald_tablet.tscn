@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://k6w4qldydufq"]
+
+[ext_resource type="Script" uid="uid://hcvljlmyr8es" path="res://ui/equipment_item.gd" id="1_0q4f5"]
+[ext_resource type="Texture2D" uid="uid://hn11r7khmi7s" path="res://equipment/e/emerald_tablet/emerald_tablet.png" id="2_jb60g"]
+
+[node name="EmeraldTablet" type="Control" unique_id=1620977827]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0q4f5")
+
+[node name="Sprite" type="TextureRect" parent="." unique_id=1247240217]
+layout_mode = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_jb60g")
+
+[node name="SelectionArea" type="Control" parent="." unique_id=761036972]
+anchors_preset = 0
+mouse_filter = 1
+
+[node name="Shape1" type="Control" parent="SelectionArea" unique_id=1430213690]
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 96.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

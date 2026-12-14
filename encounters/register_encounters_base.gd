@@ -32,7 +32,7 @@ func register() -> void:
 	Registry.register_encounter("flower", {
 		enemies = [
 			{
-				character = preload("res://encounters/1/flower/flower.png"),
+				character = preload("res://encounters/2/flower/flower.png"),
 				layout = [
 					[false, false, false, false, false, false, false, false],
 					[false, false, false, false, false, false, false, false],
@@ -99,7 +99,7 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "cow_slam",
+						type = "cow_tools",
 						position = Vector2(2, 2),
 						rotation = 0,
 					}, {
@@ -368,7 +368,7 @@ func register() -> void:
 						position = Vector2(5, 3),
 						rotation = 0,
 					}, {
-						type = "magic_broom",
+						type = "enchanted_broom",
 						position = Vector2(2, 6),
 						rotation = 1,
 					},]
@@ -913,6 +913,77 @@ func register() -> void:
 					},{
 						type = "sheet_metal",
 						position = Vector2(5, 5),
+						rotation = 0,
+					}]
+			}
+		]
+	}, [11])
+	
+	Registry.register_encounter("monument", {
+		enemies = [
+			{
+				character = preload("res://encounters/11/monument/monument.png"),
+				layout = [
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false]
+				],
+				equipment = [{
+						type = "emerald_tablet",
+						position = Vector2(3, 3),
+						rotation = 0,
+					},{
+						type = "grow_cake",
+						position = Vector2(3, 5),
+						rotation = 0,
+					},{
+						type = "crank",
+						position = Vector2(3, 0),
+						rotation = 0,
+					},{
+						type = "torch",
+						position = Vector2(4, 0),
+						rotation = 0,
+					},{
+						type = "laser_eyes",
+						position = Vector2(1, 4),
+						rotation = 0,
+					},{
+						type = "laser_eyes",
+						position = Vector2(1, 2),
+						rotation = 0,
+					},{
+						type = "mecha_beef",
+						position = Vector2(1, 6),
+						rotation = 0,
+					},{
+						type = "mecha_beef",
+						position = Vector2(3, 6),
+						rotation = 0,
+					},{
+						type = "sheet_metal",
+						position = Vector2(5, 1),
+						rotation = 1,
+					},{
+						type = "sheet_metal",
+						position = Vector2(5, 3),
+						rotation = 1,
+					},{
+						type = "sheet_metal",
+						position = Vector2(5, 5),
+						rotation = 1,
+					},{
+						type = "salt",
+						position = Vector2(2, 0),
+						rotation = 0,
+					},{
+						type = "salt",
+						position = Vector2(2, 1),
 						rotation = 0,
 					}]
 			}

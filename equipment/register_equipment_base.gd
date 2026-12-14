@@ -226,23 +226,35 @@ func register() -> void:
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
 	
-	Registry.register_item("cow_slam", {
-		scene = preload("res://equipment/c/cow_slam/cow_slam.tscn"),
+	Registry.register_item("cow_tools", {
+		scene = preload("res://equipment/c/cow_tools/cow_tools.tscn"),
 		shape = [
-			[true , true ],
-			[true , true ],
+			[true , true , true ],
+			[true , true , true ],
 		],
 		stats = {
-			damage_0 = 10
+			damage_0 = 8,
+			health_gain_0 = 8,
+			status_applied_0 = 2,
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
-			var damage_0 = grid.get_item_stat(this, "damage_0")
-			damage_0["item_source"] = this
-			grid.attack(enemy, damage_0)
-			if grid.get_stat("health")["final"] < 50:
-				grid.progress_charge(-0.5),
-		tags = ["treasure_loot", "active", "technique"]
+			var hp = grid.get_stat("health")["final"]
+			var max_hp = grid.get_stat("max_health")["final"]
+			if hp <= max_hp * 0.5:
+				var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+				grid.recover_health(health_gain_0)
+			elif not grid.statuses.has("regeneration") or grid.statuses["regeneration"]["stacks"] < 4:
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				grid.add_status("regeneration", status_applied_0)
+			elif not grid.statuses.has("strength") or grid.statuses["strength"]["stacks"] < 4:
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				grid.add_status("strength", status_applied_0)
+			else:
+				var damage_0 = grid.get_item_stat(this, "damage_0")
+				damage_0["item_source"] = this
+				grid.attack(enemy, damage_0),
+		tags = ["treasure_loot", "active", "defense", "offense"]
 	}) 
 	
 	Registry.register_item("wood", {
@@ -595,8 +607,8 @@ func register() -> void:
 		tags = ["treasure_loot", "active", "offense", "scaling"]
 	})
 	
-	Registry.register_item("magic_broom", {
-		scene = preload("res://equipment/m/magic_broom/magic_broom.tscn"),
+	Registry.register_item("enchanted_broom", {
+		scene = preload("res://equipment/e/enchanted_broom/enchanted_broom.tscn"),
 		shape = [
 			[true ],
 			[true ],
@@ -1109,7 +1121,7 @@ func register() -> void:
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				if stat.substr(0, 15) == "status_applied_" and grid.get_connected_items(this, 0).has(item):
 					modifiers["base"] += 1},
-		tags = ["treasure_loot", "passive"]
+		tags = ["treasure_loot", "passive", "utility"]
 	})
 	
 	Registry.register_item("ray_gun", {
@@ -1499,4 +1511,95 @@ func register() -> void:
 				grid.deal_damage(grid, dealt_damage_0)
 				this["item_scene"].pop(),},
 		tags = ["treasure_loot", "passive", "economy", "utility"]
+	})
+	
+	Registry.register_item("mecha_beef", {
+		scene = preload("res://equipment/m/mecha_beef/mecha_beef.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			shield_gain_0 = 30,
+			health_gain_0 = 8,
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
+				this["item_scene"].pop(),
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				var charge = grid.get_item_stat(this, "charge")["final"]
+				if (is_equal_approx(charge, 2.0) or charge > 2.0):
+					grid.add_item_stat(this, "charge", -2.0, "base")
+					if grid.get_stat("shield")["final"] >= 10:
+						grid.add_stat("shield", -10)
+						var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+						grid.add_stat("max_health", health_gain_0["final"])
+						grid.recover_health(health_gain_0)
+						this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
 	}) 
+	
+	Registry.register_item("emerald_tablet", {
+		scene = preload("res://equipment/e/emerald_tablet/emerald_tablet.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		connections = [
+			{
+				active = preload("res://ui/clubs_connection_active.tscn"),
+				inactive = preload("res://ui/clubs_connection_inactive.tscn"),
+				shape = [
+					[true , true ],
+					[true , true ],
+					[false, false],
+					[false, false],
+					[true , true ],
+					[true , true ],
+				],
+				offset = Vector2i(0, -2)
+			}
+		],
+		passive_ability = {
+			item_stat_modifiers = func(stat, modifiers, grid, item, this):
+				if stat.substr(0, 15) == "status_applied_" and grid.get_connected_items(this, 0).has(item):
+					modifiers["base"] += 1,
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				var charge = grid.get_item_stat(this, "charge")["final"]
+				if (is_equal_approx(charge, 8.0) or charge > 8.0) and grid.get_item_stat(this, "flag")["final"] == 0:
+					var total_statuses = 0
+					for status in grid.statuses:
+						total_statuses += grid.statuses[status]["stacks"]
+					if total_statuses > 0:
+						var shield_gain = {"base" = total_statuses * 2, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}#grid.get_item_stat(this, "shield_gain_0")
+						grid.calculate_modifiers(shield_gain)
+						grid.recover_shield(shield_gain)
+					grid.add_item_stat(this, "flag", 1, "base")
+					this["disabled"] = true
+					this["item_scene"].pop() },
+		tags = ["treasure_loot", "passive", "defense", "utility"]
+	})
+	
+	Registry.register_item("torch", {
+		scene = preload("res://equipment/t/torch/torch.tscn"),
+		shape = [
+			[true ],
+			[true ],
+			[true ]
+		],
+		stats = {
+			status_applied_0 = 2,
+			uses = 3
+		},
+		active_requirement = func(grid, this):
+			return grid.get_item_stat(this, "uses")["final"] >= 1,
+		active_ability = func(grid, this):
+			var enemy = grid.get_enemy()
+			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+			enemy.add_status("exposure", status_applied_0)
+			grid.add_item_stat(this, "uses", -1),
+	})

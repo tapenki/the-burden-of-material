@@ -1024,7 +1024,6 @@ offset_top = 210.0
 offset_right = 690.0
 offset_bottom = 210.0
 script = ExtResource("1_e2o6t")
-can_edit = false
 character_sprite = NodePath("../EnemyCharacter")
 
 [node name="PlayerEquipment" type="Control" parent="." unique_id=1984047910 node_paths=PackedStringArray("character_sprite")]

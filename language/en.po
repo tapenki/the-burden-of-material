@@ -150,10 +150,10 @@ msgstr "Straw Hat"
 msgid "item_straw_hat_description"
 msgstr "•Connected item dealt damage: Draw power from the hat, recovering *{health_gain_0}* health."
 
-msgid "item_cow_slam_title"
-msgstr "Technique: Cow Slam"
-msgid "item_cow_slam_description"
-msgstr "•Use: Cow slam an enemy, dealing *{damage_0}* attack damage. Stun yourself for 0.5 seconds if you have less than 50 health."
+msgid "item_cow_tools_title"
+msgstr "Cow Tools"
+msgid "item_cow_tools_description"
+msgstr "•Use: Perform cow work:[br]Recover *{health_gain_0}* health if missing 50% health.[br]Otherwise, gain *{status_applied_0}* regeneration if under 4 regeneration.[br]Otherwise, gain *{status_applied_0}* strength if under 4 strength.[br]Otherwise, deal *{damage_0}* attack damage."
 
 msgid "item_beef_title"
 msgstr "Beef"
@@ -464,6 +464,22 @@ msgid "item_root_of_all_evil_title"
 msgstr "Root of All Evil"
 msgid "item_root_of_all_evil_description"
 msgstr "•Rest: Feed the money, taking *{damage_0}* damage.[br]•Battle end: Get richer, earning $2."
+
+msgid "item_mecha_beef_title"
+msgstr "Mecha Beef"
+msgid "item_mecha_beef_description"
+msgstr "•Battle start: Eat mecha beef, gaining *{shield_gain_0}* shield.[br]•Every 2 seconds (have 10 or more shield): Process meat, losing 10 shield and gaining *{health_gain_0}* bonus health."
+
+msgid "item_emerald_tablet_title"
+msgstr "Emerald Tablet"
+msgid "item_emerald_tablet_description"
+msgstr "•After 8 seconds: The truth is revealed, granting you 2 shield for each stack of every status effect you have.[br]•Connected items have +1 status applied."
+
+msgid "item_torch_title"
+msgstr "Torch"
+msgid "item_torch_description"
+msgstr "•Has *{uses}* use(s).[br]•Use: Light the way, applying *{status_applied_0}* exposure to an enemy."
+
 
 # statuses
 

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c0lmlkil1igsm"]
 
 [ext_resource type="Script" uid="uid://hcvljlmyr8es" path="res://ui/equipment_item.gd" id="1_j8ku8"]
-[ext_resource type="Texture2D" uid="uid://3f3tb63q5sq1" path="res://equipment/m/magic_broom/magic_broom.png" id="2_liuy5"]
+[ext_resource type="Texture2D" uid="uid://3f3tb63q5sq1" path="res://equipment/e/enchanted_broom/enchanted_broom.png" id="2_liuy5"]
 
-[node name="MagicBroom" type="Control" unique_id=1620977827]
+[node name="EnchantedBroom" type="Control" unique_id=1620977827]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_j8ku8")
