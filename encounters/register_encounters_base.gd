@@ -1061,7 +1061,7 @@ func register() -> void:
 						position = Vector2(4, 5),
 						rotation = 1,
 					},{
-						type = "crown_of_pestilence",
+						type = "skull",
 						position = Vector2(3, 3),
 						rotation = 0,
 					},{
@@ -1132,10 +1132,6 @@ func register() -> void:
 						position = Vector2(6, 3),
 						rotation = 0,
 					},{
-						type = "crown_of_war",
-						position = Vector2(3, 0),
-						rotation = 0,
-					},{
 						type = "skull",
 						position = Vector2(3, 2),
 						rotation = 0,
@@ -1150,6 +1146,10 @@ func register() -> void:
 					},{
 						type = "iron_helmet",
 						position = Vector2(5, 1),
+						rotation = 0,
+					},{
+						type = "iron_helmet",
+						position = Vector2(3, 0),
 						rotation = 0,
 					},{
 						type = "shiv",

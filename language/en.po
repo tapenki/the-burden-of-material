@@ -250,10 +250,10 @@ msgstr "Pickled Eyeball"
 msgid "item_pickled_eyeball_description"
 msgstr "•Use: Poison an enemy, applying *{status_applied_0}* poison. Also apply *{status_applied_1}* weakness and slow and remove 1 exposure if the enemy is exposed."
 
-msgid "item_magic_broom_title"
-msgstr "Magic Broom"
-msgid "item_magic_broom_description"
-msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep the broom, removing 1 of a random debuff you have."
+msgid "item_enchanted_broom_title"
+msgstr "Enchanted Broom"
+msgid "item_enchanted_broom_description"
+msgstr "•Battle start: Ride the broom, gaining *{status_applied_0}* dodge.[br]•Use (be debuffed): Sweep the broom, removing 1 of each debuff you have."
 
 msgid "item_cactus_title"
 msgstr "Cactus"
@@ -363,7 +363,7 @@ msgstr "•Use: Spin the slots! *{odds_0}%* chance for each of the following:[br
 msgid "item_sheet_metal_title"
 msgstr "Sheet Metal"
 msgid "item_sheet_metal_description"
-msgstr "•Incoming attack (*{odds_0}%* chance): Block, reducing damage taken by 3."
+msgstr "•Incoming damage (*{odds_0}%* chance): Block, reducing damage taken by 3."
 
 msgid "item_poker_chip_title"
 msgstr "Poker Chip"
@@ -425,11 +425,6 @@ msgstr "Pox"
 msgid "item_pox_description"
 msgstr "•Battle start: Spread disease, applying *{status_applied_0}* poison to an enemy.[br]•Battle end (*{odds_0}%* chance): Perform mitosis."
 
-msgid "item_crown_of_pestilence_title"
-msgstr "Crown of Pestilence"
-msgid "item_crown_of_pestilence_description"
-msgstr "•Incoming attack: Pestilence shields you, reducing damage taken by 5.[br]•Damaged by attack: Be poisoned by pestilence, recieving *{status_applied_0}* poison."
-
 msgid "item_fly_title"
 msgstr "Fly"
 msgid "item_fly_description"
@@ -444,11 +439,6 @@ msgid "item_banner_title"
 msgstr "Banner"
 msgid "item_banner_description"
 msgstr "•Has *{glory}* glory.[br]•Your items have +1 damage for each stack of glory this has.[br]•Item use: Raise the banner, this gains 1 glory.[br]•Rest: Lose all glory."
-
-msgid "item_crown_of_war_title"
-msgstr "Crown of War"
-msgid "item_crown_of_war_description"
-msgstr "•Battle start: Wear the crown, gaining *{shield_gain_0}* shield.[br]•After 8 seconds: Hat explodes, dealing *{damage_0}* attack damage to everyone and stunning everyone for 3 seconds."
 
 msgid "item_shrink_drink_title"
 msgstr "Shrink Drink"
@@ -473,13 +463,32 @@ msgstr "•Battle start: Eat mecha beef, gaining *{shield_gain_0}* shield.[br]�
 msgid "item_emerald_tablet_title"
 msgstr "Emerald Tablet"
 msgid "item_emerald_tablet_description"
-msgstr "•After 8 seconds: The truth is revealed, granting you 2 shield for each stack of every status effect you have.[br]•Connected items have +1 status applied."
+msgstr "•After 8 seconds: The truth is revealed, granting you 5 shield for each status effect you have.[br]•Connected items have +1 status applied."
 
 msgid "item_torch_title"
 msgstr "Torch"
 msgid "item_torch_description"
 msgstr "•Has *{uses}* use(s).[br]•Use: Light the way, applying *{status_applied_0}* exposure to an enemy."
 
+msgid "item_evil_eye_charm_title"
+msgstr "Evil Eye Charm"
+msgid "item_evil_eye_charm_description"
+msgstr "•Battle start: Recieve good luck, gaining *{status_applied_0}* dodge.[br]•Incoming damage: Ward off evil, reducing damage taken by 1 for each dodge you have."
+
+msgid "item_cyanide_title"
+msgstr "Cyanide"
+msgid "item_cyanide_description"
+msgstr "•Battle start: Cyanide empowers you, granting you *{status_applied_0}* strength and progressing fatigue by 3 seconds.[br]•Fatigue start: Die."
+
+msgid "item_cloak_title"
+msgstr "Cloak"
+msgid "item_cloak_description"
+msgstr "•Damaged by attack (*{odds_0}%* chance): Hide in shadows, gaining *{status_applied_0}* dodge."
+
+msgid "item_scythe_title"
+msgstr "Scythe"
+msgid "item_scythe_description"
+msgstr "•Use: Cut an enemy, dealing *{damage_0}* attack damage. Executes enemies with 75% missing health."
 
 # statuses
 

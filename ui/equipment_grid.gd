@@ -109,8 +109,7 @@ func add_stat(stat, value, operation = "base"):
 func set_stat(stat, value):
 	if not stat_changes.has(stat):
 		stat_changes[stat] = {"base" = 0, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}
-	var offset = get_stat(stat)["final"] - value
-	stat_changes[stat]["base"] -= offset
+	stat_changes[stat]["base"] = value
 
 func get_item_stat(item, stat):
 	var item_data = Registry.item_data[item["type"]]
