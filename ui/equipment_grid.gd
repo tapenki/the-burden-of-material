@@ -59,6 +59,7 @@ signal damage_dealt(arguments)
 signal damage_taken(arguments)
 signal damage_taken_modifiers(arguments)
 signal check_evasion(arguments)
+signal evaded(arguments)
 
 signal health_gained(arguments)
 
@@ -80,6 +81,7 @@ var signals = [
 	damage_taken,
 	damage_taken_modifiers,
 	check_evasion,
+	evaded,
 	health_gained,
 	game_tick,
 	fatigue_start,
@@ -109,7 +111,9 @@ func add_stat(stat, value, operation = "base"):
 func set_stat(stat, value):
 	if not stat_changes.has(stat):
 		stat_changes[stat] = {"base" = 0, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}
-	stat_changes[stat]["base"] = value
+	var offset = value - get_stat(stat)["base"]
+	stat_changes[stat]["base"] += offset
+	stat_changes[stat]["flat"] = 0
 
 func get_item_stat(item, stat):
 	var item_data = Registry.item_data[item["type"]]
@@ -134,8 +138,9 @@ func set_item_stat(item, stat, value):
 		item["stat_changes"] = {}
 	if not item["stat_changes"].has(stat):
 		item["stat_changes"][stat] = {"base" = 0, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}
-	var offset = get_item_stat(item, stat)["final"] - value
-	item["stat_changes"][stat]["base"] -= offset
+	var offset = value - get_item_stat(item, stat)["base"]
+	item["stat_changes"][stat]["base"] += offset
+	item["stat_changes"][stat]["flat"] = 0
 
 func get_speed():
 	var result = 1.0
@@ -444,6 +449,7 @@ func attack(target, damage):
 	target.check_evasion.emit([attack_landed, target])
 	if not attack_landed["landed"]:
 		target.text_effect("message_miss", Color.RED)
+		target.evaded.emit([damage, target])
 		return false
 	damage["attack"] = true
 	deal_damage(target, damage)

@@ -162,18 +162,33 @@ func register() -> void:
 		shape = [
 			[true ],
 		],
+		connections = [
+			{
+				active = preload("res://ui/spades_connection_active.tscn"),
+				inactive = preload("res://ui/spades_connection_inactive.tscn"),
+				shape = [
+					[true , false, true ],
+					[false, true , false],
+					[true , false, true ],
+				],
+				offset = Vector2i(-1, -3)
+			}
+		],
 		stats = {
-			damage_0 = 3,
-			status_applied_0 = 1
+			damage_0 = 6
 		},
 		active_ability = func(grid, this):
 			var enemy = grid.get_enemy()
 			var damage_0 = grid.get_item_stat(this, "damage_0")
 			damage_0["item_source"] = this
 			grid.attack(enemy, damage_0)
-			var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
-			enemy.add_status("exposure", status_applied_0),
-		tags = ["treasure_loot", "active", "weapon", "offense"]
+			for item in grid.get_connected_items(this, 0):
+				var item_data = Registry.item_data[item["type"]]
+				if item_data.has("passive_ability"):
+					var callable = item_data["passive_ability"].get("game_tick")
+					if callable:
+						callable.call(2.0, grid, item), ## force game_tick trigger
+		tags = ["treasure_loot", "active", "weapon", "offense", "utility"]
 	})
 	
 	Registry.register_item("bomb", {
@@ -211,7 +226,7 @@ func register() -> void:
 			rotation = 0,
 		}, {
 			type = "matches",
-			position = Vector2(3, 5),
+			position = Vector2(2, 4),
 			rotation = 0,
 		}]
 	})

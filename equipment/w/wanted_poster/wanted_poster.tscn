@@ -1,18 +1,18 @@
-[gd_scene format=3 uid="uid://dkfeigv6bc308"]
+[gd_scene format=3 uid="uid://cpbcewfnkmiuk"]
 
-[ext_resource type="Script" uid="uid://hcvljlmyr8es" path="res://ui/equipment_item.gd" id="1_umr1i"]
-[ext_resource type="Texture2D" uid="uid://q8s73vn0ua2l" path="res://equipment/w/wise_words/wise_words.png" id="2_dqmbl"]
+[ext_resource type="Script" uid="uid://hcvljlmyr8es" path="res://ui/equipment_item.gd" id="1_mdks1"]
+[ext_resource type="Texture2D" uid="uid://d8u4angwnckc" path="res://equipment/w/wanted_poster/wanted_poster.png" id="2_scbk2"]
 
-[node name="WiseWords" type="Control" unique_id=1620977827]
+[node name="WantedPoster" type="Control" unique_id=1620977827]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_umr1i")
+script = ExtResource("1_mdks1")
 
 [node name="Sprite" type="TextureRect" parent="." unique_id=1247240217]
 layout_mode = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = ExtResource("2_dqmbl")
+texture = ExtResource("2_scbk2")
 
 [node name="SelectionArea" type="Control" parent="." unique_id=761036972]
 anchors_preset = 0

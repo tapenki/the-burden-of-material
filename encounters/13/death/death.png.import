@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q8s73vn0ua2l"
-path="res://.godot/imported/wise_words.png-726d4d3cbf88ee1495f759e1b1e3dbeb.ctex"
+uid="uid://dy560eaf1qsoj"
+path="res://.godot/imported/death.png-7ed26e3e6430ac2a371f599339c1db02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://equipment/w/wise_words/wise_words.png"
-dest_files=["res://.godot/imported/wise_words.png-726d4d3cbf88ee1495f759e1b1e3dbeb.ctex"]
+source_file="res://encounters/13/death/death.png"
+dest_files=["res://.godot/imported/death.png-7ed26e3e6430ac2a371f599339c1db02.ctex"]
 
 [params]
 

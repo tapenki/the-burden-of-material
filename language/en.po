@@ -128,7 +128,7 @@ msgstr "•Use: Stab an enemy, dealing *{damage_0}* attack damage."
 msgid "item_bandana_title"
 msgstr "Bandana"
 msgid "item_bandana_description"
-msgstr "•Battle end: Mug an enemy."
+msgstr "•Battle end (win): Mug an enemy."
 
 msgid "item_roots_title"
 msgstr "Roots"
@@ -165,10 +165,10 @@ msgstr "Wood"
 msgid "item_wood_description"
 msgstr "•Connected item use: Take cover, gaining *{shield_gain_0}* shield."
 
-msgid "item_wise_words_title"
-msgstr "Technique: Wise Words"
-msgid "item_wise_words_description"
-msgstr "•Use: Speak wisely, progressing enemy fatigue by 0.75 seconds."
+msgid "item_smug_philosophy_title"
+msgstr "Smug Philosophy"
+msgid "item_smug_philosophy_description"
+msgstr "•Use: Put an enemy to sleep, progressing enemy fatigue by 0.75 seconds."
 
 msgid "item_axe_title"
 msgstr "Axe"
@@ -228,7 +228,7 @@ msgstr "•Your items have +1 health gain.[br]•Gained health (*{odds_0}%* chan
 msgid "item_antenna_title"
 msgstr "Antenna"
 msgid "item_antenna_description"
-msgstr "•Your items have +3% health and shield for each stack of every status effect enemies have."
+msgstr "•Your items have +4% health and shield for each stack of every status effect enemies have."
 
 msgid "item_slime_title"
 msgstr "Slime"
@@ -273,7 +273,7 @@ msgstr "•Connected items have +100% damage during fatigue."
 msgid "item_laser_eyes_title"
 msgstr "Technique: Laser Eyes"
 msgid "item_laser_eyes_description"
-msgstr "•Use: Laser an enemy, dealing *{damage_0}* attack damage and reducing enemy max health by the same amount."
+msgstr "•Use: Laser an enemy, dealing *{damage_0}* attack damage and reducing enemy max health by 4."
 
 msgid "item_globe_title"
 msgstr "Globe"
@@ -438,7 +438,7 @@ msgstr "•Battle start: Wear the helmet, gaining *{shield_gain_0}* shield.[br]�
 msgid "item_banner_title"
 msgstr "Banner"
 msgid "item_banner_description"
-msgstr "•Has *{glory}* glory.[br]•Your items have +1 damage for each stack of glory this has.[br]•Item use: Raise the banner, this gains 1 glory.[br]•Rest: Lose all glory."
+msgstr "•Has *{glory}* glory.[br]•Your items have +1 damage for each stack of glory this has.[br]•Item use: Raise the banner, this gains 2 glory.[br]•Rest: Lose all glory."
 
 msgid "item_shrink_drink_title"
 msgstr "Shrink Drink"
@@ -463,7 +463,7 @@ msgstr "•Battle start: Eat mecha beef, gaining *{shield_gain_0}* shield.[br]�
 msgid "item_emerald_tablet_title"
 msgstr "Emerald Tablet"
 msgid "item_emerald_tablet_description"
-msgstr "•After 8 seconds: The truth is revealed, granting you 5 shield for each status effect you have.[br]•Connected items have +1 status applied."
+msgstr "•After 8 seconds: The truth is revealed, granting you *{shield_gain_0}* shield for each status effect you have.[br]•Connected items have +1 status applied."
 
 msgid "item_torch_title"
 msgstr "Torch"
@@ -489,6 +489,16 @@ msgid "item_scythe_title"
 msgstr "Scythe"
 msgid "item_scythe_description"
 msgstr "•Use: Cut an enemy, dealing *{damage_0}* attack damage. Executes enemies with 75% missing health."
+
+msgid "item_ectoplasm_title"
+msgstr "Ectoplasm"
+msgid "item_ectoplasm_description"
+msgstr "•Battle start: Eat ectoplasm, gaining *{status_applied_0}* dodge.[br]•Damage evaded: Process ectoplasm, gaining *{shield_gain_0}* shield."
+
+msgid "item_wanted_poster_title"
+msgstr "Wanted Poster"
+msgid "item_wanted_poster_description"
+msgstr "•Battle start: Zero in, applying *{status_applied_0}* exposure.[br]•Battle end (win): Receive bounty, earning $3."
 
 # statuses
 
@@ -518,7 +528,7 @@ msgstr "[color=#00FFFF]Dodge[/color]"
 msgid "status_dodge_title"
 msgstr "Dodge"
 msgid "status_dodge_description"
-msgstr "•Incoming attack: Lose 1 stack of dodge and avoid the attack.[br]•Counteracts exposure."
+msgstr "•Incoming attack: Lose 1 stack of dodge and evade the attack.[br]•Counteracts exposure."
 
 msgid "status_weakness_counter"
 msgstr "[color=#FF0000]Weakness[/color]"
@@ -582,7 +592,7 @@ msgstr "•After 12 seconds: Explode an enemy, dealing *{damage_0}* attack damag
 msgid "item_matches_title"
 msgstr "Matches"
 msgid "item_matches_description"
-msgstr "•Use: Set an enemy on fire, dealing *{damage_0}* attack damage and applying *{status_applied_0}* exposure."
+msgstr "•Use: Strike a match, dealing *{damage_0}* attack damage to an enemy and accelerating connected items by 2 seconds."
 
 # bum
 

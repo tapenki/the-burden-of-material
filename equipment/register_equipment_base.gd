@@ -88,12 +88,13 @@ func register() -> void:
 		],
 		passive_ability = {
 			generate_loot = func(loot, grid, _this):
-				var battle = grid.get_battle()
-				var enemy = battle["teams"][grid.target_team].pick_random()
-				if enemy.equipment.size() > 0:
-					var chosen_item = enemy.equipment.pick_random()
-					loot.append(chosen_item["type"])
-					enemy.equipment.erase(chosen_item)},
+				if grid.get_node("/root/Game").won_battle:
+					var battle = grid.get_battle()
+					var enemy = battle["teams"][grid.target_team].pick_random()
+					if enemy.equipment.size() > 0:
+						var chosen_item = enemy.equipment.pick_random()
+						loot.append(chosen_item["type"])
+						enemy.equipment.erase(chosen_item)},
 		tags = ["treasure_loot", "passive", "economy"]
 	}) 
 	
@@ -285,8 +286,8 @@ func register() -> void:
 		tags = ["treasure_loot", "passive", "defense"]
 	}) 
 	
-	Registry.register_item("wise_words", {
-		scene = preload("res://equipment/w/wise_words/wise_words.tscn"),
+	Registry.register_item("smug_philosophy", {
+		scene = preload("res://equipment/s/smug_philosophy/smug_philosophy.tscn"),
 		shape = [
 			[true , true ],
 			[true , true ],
@@ -294,7 +295,7 @@ func register() -> void:
 		active_ability = func(grid, _this):
 			var enemy = grid.get_enemy()
 			enemy.progress_fatigue(0.75),
-		tags = ["treasure_loot", "active", "technique", "scaling"]
+		tags = ["treasure_loot", "active", "scaling"]
 	}) 
 	
 	Registry.register_item("pillow", {
@@ -504,7 +505,7 @@ func register() -> void:
 						var total_statuses = 0
 						for status in enemy.statuses:
 							total_statuses += enemy.statuses[status]["stacks"]
-						modifiers["add_mult"] += total_statuses * 0.03},
+						modifiers["add_mult"] += total_statuses * 0.04},
 		tags = ["treasure_loot", "passive", "defence", "scaling"]
 	}) 
 	
@@ -709,8 +710,8 @@ func register() -> void:
 			var damage_0 = grid.get_item_stat(this, "damage_0")
 			damage_0["item_source"] = this
 			grid.attack(enemy, damage_0)
-			enemy.add_stat("health", -damage_0["final"])
-			enemy.add_stat("max_health", -damage_0["final"]),
+			enemy.add_stat("health", -4)
+			enemy.add_stat("max_health", -4),
 		tags = ["treasure_loot", "active", "offense", "technique"]
 	}) 
 	
@@ -1385,7 +1386,7 @@ func register() -> void:
 				if stat.substr(0, 7) == "damage_":
 					modifiers["base"] += grid.get_item_stat(this, "glory")["final"],
 			item_used = func(_item, grid, this):
-				grid.add_item_stat(this, "glory", 1, "base")
+				grid.add_item_stat(this, "glory", 2, "base")
 				this["item_scene"].pop(),
 			rested = func(grid, this):
 				grid.set_item_stat(this, "glory", 0)
@@ -1508,6 +1509,9 @@ func register() -> void:
 				offset = Vector2i(0, -2)
 			}
 		],
+		stats = {
+			shield_gain_0 = 5,
+		},
 		passive_ability = {
 			item_stat_modifiers = func(stat, modifiers, grid, item, this):
 				if stat.substr(0, 15) == "status_applied_" and grid.get_connected_items(this, 0).has(item):
@@ -1518,7 +1522,8 @@ func register() -> void:
 				if (is_equal_approx(charge, 8.0) or charge > 8.0) and grid.get_item_stat(this, "flag")["final"] == 0:
 					var statuses = grid.statuses.size()
 					if statuses > 0:
-						var shield_gain = {"base" = statuses * 5, "add_mult" = 1, "mult_mult" = 1, "flat" = 0}#grid.get_item_stat(this, "shield_gain_0")
+						var shield_gain = grid.get_item_stat(this, "shield_gain_0")
+						shield_gain["base"] *= statuses
 						grid.calculate_modifiers(shield_gain)
 						grid.recover_shield(shield_gain)
 					grid.add_item_stat(this, "flag", 1, "base")
@@ -1631,3 +1636,46 @@ func register() -> void:
 				enemy.text_effect("message_execution", Color.RED),
 		tags = ["treasure_loot", "active", "weapon", "offense"]
 	}) 
+	
+	Registry.register_item("ectoplasm", {
+		scene = preload("res://equipment/e/ectoplasm/ectoplasm.tscn"),
+		shape = [
+			[true , true , false],
+			[false, true , true ],
+		],
+		stats = {
+			status_applied_0 = 1,
+			shield_gain_0 = 5
+		},
+		passive_ability = {
+			battle_start = func(grid, this):
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				grid.add_status("dodge", status_applied_0)
+				this["item_scene"].pop(),
+			evaded = func(_damage, grid, this):
+				var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+				grid.recover_shield(shield_gain_0)
+				this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense"]
+	})
+	
+	Registry.register_item("wanted_poster", {
+		scene = preload("res://equipment/w/wanted_poster/wanted_poster.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ],
+		],
+		stats = {
+			status_applied_0 = 1
+		},
+		passive_ability = {
+			generate_loot = func(_loot, grid, _this):
+				if grid.get_node("/root/Game").won_battle:
+					grid.add_cash(3),
+			battle_start = func(grid, this):
+				var enemy = grid.get_enemy()
+				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
+				enemy.add_status("exposure", status_applied_0)
+				this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "offense", "economy"]
+	})

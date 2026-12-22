@@ -204,7 +204,7 @@ func register() -> void:
 						position = Vector2(5, 3),
 						rotation = 3,
 					}, {
-						type = "wise_words",
+						type = "smug_philosophy",
 						position = Vector2(3, 3),
 						rotation = 0,
 					}, {
@@ -305,6 +305,10 @@ func register() -> void:
 						position = Vector2(0, 2),
 						rotation = 0,
 					}, {
+						type = "sippy_straw",
+						position = Vector2(1, 2),
+						rotation = 1,
+					}, {
 						type = "shovel",
 						position = Vector2(0, 3),
 						rotation = 3,
@@ -360,9 +364,9 @@ func register() -> void:
 						position = Vector2(3, 3),
 						rotation = 1,
 					}, {
-						type = "leech",
+						type = "evil_eye_charm",
 						position = Vector2(2, 3),
-						rotation = 3,
+						rotation = 0,
 					}, {
 						type = "pickled_eyeball",
 						position = Vector2(5, 3),
@@ -572,6 +576,7 @@ func register() -> void:
 		enemies = [
 			{
 				character = preload("res://encounters/8/slot_machine/slot_machine.png"),
+				cash = 99,
 				layout = [
 					[false, false, true , true , true , true , false, false],
 					[false, false, true , true , true , true , false, false],
@@ -603,8 +608,12 @@ func register() -> void:
 						position = Vector2(5, 3),
 						rotation = 0,
 					},{
+						type = "money_bag",
+						position = Vector2(3, 3),
+						rotation = 0,
+					},{
 						type = "sheet_metal",
-						position = Vector2(2, 4),
+						position = Vector2(2, 5),
 						rotation = 0,
 					},{
 						type = "sheet_metal",
@@ -689,11 +698,11 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "defense_drone",
+						type = "attack_drone",
 						position = Vector2(4, 5),
 						rotation = 0,
 					}, {
-						type = "defense_drone",
+						type = "attack_drone",
 						position = Vector2(1, 1),
 						rotation = 0,
 					}, {
@@ -705,7 +714,7 @@ func register() -> void:
 						position = Vector2(1, 5),
 						rotation = 0,
 					}, {
-						type = "complex_electronics",
+						type = "forcefield_generator",
 						position = Vector2(1, 3),
 						rotation = 0,
 					}, {
@@ -713,7 +722,7 @@ func register() -> void:
 						position = Vector2(3, 3),
 						rotation = 0,
 					}, {
-						type = "complex_electronics",
+						type = "forcefield_generator",
 						position = Vector2(5, 3),
 						rotation = 0,
 					}, ]
@@ -741,7 +750,7 @@ func register() -> void:
 						rotation = 0,
 					}, {
 						type = "defense_drone",
-						position = Vector2(4, 1),
+						position = Vector2(4, 2),
 						rotation = 0,
 					}, {
 						type = "globe",
@@ -757,7 +766,7 @@ func register() -> void:
 						rotation = 0,
 					}, {
 						type = "cheese",
-						position = Vector2(4, 4),
+						position = Vector2(4, 1),
 						rotation = 0,
 					}, {
 						type = "salt",
@@ -765,7 +774,7 @@ func register() -> void:
 						rotation = 0,
 					}, {
 						type = "spinach",
-						position = Vector2(6, 4),
+						position = Vector2(6, 1),
 						rotation = 0,
 					}, {
 						type = "sulfur",
@@ -785,7 +794,7 @@ func register() -> void:
 						rotation = 0,
 					}, {
 						type = "nuclear_launch_codes",
-						position = Vector2(4, 3),
+						position = Vector2(4, 4),
 						rotation = 0,
 					},]
 			}
@@ -1179,3 +1188,82 @@ func register() -> void:
 			}
 		]
 	}, [12])
+	
+	Registry.register_encounter("death", {
+		enemies = [
+			{
+				character = preload("res://encounters/13/death/death.png"),
+				layout = [
+					[false, true , true , true , true , true , true , false],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[true , true , true , true , true , true , true , true ],
+					[false, true , true , true , true , true , true , false]
+				],
+				equipment = [{
+						type = "scythe",
+						position = Vector2(1, 2),
+						rotation = 0,
+					}, {
+						type = "scythe",
+						position = Vector2(1, 3),
+						rotation = 2,
+					}, {
+						type = "skull",
+						position = Vector2(3, 2),
+						rotation = 0,
+					}, {
+						type = "bones",
+						position = Vector2(3, 4),
+						rotation = 0,
+					}, {
+						type = "wanted_poster",
+						position = Vector2(3, 0),
+						rotation = 0,
+					}, {
+						type = "wanted_poster",
+						position = Vector2(3, 6),
+						rotation = 0,
+					}, {
+						type = "cloak",
+						position = Vector2(5, 2),
+						rotation = 0,
+					}, {
+						type = "cyanide",
+						position = Vector2(5, 5),
+						rotation = 0,
+					}, {
+						type = "cyanide",
+						position = Vector2(6, 5),
+						rotation = 0,
+					}, {
+						type = "evil_eye_charm",
+						position = Vector2(0, 3),
+						rotation = 0,
+					}, {
+						type = "evil_eye_charm",
+						position = Vector2(7, 3),
+						rotation = 0,
+					}, {
+						type = "ectoplasm",
+						position = Vector2(0, 0),
+						rotation = 1,
+					}, {
+						type = "ectoplasm",
+						position = Vector2(0, 6),
+						rotation = 2,
+					}, {
+						type = "ectoplasm",
+						position = Vector2(6, 5),
+						rotation = 3,
+					}, {
+						type = "ectoplasm",
+						position = Vector2(5, 0),
+						rotation = 0,
+					}]
+			}
+		]
+	}, [13])
