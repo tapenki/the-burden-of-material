@@ -498,7 +498,12 @@ msgstr "•Battle start: Eat ectoplasm, gaining *{status_applied_0}* dodge.[br]�
 msgid "item_wanted_poster_title"
 msgstr "Wanted Poster"
 msgid "item_wanted_poster_description"
-msgstr "•Battle start: Zero in, applying *{status_applied_0}* exposure.[br]•Battle end (win): Receive bounty, earning $3."
+msgstr "•Battle start: Zero in, applying *{status_applied_0}* exposure.[br]•Battle end (win): Receive bounty, earning $2."
+
+msgid "item_essential_oils_title"
+msgstr "Essential Oils"
+msgid "item_essential_oils_description"
+msgstr "•Every 2 seconds: Apply essential oils, recovering *{health_gain_0}* health and gaining *{shield_gain_0}* shield.[br]•Battle end: The pyramid provides, earning you $2."
 
 # statuses
 
@@ -601,10 +606,10 @@ msgstr "Fisticuffs"
 msgid "item_fisticuffs_description"
 msgstr "•Use 1-2: Punch an enemy, dealing *{damage_0}* attack damage.[br]•Use 3: Uppercut an enemy, dealing *{damage_1}* attack damage and stunning for 1 second.[br]•Damaged: Enrage, increasing the damage of this by 12%."
 
-msgid "item_bleach_title"
-msgstr "Bleach"
-msgid "item_bleach_description"
-msgstr "•Battle start: Enter bleach rage, gaining *{status_applied_0}* poison.[br]•Damaged: Whiten, removing 1 of a random non-poison debuff you have."
+msgid "item_booze_title"
+msgstr "Booze"
+msgid "item_booze_description"
+msgstr "•Battle start: Poison yourself, gaining *{status_applied_0}* poison.[br]•Damaged: Forget your problems, removing 1 of a random non-poison debuff you have."
 
 # alchemist
 

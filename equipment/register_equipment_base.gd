@@ -661,7 +661,7 @@ func register() -> void:
 			[true , true , true ],
 		],
 		stats = {
-			shield_gain_0 = 75
+			shield_gain_0 = 100
 		},
 		passive_ability = {
 			battle_start = func(grid, this):
@@ -1671,11 +1671,37 @@ func register() -> void:
 		passive_ability = {
 			generate_loot = func(_loot, grid, _this):
 				if grid.get_node("/root/Game").won_battle:
-					grid.add_cash(3),
+					grid.add_cash(2),
 			battle_start = func(grid, this):
 				var enemy = grid.get_enemy()
 				var status_applied_0 = grid.get_item_stat(this, "status_applied_0")["final"]
 				enemy.add_status("exposure", status_applied_0)
 				this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "offense", "economy"]
+	})
+	
+	Registry.register_item("essential_oils", {
+		scene = preload("res://equipment/e/essential_oils/essential_oils.tscn"),
+		shape = [
+			[true , false],
+			[true , true ],
+		],
+		stats = {
+			shield_gain_0 = 0,
+			health_gain_0 = 0,
+		},
+		passive_ability = {
+			generate_loot = func(_loot, grid, _this):
+				grid.add_cash(2),
+			game_tick = func(tick, grid, this):
+				grid.add_item_stat(this, "charge", tick, "base")
+				var charge = grid.get_item_stat(this, "charge")["final"]
+				if (is_equal_approx(charge, 2.0) or charge > 2.0):
+					grid.add_item_stat(this, "charge", -2.0, "base")
+					var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+					grid.recover_health(health_gain_0)
+					var shield_gain_0 = grid.get_item_stat(this, "shield_gain_0")
+					grid.recover_shield(shield_gain_0)
+					this["item_scene"].pop()},
+		tags = ["treasure_loot", "passive", "defense", "economy"]
 	})

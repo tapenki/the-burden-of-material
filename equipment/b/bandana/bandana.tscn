@@ -7,7 +7,7 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_38i8w")
-drag_offset = Vector2(-24, 0)
+drag_offset = Vector2(-24, -24)
 
 [node name="Sprite" type="TextureRect" parent="." unique_id=1247240217]
 layout_mode = 0

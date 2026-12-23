@@ -266,6 +266,7 @@ func buy_from_trader():
 		var given = generate_reward(bought)
 		for item in given:
 			player_equipment.load_item(item)
+		write_run()
 
 func _ready() -> void:
 	read_run()

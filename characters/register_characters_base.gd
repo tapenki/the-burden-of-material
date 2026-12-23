@@ -263,8 +263,8 @@ func register() -> void:
 		tags = ["heirloom"]
 	})
 	
-	Registry.register_item("bleach", {
-		scene = preload("res://characters/brawler/bleach/bleach.tscn"),
+	Registry.register_item("booze", {
+		scene = preload("res://characters/brawler/booze/booze.tscn"),
 		shape = [
 			[true ],
 			[true ]
@@ -291,7 +291,7 @@ func register() -> void:
 		button_scene = preload("res://characters/brawler/brawler_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
-			type = "bleach",
+			type = "booze",
 			position = Vector2(2, 3),
 			rotation = 0,
 		}, {

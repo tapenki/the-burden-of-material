@@ -29,6 +29,29 @@ func register() -> void:
 		]
 	}, [1])
 	
+	Registry.register_encounter("rester", {
+		enemies = [
+			{
+				character = preload("res://encounters/1/rester/rester.png"),
+				layout = [
+					[false, false, false, false, false, false, false, false],
+					[false, false, false, false, false, false, false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, false, false, false, false, false, false],
+					[false, false, false, false, false, false, false, false]
+				],
+				equipment = [{
+						type = "pillow",
+						position = Vector2(3, 3),
+						rotation = 0,
+					}],
+			}
+		]
+	}, [1])
+	
 	Registry.register_encounter("flower", {
 		enemies = [
 			{
