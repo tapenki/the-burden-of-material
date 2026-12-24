@@ -33,6 +33,14 @@ font_size = 32
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_215e1"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_j5wjh"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1lj4"]
@@ -44,10 +52,6 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feb5d"]
 bg_color = Color(0, 0, 1, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_j5wjh"]
-outline_size = 4
-outline_color = Color(0, 0, 0, 1)
 
 [node name="Game" type="Control" unique_id=1461724475]
 layout_mode = 3
@@ -729,6 +733,42 @@ mouse_filter = 2
 texture = ExtResource("2_e2o6t")
 flip_h = true
 
+[node name="Title" type="Label" parent="EnemyCharacter" unique_id=1682941315]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.5
+offset_top = -22.0
+offset_right = 25.5
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Knight"
+label_settings = SubResource("LabelSettings_215e1")
+horizontal_alignment = 1
+
+[node name="Cash" type="Label" parent="EnemyCharacter" unique_id=943076861]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = 88.0
+offset_right = 43.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Cash: $100"
+label_settings = SubResource("LabelSettings_j5wjh")
+horizontal_alignment = 1
+
 [node name="LifeBar" type="ProgressBar" parent="EnemyCharacter" unique_id=2087303507]
 layout_mode = 1
 anchors_preset = 12
@@ -838,25 +878,6 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = -2
 
-[node name="Cash" type="Label" parent="EnemyCharacter" unique_id=943076861]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -49.0
-offset_top = 88.0
-offset_right = 43.0
-offset_bottom = 111.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-text = "Cash: $100"
-label_settings = SubResource("LabelSettings_j5wjh")
-horizontal_alignment = 1
-
 [node name="PlayerCharacter" type="TextureRect" parent="." unique_id=1062287325]
 layout_mode = 0
 offset_left = 138.0
@@ -865,6 +886,23 @@ offset_right = 282.0
 offset_bottom = 544.0
 mouse_filter = 2
 texture = ExtResource("2_e2o6t")
+
+[node name="Title" type="Label" parent="PlayerCharacter" unique_id=230301740]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.5
+offset_top = -22.0
+offset_right = 25.5
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Knight"
+label_settings = SubResource("LabelSettings_215e1")
+horizontal_alignment = 1
 
 [node name="Cash" type="Label" parent="PlayerCharacter" unique_id=1035607538]
 visible = false

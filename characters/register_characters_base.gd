@@ -74,7 +74,7 @@ func register() -> void:
 	})
 	
 	Registry.register_character("knight", {
-		character = preload("res://characters/knight/knight.png"),
+		sprite = preload("res://characters/knight/knight.png"),
 		button_scene = preload("res://characters/knight/knight_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
@@ -141,7 +141,7 @@ func register() -> void:
 	})
 	
 	Registry.register_character("chef", {
-		character = preload("res://characters/chef/chef.png"),
+		sprite = preload("res://characters/chef/chef.png"),
 		button_scene = preload("res://characters/chef/chef_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
@@ -217,7 +217,7 @@ func register() -> void:
 	})
 	
 	Registry.register_character("bomber", {
-		character = preload("res://characters/bomber/bomber.png"),
+		sprite = preload("res://characters/bomber/bomber.png"),
 		button_scene = preload("res://characters/bomber/bomber_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
@@ -287,7 +287,7 @@ func register() -> void:
 	})
 	
 	Registry.register_character("brawler", {
-		character = preload("res://characters/brawler/brawler.png"),
+		sprite = preload("res://characters/brawler/brawler.png"),
 		button_scene = preload("res://characters/brawler/brawler_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
@@ -405,7 +405,7 @@ func register() -> void:
 	}) 
 	
 	Registry.register_character("alchemist", {
-		character = preload("res://characters/alchemist/alchemist.png"),
+		sprite = preload("res://characters/alchemist/alchemist.png"),
 		button_scene = preload("res://characters/alchemist/alchemist_button.tscn"),
 		layout = basic_layout,
 		equipment = [{
@@ -471,7 +471,7 @@ func register() -> void:
 	}) 
 	
 	Registry.register_character("paladin", {
-		character = preload("res://characters/paladin/paladin.png"),
+		sprite = preload("res://characters/paladin/paladin.png"),
 		button_scene = preload("res://characters/paladin/paladin_button.tscn"),
 		layout = basic_layout,
 		equipment = [{

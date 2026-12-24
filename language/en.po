@@ -68,6 +68,64 @@ msgstr "MISS"
 msgid "message_execution"
 msgstr "EXECUTION"
 
+# statuses
+
+msgid "status_poison_counter"
+msgstr "[color=#00FF00]Poison[/color]"
+msgid "status_poison_title"
+msgstr "Poison"
+msgid "status_poison_description"
+msgstr "•Every 2 seconds: Take 1 damage for each stack of poison.[br]•Counteracts regeneration."
+
+msgid "status_regeneration_counter"
+msgstr "[color=#AAFF00]Regeneration[/color]"
+msgid "status_regeneration_title"
+msgstr "Regeneration"
+msgid "status_regeneration_description"
+msgstr "•Every 2 seconds: Recover 1 life for each stack of regeneration.[br]•Counteracts poison."
+
+msgid "status_exposure_counter"
+msgstr "[color=#FF00FF]Exposure[/color]"
+msgid "status_exposure_title"
+msgstr "Exposure"
+msgid "status_exposure_description"
+msgstr "•Incoming attack: Lose 1 stack of exposure and double the damage.[br]•Counteracts dodge."
+
+msgid "status_dodge_counter"
+msgstr "[color=#00FFFF]Dodge[/color]"
+msgid "status_dodge_title"
+msgstr "Dodge"
+msgid "status_dodge_description"
+msgstr "•Incoming attack: Lose 1 stack of dodge and evade the attack.[br]•Counteracts exposure."
+
+msgid "status_weakness_counter"
+msgstr "[color=#FF0000]Weakness[/color]"
+msgid "status_weakness_title"
+msgstr "Weakness"
+msgid "status_weakness_description"
+msgstr "•Your items have -1 damage for each stack of weakness.[br]•Counteracts strength."
+
+msgid "status_strength_counter"
+msgstr "[color=#FFAA00]Strength[/color]"
+msgid "status_strength_title"
+msgstr "Strength"
+msgid "status_strength_description"
+msgstr "•Your items have +1 damage for each stack of strength.[br]•Counteracts weakness."
+
+msgid "status_haste_counter"
+msgstr "[color=#00AAFF]Haste[/color]"
+msgid "status_haste_title"
+msgstr "Haste"
+msgid "status_haste_description"
+msgstr "•You use items 10% faster for each stack of haste.[br]•Counteracts slow."
+
+msgid "status_slow_counter"
+msgstr "[color=#AAAAFF]Slow[/color]"
+msgid "status_slow_title"
+msgstr "Slow"
+msgid "status_slow_description"
+msgstr "•You use items 10% slower for each stack of slow.[br]•Counteracts haste."
+
 # item descriptions
 
 msgid "item_magic_pockets_o_title"
@@ -505,65 +563,12 @@ msgstr "Essential Oils"
 msgid "item_essential_oils_description"
 msgstr "•Every 2 seconds: Apply essential oils, recovering *{health_gain_0}* health and gaining *{shield_gain_0}* shield.[br]•Battle end: The pyramid provides, earning you $2."
 
-# statuses
-
-msgid "status_poison_counter"
-msgstr "[color=#00FF00]Poison[/color]"
-msgid "status_poison_title"
-msgstr "Poison"
-msgid "status_poison_description"
-msgstr "•Every 2 seconds: Take 1 damage for each stack of poison.[br]•Counteracts regeneration."
-
-msgid "status_regeneration_counter"
-msgstr "[color=#AAFF00]Regeneration[/color]"
-msgid "status_regeneration_title"
-msgstr "Regeneration"
-msgid "status_regeneration_description"
-msgstr "•Every 2 seconds: Recover 1 life for each stack of regeneration.[br]•Counteracts poison."
-
-msgid "status_exposure_counter"
-msgstr "[color=#FF00FF]Exposure[/color]"
-msgid "status_exposure_title"
-msgstr "Exposure"
-msgid "status_exposure_description"
-msgstr "•Incoming attack: Lose 1 stack of exposure and double the damage.[br]•Counteracts dodge."
-
-msgid "status_dodge_counter"
-msgstr "[color=#00FFFF]Dodge[/color]"
-msgid "status_dodge_title"
-msgstr "Dodge"
-msgid "status_dodge_description"
-msgstr "•Incoming attack: Lose 1 stack of dodge and evade the attack.[br]•Counteracts exposure."
-
-msgid "status_weakness_counter"
-msgstr "[color=#FF0000]Weakness[/color]"
-msgid "status_weakness_title"
-msgstr "Weakness"
-msgid "status_weakness_description"
-msgstr "•Your items have -1 damage for each stack of weakness.[br]•Counteracts strength."
-
-msgid "status_strength_counter"
-msgstr "[color=#FFAA00]Strength[/color]"
-msgid "status_strength_title"
-msgstr "Strength"
-msgid "status_strength_description"
-msgstr "•Your items have +1 damage for each stack of strength.[br]•Counteracts weakness."
-
-msgid "status_haste_counter"
-msgstr "[color=#00AAFF]Haste[/color]"
-msgid "status_haste_title"
-msgstr "Haste"
-msgid "status_haste_description"
-msgstr "•You use items 10% faster for each stack of haste.[br]•Counteracts slow."
-
-msgid "status_slow_counter"
-msgstr "[color=#AAAAFF]Slow[/color]"
-msgid "status_slow_title"
-msgstr "Slow"
-msgid "status_slow_description"
-msgstr "•You use items 10% slower for each stack of slow.[br]•Counteracts haste."
+# characters
 
 # knight
+
+msgid "character_knight_title"
+msgstr "Knight"
 
 msgid "item_zweihander_title"
 msgstr "Zweihander"
@@ -577,6 +582,9 @@ msgstr "•Connected items have +15% damage."
 
 # chef
 
+msgid "character_chef_title"
+msgstr "Chef"
+
 msgid "item_frying_pan_title"
 msgstr "Frying Pan"
 msgid "item_frying_pan_description"
@@ -588,6 +596,9 @@ msgid "item_egg_description"
 msgstr "•Use: Eat egg, recovering *{health_gain_0}* health and gaining *{status_applied_0}* strength."
 
 # bomber
+
+msgid "character_bomber_title"
+msgstr "Bomber"
 
 msgid "item_bomb_title"
 msgstr "Bomb"
@@ -601,6 +612,9 @@ msgstr "•Use: Strike a match, dealing *{damage_0}* attack damage to an enemy a
 
 # bum
 
+msgid "character_brawler_title"
+msgstr "Brawler"
+
 msgid "item_fisticuffs_title"
 msgstr "Fisticuffs"
 msgid "item_fisticuffs_description"
@@ -613,6 +627,9 @@ msgstr "•Battle start: Poison yourself, gaining *{status_applied_0}* poison.[b
 
 # alchemist
 
+msgid "character_alchemist_title"
+msgstr "Alchemist"
+
 msgid "item_philosophers_stone_title"
 msgstr "Philosopher's Stone"
 msgid "item_philosophers_stone_description"
@@ -623,7 +640,10 @@ msgstr "Flask"
 msgid "item_flask_description"
 msgstr "•Has *{uses}* use(s).[br]•Use (be debuffed): Throw flask, dealing *{damage_0}* attack damage and applying *{status_applied_0}* of each debuff you have to an enemy."
 
-# palladin
+# paladin
+
+msgid "character_paladin_title"
+msgstr "Paladin"
 
 msgid "item_cross_title"
 msgstr "Cross"
@@ -634,3 +654,83 @@ msgid "item_shield_of_faith_title"
 msgstr "Shield of Faith"
 msgid "item_shield_of_faith_description"
 msgstr "•Use: Raise shield and pray, gaining *{shield_gain_0}* shield and *{status_applied_0}* slow."
+
+# encounters
+
+msgid "encounter_bandit_title"
+msgstr "Bandit"
+
+msgid "encounter_rester_title"
+msgstr "Rester"
+
+msgid "encounter_flower_title"
+msgstr "Flower"
+
+msgid "encounter_scarecrow_title"
+msgstr "Scarecrow"
+
+msgid "encounter_cow_title"
+msgstr "Cow"
+
+msgid "encounter_bees_title"
+msgstr "Bees"
+
+msgid "encounter_bear_title"
+msgstr "Bear"
+
+msgid "encounter_wise_mystical_tree_title"
+msgstr "Wise Mystical Tree"
+
+msgid "encounter_woodsman_title"
+msgstr "Woodsman"
+
+msgid "encounter_snail_title"
+msgstr "Snail"
+
+msgid "encounter_worm_title"
+msgstr "Worm"
+
+msgid "encounter_witch_title"
+msgstr "Witch"
+
+msgid "encounter_skeleton_title"
+msgstr "Skeleton"
+
+msgid "encounter_cactus_title"
+msgstr "Cactus"
+
+msgid "encounter_alien_title"
+msgstr "Alien"
+
+msgid "encounter_sun_title"
+msgstr "Sun"
+
+msgid "encounter_slot_machine_title"
+msgstr "Slot Machine"
+
+msgid "encounter_police_title"
+msgstr "Police"
+
+msgid "encounter_grey_goo_title"
+msgstr "Grey Goo"
+
+msgid "encounter_president_title"
+msgstr "President"
+
+msgid "encounter_capitalist_title"
+msgstr "Capitalist"
+
+msgid "encounter_ufo_title"
+msgstr "UFO"
+
+msgid "encounter_monument_title"
+msgstr "Monument"
+
+msgid "encounter_pestilence_title"
+msgstr "Pestilence"
+
+msgid "encounter_war_title"
+msgstr "War"
+
+msgid "encounter_death_title"
+msgstr "Death"

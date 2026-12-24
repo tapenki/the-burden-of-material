@@ -56,7 +56,8 @@ func init_battle(encounter):
 	
 	var enemy_data = encounter_data["enemies"][0]
 	
-	enemy_equipment.character_sprite.texture = enemy_data["character"]
+	enemy_equipment.character_sprite.get_node("Title").text = "encounter_" + enemy_data["title"] + "_title"
+	enemy_equipment.character_sprite.texture = enemy_data["sprite"]
 	enemy_equipment.layout = enemy_data["layout"].duplicate(true)
 	enemy_equipment.equipment = enemy_data["equipment"].duplicate(true)
 	enemy_equipment.cash = 0
@@ -352,7 +353,8 @@ func read_run(savepath = "user://run_save"):
 	player_equipment.layout = save_data["layout"]
 	start_run() ## bit of a jank right here
 	var character_data = Registry.character_data[save_data["character"]]
-	player_equipment.character_sprite.texture = character_data["character"]
+	player_equipment.character_sprite.get_node("Title").text = "character_" + save_data["character"] + "_title"
+	player_equipment.character_sprite.texture = character_data["sprite"]
 	get_node("RewardBackground").visible = true
 	get_node("ProceedToBattle").visible = true
 	get_node("TraderUI").visible = true
