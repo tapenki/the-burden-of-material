@@ -12,4 +12,4 @@ offset_bottom = 84.0
 texture = ExtResource("2_fvs5f")
 
 [node name="Title" parent="." index="3" unique_id=1790409422]
-text = "Alchemist"
+text = "character_alchemist_title"

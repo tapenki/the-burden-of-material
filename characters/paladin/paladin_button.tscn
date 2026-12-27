@@ -14,4 +14,4 @@ offset_bottom = 71.0
 texture = ExtResource("2_snmkj")
 
 [node name="Title" parent="." index="3" unique_id=1790409422]
-text = "Paladin"
+text = "character_paladin_title"

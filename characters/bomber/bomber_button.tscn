@@ -14,4 +14,4 @@ offset_bottom = 71.0
 texture = ExtResource("2_bq572")
 
 [node name="Title" parent="." index="3" unique_id=1790409422]
-text = "Bomber"
+text = "character_bomber_title"

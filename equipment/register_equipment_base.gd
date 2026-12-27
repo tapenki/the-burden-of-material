@@ -696,11 +696,11 @@ func register() -> void:
 		tags = ["treasure_loot", "passive", "offense"]
 	}) 
 	
-	Registry.register_item("laser_eyes", {
-		scene = preload("res://equipment/l/laser_eyes/laser_eyes.tscn"),
+	Registry.register_item("magnifying_glass", {
+		scene = preload("res://equipment/m/magnifying_glass/magnifying_glass.tscn"),
 		shape = [
 			[true , true ],
-			[true , true ],
+			[false, true ],
 		],
 		stats = {
 			damage_0 = 4

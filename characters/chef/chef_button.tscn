@@ -14,4 +14,4 @@ offset_bottom = 70.0
 texture = ExtResource("2_43vy2")
 
 [node name="Title" parent="." index="3" unique_id=1790409422]
-text = "Chef"
+text = "character_chef_title"

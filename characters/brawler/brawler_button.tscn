@@ -14,4 +14,4 @@ offset_bottom = 104.0
 texture = ExtResource("2_iirtn")
 
 [node name="Title" parent="." index="3" unique_id=1790409422]
-text = "Brawler"
+text = "character_brawler_title"

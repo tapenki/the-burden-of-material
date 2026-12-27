@@ -579,11 +579,11 @@ func register() -> void:
 					[false, false, false, false, false, false, false, false]
 				],
 				equipment = [{
-						type = "laser_eyes",
+						type = "magnifying_glass",
 						position = Vector2(1, 2),
 						rotation = 0,
 					},{
-						type = "laser_eyes",
+						type = "magnifying_glass",
 						position = Vector2(3, 2),
 						rotation = 0,
 					},{
@@ -1005,11 +1005,11 @@ func register() -> void:
 						position = Vector2(4, 0),
 						rotation = 0,
 					},{
-						type = "laser_eyes",
+						type = "magnifying_glass",
 						position = Vector2(1, 4),
 						rotation = 0,
 					},{
-						type = "laser_eyes",
+						type = "magnifying_glass",
 						position = Vector2(1, 2),
 						rotation = 0,
 					},{
