@@ -279,6 +279,54 @@ func register() -> void:
 		]
 	}, [4])
 	
+	Registry.register_encounter("orangeface", {
+		enemies = [
+			{
+				title = "orangeface",
+				sprite = preload("res://encounters/4/orangeface/orangeface.png"),
+				layout = [
+					[false, false, false, false, false, false, false, false],
+					[false, false, false, true , true , false, false, false],
+					[false, false, false, true , false, false, false, false],
+					[false, false, true , true , true , true , false, false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, false, true , true , true , true , false, false],
+					[false, false, false, false, false, false, false, false]
+				],
+				equipment = [{
+						type = "berries",
+						position = Vector2(2, 5),
+						rotation = 0,
+					}, {
+						type = "berries",
+						position = Vector2(3, 4),
+						rotation = 0,
+					}, {
+						type = "berries",
+						position = Vector2(4, 5),
+						rotation = 0,
+					}, {
+						type = "berries",
+						position = Vector2(5, 4),
+						rotation = 0,
+					}, {
+						type = "shiv",
+						position = Vector2(1, 4),
+						rotation = 3,
+					}, {
+						type = "spinach",
+						position = Vector2(5, 5),
+						rotation = 0,
+					}, {
+						type = "spinach",
+						position = Vector2(6, 5),
+						rotation = 0,
+					}]
+			}
+		]
+	}, [4])
+	
 	Registry.register_encounter("snail", {
 		enemies = [
 			{
@@ -768,6 +816,51 @@ func register() -> void:
 						position = Vector2(5, 3),
 						rotation = 0,
 					}, ]
+			}
+		]
+	}, [9])
+	
+	Registry.register_encounter("big_pharma", {
+		enemies = [
+			{
+				title = "big_pharma",
+				sprite = preload("res://encounters/9/big_pharma/big_pharma.png"),
+				cash = 99,
+				layout = [
+					[false, false, false, false, false, false, false, false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, true , true , true , true , true , true , false],
+					[false, false, false, false, false, false, false, false]
+				],
+				equipment = [{
+						type = "money_bag",
+						position = Vector2(5, 1),
+						rotation = 0,
+					}, {
+						type = "money_bag",
+						position = Vector2(5, 3),
+						rotation = 0,
+					}, {
+						type = "money_bag",
+						position = Vector2(5, 5),
+						rotation = 0,
+					}, {
+						type = "regenerative_tissue",
+						position = Vector2(1, 4),
+						rotation = 2,
+					}, {
+						type = "regenerative_tissue",
+						position = Vector2(2, 1),
+						rotation = 0,
+					}, {
+						type = "first_aid_kit",
+						position = Vector2(2, 3),
+						rotation = 0,
+					}]
 			}
 		]
 	}, [9])

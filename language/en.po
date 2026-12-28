@@ -563,6 +563,11 @@ msgstr "Essential Oils"
 msgid "item_essential_oils_description"
 msgstr "•Every 2 seconds: Apply essential oils, recovering *{health_gain_0}* health and gaining *{shield_gain_0}* shield.[br]•Battle end: The pyramid provides, earning you $2."
 
+msgid "item_first_aid_kit_title"
+msgstr "First Aid Kit"
+msgid "item_first_aid_kit_description"
+msgstr "•Use (be damaged or debuffed): Practice healthcare, recovering *{health_gain_0}* health and removing 1 of each debuff you have."
+
 # characters
 
 # knight
@@ -684,6 +689,9 @@ msgstr "Wise Mystical Tree"
 msgid "encounter_woodsman_title"
 msgstr "Woodsman"
 
+msgid "encounter_orangeface_title"
+msgstr "Orangeface"
+
 msgid "encounter_snail_title"
 msgstr "Snail"
 
@@ -713,6 +721,9 @@ msgstr "Police"
 
 msgid "encounter_grey_goo_title"
 msgstr "Grey Goo"
+
+msgid "encounter_big_pharma_title"
+msgstr "Big Pharma"
 
 msgid "encounter_president_title"
 msgstr "President"

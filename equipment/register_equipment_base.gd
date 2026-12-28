@@ -1705,3 +1705,24 @@ func register() -> void:
 					this["item_scene"].pop()},
 		tags = ["treasure_loot", "passive", "defense", "economy"]
 	})
+	
+	Registry.register_item("first_aid_kit", {
+		scene = preload("res://equipment/f/first_aid_kit/first_aid_kit.tscn"),
+		shape = [
+			[true , true ],
+			[true , true ]
+		],
+		stats = {
+			health_gain_0 = 8
+		},
+		active_requirement = func(grid, _this):
+			var hp = grid.get_stat("health")["final"]
+			var max_hp = grid.get_stat("max_health")["final"]
+			return hp < max_hp or grid.get_statuses_of_tag("debuff").size() > 0,
+		active_ability = func(grid, this):
+			var health_gain_0 = grid.get_item_stat(this, "health_gain_0")
+			grid.recover_health(health_gain_0)
+			for status in grid.get_statuses_of_tag("debuff"):
+				grid.add_status(status, -1),
+		tags = ["treasure_loot", "active", "defense"]
+	})
