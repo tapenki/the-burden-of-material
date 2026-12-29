@@ -19,6 +19,7 @@ var trader_sells = [
 var battle: Dictionary
 var won_battle = false
 var seen_encounters = []
+var next_encounter: String
 
 signal battle_initiated()
 signal battle_ended()
@@ -28,7 +29,7 @@ signal tick(time)
 func start_run():
 	running = true
 	var proceed_button = get_node("ProceedToBattle")
-	proceed_button.position += Vector2(0, 140)
+	proceed_button.position += Vector2(0, 120)
 	player_equipment.character_sprite.get_node("Cash").visible = true
 	get_node("CharacterPicker").visible = false
 	get_node("DayCounter").visible = true
@@ -137,6 +138,23 @@ func lose_battle():
 	update_lives()
 	battle_ended.emit()
 
+func select_encounter():
+	if won_battle:
+		if Registry.encounter_schedule.has(day + 1):
+			day += 1
+		next_encounter = Registry.encounter_schedule[day].pick_random()
+		seen_encounters = [next_encounter]
+	else:
+		var valid_encounters = Registry.encounter_schedule[day].duplicate()
+		for i in seen_encounters:
+			if valid_encounters.has(i):
+				valid_encounters.erase(i)
+		if valid_encounters.size() > 0:
+			next_encounter = valid_encounters.pick_random()
+		else:
+			next_encounter = Registry.encounter_schedule[day].pick_random()
+		seen_encounters.append(next_encounter)
+
 func proceed_to_battle():
 	play_sound("Click", 1)
 	
@@ -146,24 +164,9 @@ func proceed_to_battle():
 	else:
 		write_run()
 	
-	if won_battle:
-		if Registry.encounter_schedule.has(day + 1):
-			day += 1
-		var encounter = Registry.encounter_schedule[day].pick_random()
-		seen_encounters = [encounter]
-		init_battle(encounter)
-	else:
-		var valid_encounters = Registry.encounter_schedule[day].duplicate()
-		for i in seen_encounters:
-			if valid_encounters.has(i):
-				valid_encounters.erase(i)
-		var encounter
-		if valid_encounters.size() > 0:
-			encounter = valid_encounters.pick_random()
-		else:
-			encounter = Registry.encounter_schedule[day].pick_random()
-		seen_encounters.append(encounter)
-		init_battle(encounter)
+	if not next_encounter:
+		select_encounter()
+	init_battle(next_encounter)
 
 func items_from_pool(list, pool, quantity):
 	if not Registry.item_tag_lists.has(pool):
@@ -230,7 +233,7 @@ func proceed_to_rewards():
 	trader_selling = trader_sells.pick_random()
 	get_node("TraderUI/Product").text = "ui_product_" + trader_selling
 	
-	for team in battle["teams"]:
+	for team in battle["teams"]: ## reset battlers
 		for battler in team:
 			battler.character_sprite.get_node("DeathOverlay").visible = false
 			battler.stat_changes.clear()
@@ -249,6 +252,7 @@ func proceed_to_rewards():
 			if not team.has(player_equipment):
 				battler.visible = false
 				battler.character_sprite.visible = false
+	
 	get_node("RewardBackground").visible = true
 	get_node("ProceedToBattle").visible = true
 	get_node("TraderUI").visible = true
@@ -256,6 +260,11 @@ func proceed_to_rewards():
 	get_node("SpeedButton").visible = false
 	get_node("BattleEndLabel").visible = false
 	player_equipment.can_edit = true
+	
+	select_encounter()
+	get_node("ProceedToBattle/NextEncounter").visible = true
+	get_node("ProceedToBattle/NextEncounter").text = tr("ui_next_encounter").format({encounter = tr("encounter_" + next_encounter + "_title")})
+	
 	write_run()
 
 func buy_from_trader():
@@ -327,6 +336,7 @@ func write_run(savepath = "user://run_save"):
 		"lives" = lives,
 		"trader_selling" = trader_selling,
 		"seen_encounters" = seen_encounters,
+		"next_encounter" = next_encounter,
 		"character" = player_equipment.character,
 		"cash" = player_equipment.cash,
 		"layout" = player_equipment.layout,
@@ -347,6 +357,7 @@ func read_run(savepath = "user://run_save"):
 	lives = save_data["lives"]
 	trader_selling = save_data["trader_selling"]
 	seen_encounters = save_data["seen_encounters"]
+	next_encounter = save_data["next_encounter"]
 	player_equipment.character = save_data["character"]
 	player_equipment.cash = save_data["cash"]
 	player_equipment.equipment = save_data["equipment"]
@@ -357,6 +368,8 @@ func read_run(savepath = "user://run_save"):
 	player_equipment.character_sprite.texture = character_data["sprite"]
 	get_node("RewardBackground").visible = true
 	get_node("ProceedToBattle").visible = true
+	get_node("ProceedToBattle/NextEncounter").visible = true
+	get_node("ProceedToBattle/NextEncounter").text = tr("ui_next_encounter").format({encounter = tr("encounter_" + next_encounter + "_title")})
 	get_node("TraderUI").visible = true
 	get_node("TraderUI/Product").text = "ui_product_" + trader_selling
 	player_equipment.load_grid()

@@ -15,6 +15,12 @@ msgstr "Registered Items: {registered_items}[br]Registered Statuses: {registered
 msgid "ui_character_select"
 msgstr "WANTED CRIMINALS"
 
+msgid "ui_proceed"
+msgstr "Proceed"
+
+msgid "ui_next_encounter"
+msgstr "(Fighting {encounter})"
+
 msgid "ui_you_win"
 msgstr "You Win!"
 msgid "ui_you_lose"
@@ -511,7 +517,7 @@ msgstr "•Has *{uses}* use(s).[br]•Use: Eat and grow, gaining *{health_gain_0
 msgid "item_root_of_all_evil_title"
 msgstr "Root of All Evil"
 msgid "item_root_of_all_evil_description"
-msgstr "•Rest: Feed the money, taking *{damage_0}* damage.[br]•Battle end: Get richer, earning $2."
+msgstr "•Rest: Feed the money, taking *{damage_0}* damage.[br]•Battle end: Get richer, earning $3."
 
 msgid "item_mecha_beef_title"
 msgstr "Mecha Beef"

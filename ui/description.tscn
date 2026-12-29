@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cx6ygxj572mi4"]
 
 [node name="Description" type="RichTextLabel" unique_id=401955165]
-self_modulate = Color(0, 0, 0, 1)
 z_index = 10
 clip_contents = false
 offset_right = 250.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
 text = "Etaoin Shrdlu"
 fit_content = true
@@ -42,7 +42,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Body" type="RichTextLabel" parent="." unique_id=1750908253]
-self_modulate = Color(0, 0, 0, 1)
 z_index = -1
 clip_contents = false
 layout_mode = 1
@@ -55,6 +54,7 @@ offset_left = -150.0
 offset_right = 150.0
 grow_horizontal = 2
 mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_constants/line_separation = -4
 theme_override_constants/paragraph_separation = 4
 bbcode_enabled = true

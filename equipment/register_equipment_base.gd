@@ -1450,7 +1450,7 @@ func register() -> void:
 		},
 		passive_ability = {
 			generate_loot = func(_loot, grid, _this):
-				grid.add_cash(2),
+				grid.add_cash(3),
 			rested = func(grid, this):
 				var dealt_damage_0 = grid.get_item_stat(this, "damage_0")
 				dealt_damage_0["item_source"] = this

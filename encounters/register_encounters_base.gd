@@ -860,6 +860,14 @@ func register() -> void:
 						type = "first_aid_kit",
 						position = Vector2(2, 3),
 						rotation = 0,
+					}, {
+						type = "adrenochrome",
+						position = Vector2(1, 2),
+						rotation = 1,
+					}, {
+						type = "adrenochrome",
+						position = Vector2(4, 4),
+						rotation = 3,
 					}]
 			}
 		]
